@@ -17,12 +17,31 @@ Member participation:
 - Ilkka Löfman: Product owner, Product Backlog
 - Sasu Keinänen: Product Backlog cards, This presentation
   
-# Main Trello
+## Main Trello
 https://trello.com/b/UawgDhMu/fullstackproject
 
-# Product Backlog Trello
+## Product Backlog Trello
+The user stories are in the comments of each item in Trello
+
 https://trello.com/b/C4njcCan/product-backlog
 
-# Sprint 1 Presentation
+## Sprint 1 Presentation
 https://docs.google.com/presentation/d/1UoFH2slZJke9RYr0B_Xw4vDcEAVM9D_Xo_bJo1MLsMg/edit?usp=sharing
+
+### Figma-file in the sprint 1 folder
+
+## Sprint insights
+
+We decided to not have daily standups due to conflicting schedules and relatively low workload. Instead we met every
+other workday, and once during weekend. During these meetings we would discuss the project, how everyone was doing on
+their tasks, and if any problems or ideas had come up, we would discuss them.
+
+During our sprint review, we came to the conclusion, that the sprint was successful. We discussed our product backlog,
+and if we should add or remove any items from there, and decided a schedule and work division for the upcoming days.
+
+During the sprint retrospective, we felt we followed scrum pretty accurately. We found Trello a very useful tool for
+planning the application, and the DEEP and INVEST-principles were helpful for making user stories. Areas of improvement
+are, that we need to add estimates on each task for better planning, and clearer work division, since the second sprint
+is going to be laborious.
+
 
