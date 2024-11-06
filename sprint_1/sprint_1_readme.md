@@ -10,6 +10,7 @@ We target anyone interested in buying, selling or trading used things. We would 
 
 The user stories and product backlogs are specified in the Trello boards linked below.
 
+Member participation:
 - Toni Hirvikallio: Figma prototype
 - Veeti Kolanen: Figma prototype
 - Ville Kurikka: Scrum-master for this sprint, studying CSS and Tailwind
