@@ -10,6 +10,12 @@ We target anyone interested in buying, selling or trading used things. We would 
 
 The user stories and product backlogs are specified in the Trello boards linked below.
 
+- Toni Hirvikallio: Figma prototype
+- Veeti Kolanen: Figma prototype
+- Ville Kurikka: Scrum-master for this sprint, studying CSS and Tailwind
+- Ilkka Löfman: Product owner, Product Backlog
+- Sasu Keinänen: Product Backlog cards, This presentation
+  
 # Main Trello
 https://trello.com/b/UawgDhMu/fullstackproject
 
