@@ -4,6 +4,8 @@ Group 1: Toni Hirvikallio, Sasu Keinänen, Veeti Kolanen, Ville Kurikka & Ilkka 
 
 We are planning on making an online marketplace platform for buying, selling and trading items between users. The main target users are pretty much anyone interested in buying, selling or trading used things. The focus is specifically on trading items between users instead of only being able to set a fixed price on listings.
 
+The main functionality of the application is to allow users to buy, sell and trade items. The main focus right now is on trading specifically. 
+
 We target anyone interested in buying, selling or trading used things. We would like to offer an alternative to mainstream marketplaces that specializes in trading instead of normal purchases. We plan on implementing features that make trading items easy and hassle-free through the ability to directly make offers with the users listed products.
 
 # Main Trello
