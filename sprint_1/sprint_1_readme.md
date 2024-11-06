@@ -8,6 +8,8 @@ The main functionality of the application is to allow users to buy, sell and tra
 
 We target anyone interested in buying, selling or trading used things. We would like to offer an alternative to mainstream marketplaces that specializes in trading instead of normal purchases. We plan on implementing features that make trading items easy and hassle-free through the ability to directly make offers with the users listed products.
 
+The user stories and product backlogs are specified in the Trello boards linked below.
+
 # Main Trello
 https://trello.com/b/UawgDhMu/fullstackproject
 
