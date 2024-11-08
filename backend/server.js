@@ -1,4 +1,4 @@
-const express = require(".. /frontend/node_modules/express");
+const express = require("express");
 
 
 app.get("/", (req, res) => res.send("API Running!"))
