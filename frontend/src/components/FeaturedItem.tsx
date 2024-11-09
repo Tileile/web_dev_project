@@ -1,0 +1,16 @@
+import './FeaturedItem.css';
+
+const FeaturedItem = ({ title, desc, img, href }: { title: string, desc: string, img: string, href: string }) => {
+    return (
+        <a href={href} className="featured-item block rounded-xl bg-cover m-3 aspect-square min-w-40 md:min-w-48 lg:min-w-64 flex-initial relative overflow-hidden" style={{ backgroundImage: "url(" + img + ")" }}>
+            <div className="featured-item-content max-w-full">
+                <h3 className="featured-item-title relative w-max max-w-full text-xl font-bold">{title}</h3>
+                <div className="featured-item-desc object-bottom">
+                    <p className='text-sm text-ellipsis overflow-hidden max-h-20 font-medium'>{desc}</p>
+                </div>
+            </div>
+        </a>
+    );
+}
+
+export default FeaturedItem;
