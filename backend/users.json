@@ -1,8 +1,20 @@
 [
   {
-    "username": "veetikol",
-    "password": "$2a$10$8TlaJDAcb4wW4nj2nfbiuOsyWkB8zzxE6Sez/jOpQk3VLHhsXvvbe",
-    "email": "vedek03@gmail.com",
-    "fullName": "Veeti Kolanen"
+    "username": "mikki7",
+    "hashedPassword": "$2a$10$uISMiH3rTTkJ8JmQno56BOb10uvBW9CAVpkCu7fyc04A2EFlbF2je",
+    "email": "mikkik@mail.com",
+    "fullName": "Mikki hiiri 7"
+  },
+  {
+    "username": "mikki6",
+    "hashedPassword": "$2a$10$lmPDyj8DwFiIWlrRoqFr2.pxP9.FMrhk12NmquaqfVuv1aHKcOI7q",
+    "email": "mikkik@mail.com",
+    "fullName": "Mikki hiiri 6"
+  },
+  {
+    "username": "mikki4",
+    "hashedPassword": "$2a$10$lpVqr0hQnymo86k12MVmn.HfSympr6H2P0goyVAqXG80qvxWQK79.",
+    "email": "mikkik@mail.com",
+    "fullName": "Mikki hiiri 4"
   }
 ]
