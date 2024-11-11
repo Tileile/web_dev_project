@@ -14,10 +14,10 @@ export default function Footer() {
                 </ul>
             </div>
             {/*Buttons*/}
-            <div className='flex flex-col md:flex-row items-start md:items-center justify-center p-4 md:p-6'>
-                <a className='text-green-100 bg-green-500 border border-2 rounded-md p-2 my-2 md:mx-2 border-green-100 hover:bg-green-400 shadow-md shadow-green-300' href="login">Log in</a>
-                <a className='text-green-100 bg-green-500 border border-2 rounded-md p-2 my-2 md:mx-2 border-green-100 hover:bg-green-400 shadow-md shadow-green-300' href="sign_up">Sign up</a>
-                <a className='text-green-100 bg-green-500 border border-2 rounded-md p-2 my-2 md:mx-2 border-green-100 hover:bg-green-400 shadow-md shadow-green-300' href="profile">Your profile</a>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-center p-4 md:p-6 text-white'>
+                <a className='text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="login">Log in</a>
+                <a className='text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="sign_up">Sign up</a>
+                <a className='text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="profile">Your profile</a>
             </div>
 
             {/*Social media*/}
