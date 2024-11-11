@@ -31,7 +31,7 @@
     display: block;
     width: calc(100% + var(--padding));
     height: 3px;
-    background-color: red;
+    background-color: #15803d;
 }
 
 .featured-item-desc {
