@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 export default function Footer() {
     return(
-        <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col md:flex-row justify-around w-full">
+        <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col md:flex-row justify-around w-full 2xl:fixed 2xl:bottom-0">
 
             <div className="flex flex-col justify-start md:justify-center p-6">
                 <p className='text-accent-bg'>About us, tästä linkki ehkä</p>
@@ -15,9 +15,9 @@ export default function Footer() {
             </div>
             {/*Buttons*/}
             <div className='flex flex-col md:flex-row items-start md:items-center justify-center p-4 md:p-6 text-white'>
-                <a className='text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="login">Log in</a>
-                <a className='text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="sign_up">Sign up</a>
-                <a className='text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="profile">Your profile</a>
+                <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="login">Log in</a>
+                <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="sign_up">Sign up</a>
+                <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="profile">Your profile</a>
             </div>
 
             {/*Social media*/}
