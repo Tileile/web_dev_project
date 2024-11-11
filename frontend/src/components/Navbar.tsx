@@ -3,7 +3,7 @@ import logo from '../assets/react.svg'
 
 const Navbar = () => {
     return(
-        <nav className="flex items-center justify-between p-4 bg-gray-800 text-white"> 
+        <nav className="flex items-center justify-between p-4 bg-dark-green text-white"> 
             <a href="/"><img src={logo} alt="company-logo" /></a>
             <div className="flex items-center ml-auto space-x-4">
 
