@@ -7,7 +7,8 @@ const userRoutes = require('./routes/userRoutes');
 app.use(express.json());
 app.use(cors());
 
-mongoose.connect('mongodb+srv://veetikol:Majora989@swapspace.fqea1.mongodb.net/swapspace?retryWrites=true&w=majority', {
+// replace <username> and <passwd> with your username and password
+mongoose.connect('mongodb+srv://<username>:<passwd>>@swapspace.fqea1.mongodb.net/swapspace?retryWrites=true&w=majority', {
 })
 .then(() => {
   console.log("Connected to the database");
