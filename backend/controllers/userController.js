@@ -1,4 +1,4 @@
-const { addUser, hashPassword, comparePassword } = require('../model/user');
+const { addUser, User, comparePassword } = require('../model/user');
 const fs = require('fs');
 
 const registerUser = async (req, res) => {
@@ -17,22 +17,25 @@ const registerUser = async (req, res) => {
 };
 
 const loginUser =  async (req, res) => {
-    const {username, password} = req.body;
-    const users = JSON.parse(fs.readFileSync('users.json', 'utf8'));
-    const user = users.find(user => user.username === username);
+    const { username, password } = req.body;
 
-    // Checking if user exists
-    if (!user) {
-        res.status(400).send('user not found');
-        return;
-    }
+    try {
+        const user = await User.findOne({ username: username });
 
-    // Password checking
-    const passwordMatch = await comparePassword(password, user.hashedPassword);
-    if (passwordMatch) {
-        res.status(200).send('login successful');
-    } else {
-        res.status(400).send('password or username incorrect');
+        // Checking if user exists
+        if (!user) {
+            res.status(400).send('user not found');
+            return;
+        }
+        // Password checking
+        const passwordMatch = await comparePassword(password, user.hashedPassword);
+        if (passwordMatch) {
+            res.status(200).send('login successful');
+        } else {
+            res.status(400).send('password or username incorrect');
+        }
+    } catch (error) {
+        res.status(500).send('error');
     }
 }
 

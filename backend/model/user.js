@@ -1,5 +1,15 @@
 const fs = require('fs');
 const bcrypt = require('bcryptjs');
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    username: { type: String, required: true, unique: true },
+    hashedPassword: { type: String, required: true },
+    email: { type: String, required: true },
+    fullName: { type: String, required: true }
+});
+
+const User = mongoose.model('User', userSchema);
 
 // Hashing password
 async function hashPassword(password) {
@@ -17,20 +27,26 @@ async function comparePassword(inputPw, hashPw) {
 
 // Adding user to the json file
 async function addUser(username, password, email, fullName) {
-    const users = JSON.parse(fs.readFileSync('users.json', 'utf8'));
     const hashedPassword = await hashPassword(password);
 
-    if (users.find(user => user.username === username)) {
-        return {success: false, message: 'username already exists'};
+    const user = new User({
+        username: username,
+        hashedPassword: hashedPassword,
+        email: email,
+        fullName: fullName
+    });
+
+    try {
+        await user.save();
+        return { success: true, message: 'User added successfully' };
+    } catch (error) {
+        if (error.code === 11000) {
+            return { success: false, message: 'Username already exists' };
+        }
+        console.error('Error adding user', error);
+        return { success: false, message: 'Error adding user' };
     }
-
-    users.push({ username, hashedPassword, email, fullName });
-    console.log("user pushed");
-    fs.writeFileSync('users.json', JSON.stringify(users, null, 2));
-
-    return { success: true, message: 'user added' };
-    console.log("returned");
 
 }
 
-module.exports = { addUser, hashPassword, comparePassword };
+module.exports = { addUser, hashPassword, comparePassword, User };
