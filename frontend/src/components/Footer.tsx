@@ -3,14 +3,14 @@ import { useState } from 'react';
 
 export default function Footer() {
     return(
-        <footer className="bg-gradient-to-r from-green-700 to-green-500 flex flex-col md:flex-row justify-around w-full">
+        <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col md:flex-row justify-around w-full">
 
             <div className="flex flex-col justify-start md:justify-center p-6">
-                <p className='text-green-100 p-1'>About us, tästä linkki ehkä</p>
-                <p className='text-green-100 p-1'>COntact information</p>
+                <p className='text-accent-bg'>About us, tästä linkki ehkä</p>
+                <p className='text-accent-bg p-1'>COntact information</p>
                 <ul>
-                    <li className="text-green-100 p-1/4"> - Phone number: </li>
-                    <li className="text-green-100 p-1/4"> - Email: </li>
+                    <li className="text-accent-bg p-1/4"> - Phone number: </li>
+                    <li className="text-accent-bg p-1/4"> - Email: </li>
                 </ul>
             </div>
             {/*Buttons*/}
