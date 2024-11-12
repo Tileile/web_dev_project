@@ -1,8 +1,15 @@
-import { useState } from 'react';
+// import { useState } from 'react';
+import React from "react";
+
+interface FooterProps {
+    onSignUpClick: () => void;
+}
 
 
-export default function Footer() {
+export default function Footer({ onSignUpClick }: FooterProps) {
     return(
+
+        // Huomio, mikäli footerissa alkaa ärsyttämään, että se näkyy aina alhaalla isoilla näytöillä, niin fixed pois tageista
         <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col md:flex-row justify-around w-full 2xl:fixed 2xl:bottom-0">
 
             <div className="flex flex-col justify-start md:justify-center p-6">
@@ -16,7 +23,7 @@ export default function Footer() {
             {/*Buttons*/}
             <div className='flex flex-col md:flex-row items-start md:items-center justify-center p-4 md:p-6 text-white'>
                 <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="login">Log in</a>
-                <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="sign_up">Sign up</a>
+                <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="#" onClick={(e) => { e.preventDefault(); onSignUpClick();}}>Sign up</a>
                 <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="profile">Your profile</a>
             </div>
 

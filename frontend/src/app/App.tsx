@@ -1,9 +1,17 @@
 import FeaturedItem from '../components/FeaturedItem'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SignUp from '../components/SignUpScreen'
+import { HtmlHTMLAttributes, useState } from 'react'
 
 
 function App() {
+  const [isSignUp, setSignUp] = useState(false);
+
+  const showSignUpForm = () => setSignUp(true);
+  const hideSignUpForm = () => setSignUp(false);
+
+
   return (
     <>
       <Navbar />
@@ -14,7 +22,13 @@ function App() {
         )}
       </div>
 
-      <Footer />
+      <Footer onSignUpClick={showSignUpForm} />
+      {isSignUp && (
+        <div className="modal">
+          <SignUp />
+          <button onClick={hideSignUpForm}>Close</button>
+        </div>
+      )}
     </>
   )
 }
