@@ -8,8 +8,8 @@ import { HtmlHTMLAttributes, useState } from 'react'
 function App() {
   const [isSignUp, setSignUp] = useState(false);
 
-  const showSignUpForm = () => setSignUp(true);
-  const hideSignUpForm = () => setSignUp(false);
+  const openSignUp = () => setSignUp(true);
+  const closeSignUp = () => setSignUp(false);
 
 
   return (
@@ -22,13 +22,9 @@ function App() {
         )}
       </div>
 
-      <Footer onSignUpClick={showSignUpForm} />
-      {isSignUp && (
-        <div className="modal">
-          <SignUp />
-          <button onClick={hideSignUpForm}>Close</button>
-        </div>
-      )}
+      <Footer openSignUp={openSignUp} />
+      
+      <SignUp isOpen={isSignUp} onClose={closeSignUp} />
     </>
   )
 }

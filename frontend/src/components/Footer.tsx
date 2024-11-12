@@ -2,11 +2,11 @@
 import React from "react";
 
 interface FooterProps {
-    onSignUpClick: () => void;
+    openSignUp: () => void;
 }
 
 
-export default function Footer({ onSignUpClick }: FooterProps) {
+export default function Footer({ openSignUp }: FooterProps) {
     return(
 
         // Huomio, mikäli footerissa alkaa ärsyttämään, että se näkyy aina alhaalla isoilla näytöillä, niin fixed pois tageista
@@ -23,7 +23,10 @@ export default function Footer({ onSignUpClick }: FooterProps) {
             {/*Buttons*/}
             <div className='flex flex-col md:flex-row items-start md:items-center justify-center p-4 md:p-6 text-white'>
                 <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="login">Log in</a>
-                <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="#" onClick={(e) => { e.preventDefault(); onSignUpClick();}}>Sign up</a>
+                {/*<a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="#" onClick={(e) => { e.preventDefault(); onSignUpClick();}}>Sign up</a>*/}
+                <button onClick={openSignUp} className="inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold">
+                    Sign Up
+                </button>
                 <a className='inline-flex justify-items-center justify-center text-xl bg-orange-600 rounded-md px-3 py-1 my-2 md:mx-2 hover:bg-orange-700 shadow-md shadow-orange-300 font-bold' href="profile">Your profile</a>
             </div>
 
