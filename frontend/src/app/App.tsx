@@ -12,12 +12,12 @@ function App() {
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
-
+  const [loggedIn, setLoggedIn] = useState<boolean>(false);
 
   return (
     <>
       <BrowserRouter>
-        <Navbar />
+        <Navbar loggedIn={loggedIn} />
         <Routes>
           <Route
             path="/"
@@ -29,7 +29,7 @@ function App() {
               </div>
             }
           />
-          <Route path="/login" element={<><Login /></>}/>
+          <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
         </Routes>
 
 
