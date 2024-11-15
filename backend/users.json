@@ -1,0 +1,20 @@
+[
+  {
+    "username": "mikki1",
+    "hashedPassword": "$2a$10$eWoLuP8hWE9N40lhtZcLMuNtI6yw0ZzGVu3s6t.MjB895g/824xA6",
+    "email": "mikkik@mail.com",
+    "fullName": "Mikki hiiri 1"
+  },
+  {
+    "username": "mikki2",
+    "hashedPassword": "$2a$10$wui.Qu6P6e.HUhJcto9g7e0JhmF5CkdgxvoJM28DF1.RKl/cIw9vC",
+    "email": "mikkik@mail.com",
+    "fullName": "Mikki hiiri 2"
+  },
+  {
+    "username": "mikki3",
+    "hashedPassword": "$2a$10$FG8r/iEt06I6nhFPTD4aXO8KzUewqVUA8mBAWTfXxO9gScveMOVAy",
+    "email": "mikkik@mail.com",
+    "fullName": "Mikki hiiri 3"
+  }
+]

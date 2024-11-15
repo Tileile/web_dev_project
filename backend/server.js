@@ -1,11 +1,27 @@
-const express = require('express')
+
+const express = require('express');
+const app = express();
+const cors = require('cors');
+const mongoose = require('mongoose');
+const userRoutes = require('./routes/userRoutes');
 const itemRouter = require('./routes/itemRouter')
 
-const app = express();
-
-// Middleware to parse JSON
 app.use(express.json());
+app.use(cors());
+
+// replace <username> and <passwd> with your username and password
+mongoose.connect('mongodb+srv://<username>:<passw>@swapspace.fqea1.mongodb.net/swapspace?retryWrites=true&w=majority', {
+})
+.then(() => {
+  console.log("Connected to the database");
+})
+.catch((error) => {
+  console.error("Error connecting to the database: ", error);
+});
+
+app.use('/user', userRoutes);
 app.use('/items', itemRouter)
+
 
 
 const port = 4000;
@@ -13,16 +29,3 @@ const port = 4000;
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
-
-/*
-const mongoose = require('mongoose');
-
-// Connect to MongoDB Atlas or local MongoDB instance
-mongoose.connect('mongodb://localhost:27017/mydb')
-await (() => {
-  console.log("Connected to MongoDB");
-})
-.catch((error) => {
-  console.error("Error connecting to MongoDB", error);
-});
-*/
