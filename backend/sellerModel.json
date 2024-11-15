@@ -1,0 +1,15 @@
+{
+    "seller": {
+        "name": "",
+        "passwordHash": "",
+        "contact_info": {
+            "email": "",
+            "phone": ""
+        },
+        "location": {
+            "city": "",
+            "region": "",
+            "zipCode": 0
+        }
+    }
+}

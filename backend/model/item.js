@@ -1,117 +1,7 @@
-const fs = require('fs')
+const {isCategory, isCondition, isSubCategory1, isSubCategory2} = require('./validatorFunctions')
 let itemArray = [];
 
 let nextId = 1;
-const categories = getCategories();
-
-function getCategories() {
-  try {
-    const categories = JSON.parse(fs.readFileSync('./categories3.json', 'utf-8')); // Read the file as a string
-    return categories;
-  }
-  catch (error) {
-    console.error('Error reading file', error);
-    return {"message":"Error reading file."};
-  }
-}
-
-/* data model for items in array
-{
-    "id": 0
-    "itemData": {
-        "title": "",
-        "description": "",
-        "price": 0,
-        "category": "",
-        "subCategory1": "",
-        "subCategory2": "",
-        "condition": "",
-        "images": [],
-        "tags": [],
-    },
-    "seller": {
-            "name": "",
-            "user_id": "",
-            "contact_info": {
-                "email": "",
-                "phone": ""
-            },
-            "location": {
-                "city": "",
-                "region": ""
-            }
-        },        
-    "created_at": "",
-    "updated_at": "",
-}
-*/
-/*
-//this is sent when item is created
-const itemData = 
-{
-  "title": "Mountain Bike",
-  "description": "A high-quality mountain bike suitable for all terrains. 27.5-inch wheels, front suspension, and a lightweight aluminum frame.",
-  "price": 450.00,
-  "category": "Sporting Goods",
-  "subCategory1": "-",
-  "subCategory2": "-",
-  "condition": "new",
-  "images": [
-
-  ],
-  "tags": [
-      "mountain bike",
-      "cycling",
-      "sports"
-  ]
-}*/
-
-//this is added to item that is being created, location and name needs to be added
-//to item listing.
-const sellerData = {
-  "seller": {
-    "name": "Mock",
-    "user_id": "Mock id",
-    "contact_info": {
-      "email": "mock@email.com",
-      "phone": "123456789"
-    },
-    "location": {
-      "city": "Helsinki",
-      "region": "Uusimaa"
-    }
-  }
-
-}
-
-function isCategory(category) {
-  if (!categories[category])
-    return false
-  else
-    return true;
-}
-
-function isSubCategory1(category, subCategory) {
-  if (!categories[category]?.[subCategory] && !(subCategory == "-"))
-    return false
-  else
-    return true;
-}
-
-function isSubCategory2(category, subCategory1, subCategory2) {
-  if (!categories[category]?.[subCategory1]?.[subCategory2] && !(subCategory2 == "-"))
-    return false
-  else
-    return true;
-}
-
-const conditions = ["new", "like new", "used", "worn", "broken"]
-function isCondition(condition) {
-  if (conditions.includes(condition) || condition == "-")
-    return true;
-  else
-    return false;
-}
 
 /*test functions
 console.log(isCondition('new'))
@@ -155,7 +45,7 @@ function addOne(itemData) {
   const newItem = {
     id: nextId++,
     ...itemData,
-    ...sellerData,
+   // ...sellerData,
     created_at: now,
     updated_at: now,
   };
@@ -192,13 +82,6 @@ function deleteOneById(id) {
   return false; // Return false if the item was not found
 }
 
-function getAllByCategory(category){
-  if (isCategory(category)){
-    const items = itemArray.filter((item)=> item.category===category)
-    return items
-  }
-  return false
-}
 
 const Item = {
   getAll,
@@ -206,7 +89,6 @@ const Item = {
   findById,
   updateOneById,
   deleteOneById,
-  getAllByCategory,
 };
 
 module.exports = Item;

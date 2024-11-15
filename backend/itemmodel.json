@@ -1,0 +1,22 @@
+
+{
+    "itemData": {
+        "seller_name": "",
+        "title": "",
+        "description": "",
+        "price": 0,
+        "condition": "",
+        "location": {
+            "city": "",
+            "region": "",
+            "zipCode": ""
+        },
+        "categories": {
+            "mainCategory": "",
+            "subCategory1": "",
+            "subCategory2": ""
+        },
+        "images": [],
+        "tags": []
+    }
+}
