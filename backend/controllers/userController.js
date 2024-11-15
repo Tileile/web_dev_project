@@ -1,4 +1,4 @@
-const { addUser, User, comparePassword } = require('../model/user');
+const { addUser, User, comparePassword, getUserID } = require('../model/user');
 const fs = require('fs');
 
 const registerUser = async (req, res) => {
@@ -39,4 +39,14 @@ const loginUser =  async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser };
+const getUserByName = async (req, res) => {
+    const username = req.body.username;
+    const id = await getUserID(username);
+    if (!id) {
+        red.status(400).send('user not found');
+    } else {
+        res.status(200).send(id);
+    }
+}
+
+module.exports = { registerUser, loginUser, getUserByName };

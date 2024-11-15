@@ -15,6 +15,7 @@ const User = mongoose.model('User', userSchema);
 async function hashPassword(password) {
     console.log('hashing password');
     const salt = await bcrypt.genSalt(10);
+    console.log('salt: ' + salt)
     const hashedPassword = await bcrypt.hash(password, salt);
     console.log(hashedPassword);
     return hashedPassword;
@@ -49,4 +50,11 @@ async function addUser(username, password, email, fullName) {
 
 }
 
-module.exports = { addUser, hashPassword, comparePassword, User };
+async function getUserID(username) {
+    const user = await User
+        .findOne({ username: username })
+        .exec();
+    return user._id;
+}
+
+module.exports = { addUser, hashPassword, comparePassword, getUserID, User };
