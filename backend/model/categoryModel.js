@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
-// Define the Categories schema
+// Define the Category schema
 const categorySchema = new Schema({
     mainCategory: { type: String, required: true },
     subCategory1: { type: String, required: true },
@@ -9,6 +9,6 @@ const categorySchema = new Schema({
   });
 
   // Create the Mongoose model
-const Category = mongoose.model('Item', categorySchema);
+const Category = mongoose.model('Category', categorySchema);
 
-module.exports = Item;
+module.exports = {Category, categorySchema};

@@ -1,20 +1,34 @@
-const Item = require('../model/item');
+const Item = require('../model/itemModel');
+const {validateLocationData} = require('../model/validatorFunctions')
 
 // GET /items
-const getAllItems = (req, res) => {
-  const items = Item.getAll();
-  res.json(items);
+const getAllItems = async (req, res) => {
+  try {
+    const items = await Item.find({}).sort({ createdAt: -1 });
+    res.status(200).json(items);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to retrieve items" });
+  }
 };
 
-// POST /items
-const createItem = (req, res) => {
-  const newItem = Item.addOne({ ...req.body }); // Spread the req.body object
+// POST /blogs
+const createItem = async (req, res) => {
+  try {
+    const {location} = req.body;
+    console.log(location)
+    const isValidLocation = await validateLocationData(location.city, location.region);
 
-  if (newItem) {
-    res.json(newItem);
-  } else {
-    // Handle error (e.g., failed to create item)
-    res.status(500).json({ message: "Failed to create item" });
+    if (isValidLocation) {
+      console.log("Location is valid!");
+      const newItem = await Item.create({ ...req.body });
+      res.status(201).json(newItem);
+    } else {
+      console.log("Invalid location data!");
+      res.status(400).json({ message: "Location is not valid"});
+    }
+
+  } catch (error) {
+    res.status(400).json({ message: "Failed to create item", error: error.message });
   }
 };
 

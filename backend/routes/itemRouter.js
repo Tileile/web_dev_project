@@ -6,7 +6,6 @@ const {
     createItem,
     updateItem,
     deleteItem,
-
   } = require("../controllers/itemController")
 
 router.get('/', getAllItems)

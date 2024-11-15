@@ -1,14 +1,12 @@
 const {isCategory, isCondition, isSubCategory1, isSubCategory2} = require('./validatorFunctions')
+const Item = require('..models/itemModel')
+const mongoose = require('mongoose')
+
 let itemArray = [];
 
 let nextId = 1;
 
-/*test functions
-console.log(isCondition('new'))
-console.log(isCategory("Animals & Pet Supplies"))
-console.log(isSubCategory1("Animals & Pet Supplies", 'Live Animals'));
-console.log(isSubCategory2("Animals & Pet Supplies", 'Pet Supplies', 'Pet Sunscreen'))
-*/
+
 function getAll() {
   return itemArray;
 }
