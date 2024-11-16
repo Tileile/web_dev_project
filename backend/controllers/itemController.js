@@ -14,10 +14,8 @@ const getAllItems = async (req, res) => {
 // POST /blogs
 const createItem = async (req, res) => {
   try {
-    const {location} = req.body;
-    console.log(location)
-    const isValidLocation = await validateLocationData(location.city, location.region);
-
+    const {city, region} = req.body;
+    const isValidLocation = await validateLocationData(city, region);
     if (isValidLocation) {
       console.log("Location is valid!");
       const newItem = await Item.create({ ...req.body });
