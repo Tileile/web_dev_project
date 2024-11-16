@@ -1,11 +1,11 @@
 import React from 'react';
 import logo from '../assets/react.svg';
 
-interface NavbarProps {
+interface HeaderProps {
     loggedIn: boolean;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ loggedIn }) => {
+const Header: React.FC<HeaderProps> = ({loggedIn}) => {
     return (
         <nav className="sticky z-50 top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full ">
             <a href="/"><img src={logo} alt="company-logo" /></a>
@@ -25,4 +25,4 @@ const Navbar: React.FC<NavbarProps> = ({ loggedIn }) => {
     );
 };
 
-export default Navbar;
+export default Header;
