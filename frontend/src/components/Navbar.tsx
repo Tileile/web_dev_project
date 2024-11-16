@@ -7,7 +7,7 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({loggedIn}) => {
     return (
-        <nav className="flex items-center justify-between p-4 bg-dark-green text-white">
+        <nav className="sticky top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full ">
             <a href="/"><img src={logo} alt="company-logo" /></a>
             <div className="flex items-center ml-auto space-x-4">
                 {loggedIn ? (
