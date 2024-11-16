@@ -5,6 +5,7 @@ import SignUp from '../components/SignUpScreen'
 import Login from '../components/login/LoginPage'
 import { HtmlHTMLAttributes, useState } from 'react'
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import SearchPage from '../components/search/SearchPage'
 
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             }
           />
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
+          <Route path='/search' element={<SearchPage />} />
         </Routes>
 
 
