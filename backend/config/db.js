@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-require('dotenv').config();
+require('dotenv').config(); // add .env-file to root with PORT and MONGO_URI provided 
 
 const connectDB = async () => {
   try {

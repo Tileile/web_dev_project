@@ -1,12 +1,18 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
-// Define the Category schema
+
+// Define the subcategory schema
+const subcategorySchema = new Schema({
+  name: { type: String, required: true },
+  subcategories: [this] //
+});
+
+// Category schema
 const categorySchema = new Schema({
-    mainCategory: { type: String, required: true },
-    subCategory1: { type: String, required: true },
-    subCategory2: { type: String, required: true }
-  });
+  name: { type: String, required: true },
+  subcategories: [subcategorySchema] // Reference the subcategory schema
+});
 
   // Create the Mongoose model
 const Category = mongoose.model('Category', categorySchema);

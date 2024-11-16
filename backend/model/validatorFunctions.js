@@ -51,13 +51,14 @@ function isCondition(condition) {
 const {Region} = require('./regionModel'); // Import your Region model
 
 const validateLocationData = async (city, region) => {
-    console.log(region, city)
+    //console.log(region, city)
   try {
     // Query the Region collection for the specified region
-    const regionEntry = await Region.findOne({ name: region });
-    console.log(regionEntry)
+    const regionExists = await Region.exists({name:region, cities:city});
+    //
+    //console.log("exists", regionExists)
     // Check if the region exists and the city is part of that region
-    if (regionEntry && regionEntry.cities.includes(city)) {
+    if (regionExists) {
       return true; // Location is valid
     } else {
       return false; // Invalid location
@@ -68,4 +69,55 @@ const validateLocationData = async (city, region) => {
   }
 };
 
-module.exports = { isCondition, isSubCategory1, isSubCategory2, isCategory, validateLocationData};
+
+const {Category} = require('./CategoryModel'); // Import your Region model
+
+const validateMainCategory = async (category) => {
+  //console.log(category)
+try {
+  // Query the Region collection for the specified region
+  const categoryExists = await Category.exists({name:category});
+  //
+  //console.log("exists", regionExists)
+  // Check if the region exists and the city is part of that region
+  if (categoryExists) {
+    return true; // Location is valid
+  } else {
+    return false; // Invalid location
+  }
+} catch (error) {
+  console.error("Error validating location:", error);
+  return false; // In case of an error, consider the location invalid
+}
+};
+
+
+const validateSubCategory1 = async (category, sub) => {
+  console.log(category, sub)
+try {
+  // Query the Region collection for the specified region
+  const categoryExists = await Category.exists({name:category, 'subcategories.name':sub});
+  //
+  //console.log("exists", regionExists)
+  // Check if the region exists and the city is part of that region
+  if (categoryExists) {
+    return true; // Location is valid
+  } else {
+    return false; // Invalid location
+  }
+} catch (error) {
+  console.error("Error validating location:", error);
+  return false; // In case of an error, consider the location invalid
+}
+};
+
+
+module.exports = { 
+  isCondition, 
+  isSubCategory1, 
+  isSubCategory2, 
+  isCategory, 
+  validateLocationData,
+  validateMainCategory,
+  validateSubCategory1
+};

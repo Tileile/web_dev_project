@@ -1,5 +1,9 @@
 const Item = require('../model/itemModel');
-const {validateLocationData} = require('../model/validatorFunctions')
+const {
+  validateLocationData, 
+  validateMainCategory,
+  validateSubCategory1
+} = require('../model/validatorFunctions')
 const mongoose = require('mongoose')
 // GET /items
 const getAllItems = async (req, res) => {
@@ -14,9 +18,13 @@ const getAllItems = async (req, res) => {
 // POST /items
 const createItem = async (req, res) => {
   try {
-    const {city, region} = req.body;
+    const {city, region, mainCategory, subCategory1} = req.body;
     //needs also category validation and condition validation, and user authentication
     const isValidLocation = await validateLocationData(city, region);
+    const isValidMainCategory = await validateMainCategory(mainCategory)
+    const isValidSubCategory1 = await validateSubCategory1(mainCategory, subCategory1);
+    console.log("isSub1:", isValidSubCategory1)
+    console.log(isValidMainCategory)
     if (isValidLocation) {
       console.log("Location is valid!");
       const newItem = await Item.create({ ...req.body });
