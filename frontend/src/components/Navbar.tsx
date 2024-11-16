@@ -5,9 +5,9 @@ interface NavbarProps {
     loggedIn: boolean;
 }
 
-const Navbar: React.FC<NavbarProps> = ({loggedIn}) => {
+const Navbar: React.FC<NavbarProps> = ({ loggedIn }) => {
     return (
-        <nav className="sticky top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full ">
+        <nav className="sticky z-50 top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full ">
             <a href="/"><img src={logo} alt="company-logo" /></a>
             <div className="flex items-center ml-auto space-x-4">
                 {loggedIn ? (
