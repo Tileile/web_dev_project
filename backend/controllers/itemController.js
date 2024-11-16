@@ -1,6 +1,6 @@
 const Item = require('../model/itemModel');
 const {validateLocationData} = require('../model/validatorFunctions')
-
+const mongoose = require('mongoose')
 // GET /items
 const getAllItems = async (req, res) => {
   try {
@@ -11,10 +11,11 @@ const getAllItems = async (req, res) => {
   }
 };
 
-// POST /blogs
+// POST /items
 const createItem = async (req, res) => {
   try {
     const {city, region} = req.body;
+    //needs also category validation and condition validation, and user authentication
     const isValidLocation = await validateLocationData(city, region);
     if (isValidLocation) {
       console.log("Location is valid!");
@@ -31,39 +32,67 @@ const createItem = async (req, res) => {
 };
 
 // GET /items/:itemId
-const getItemById = (req, res) => {
-  const itemId = req.params.itemId;
-  const item = Item.findById(itemId);
-  if (item) {
-    res.json(item);
-  } else {
-    res.status(404).json({ message: "Item not found" });
+const getItemById = async (req, res) => {
+  const { itemId } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(itemId)) {
+    return res.status(400).json({ message: "Invalid item ID" });
+  }
+
+  try {
+    const item = await Item.findById(itemId);
+    if (item) {
+      res.status(200).json(item);
+    } else {
+      res.status(404).json({ message: "item not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ message: "Failed to retrieve item" });
   }
 };
 
-// PUT /items/:itemId
-const updateItem = (req, res) => {
-  const itemId = req.params.itemId;
-  const updatedItem = Item.updateOneById(itemId, { ...req.body }); // Spread the req.body object
 
-  if (updatedItem) {
-    res.json(updatedItem);
-  } else {
-    // Handle update failure (e.g., item not found)
-    res.status(404).json({ message: "Item not found" });
+// PUT /items/:itemId
+const updateItem = async (req, res) => {
+  const { itemId } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(itemId)) {
+    return res.status(400).json({ message: "Invalid item ID" });
+  }
+
+  try {
+    const updatedItem = await Item.findOneAndUpdate(
+      { _id: itemId },
+      { ...req.body },
+      { new: true }
+    );
+    if (updatedItem) {
+      res.status(200).json(updatedItem);
+    } else {
+      res.status(404).json({ message: "Item not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ message: "Failed to update item" });
   }
 };
 
 // DELETE /items/:itemId
-const deleteItem = (req, res) => {
-  const itemId = req.params.itemId;
-  const isDeleted = Item.deleteOneById(itemId);
+const deleteItem = async (req, res) => {
+  const { itemId } = req.params;
 
-  if (isDeleted) {
-    res.json({ message: "Item deleted successfully" });
-  } else {
-    // Handle deletion failure (e.g., item not found)
-    res.status(404).json({ message: "Item not found" });
+  if (!mongoose.Types.ObjectId.isValid(itemId)) {
+    return res.status(400).json({ message: "Invalid Item ID" });
+  }
+
+  try {
+    const deletedItem = await Item.findOneAndDelete({ _id: itemId });
+    if (deletedItem) {
+      res.status(200).json({ message: "Item deleted successfully" });
+    } else {
+      res.status(404).json({ message: "Item not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ message: "Failed to delete item" });
   }
 };
 
