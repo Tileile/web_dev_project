@@ -68,13 +68,4 @@ const validateLocationData = async (city, region) => {
   }
 };
 
-// Example usage in an async context
-const incomingLocation = {
-  city: "Helsinki",
-  region: "Uusimaa"
-};
-
-
-
-
 module.exports = { isCondition, isSubCategory1, isSubCategory2, isCategory, validateLocationData};
