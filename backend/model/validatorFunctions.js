@@ -101,13 +101,34 @@ try {
   //console.log("exists", regionExists)
   // Check if the region exists and the city is part of that region
   if (categoryExists) {
-    return true; // Location is valid
+    return true; // 
   } else {
-    return false; // Invalid location
+    return false; // Invalid category
   }
 } catch (error) {
   console.error("Error validating location:", error);
-  return false; // In case of an error, consider the location invalid
+  return false; // In case of an error, consider the category invalid
+}
+};
+
+
+const validateSubCategory2 = async (category, sub, sub2) => {
+  console.log(category, sub, sub2)
+try {
+  // Query the Region collection for the specified region
+  const categoryExists = await Category.exists({name:category, 
+    'subcategories.name':sub, 'subcategories.subcategories.name': sub2});
+  //
+  //console.log("exists", regionExists)
+  // Check if the region exists and the city is part of that region
+  if (categoryExists) {
+    return true; // 
+  } else {
+    return false; // Invalid category
+  }
+} catch (error) {
+  console.error("Error validating location:", error);
+  return false; // In case of an error, consider the category invalid
 }
 };
 
@@ -119,5 +140,6 @@ module.exports = {
   isCategory, 
   validateLocationData,
   validateMainCategory,
-  validateSubCategory1
+  validateSubCategory1,
+  validateSubCategory2
 };
