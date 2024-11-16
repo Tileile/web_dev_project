@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavigateFunction, RedirectFunction } from 'react-router-dom';
+import { NavigateFunction } from 'react-router-dom';
 
 interface LoginFormProps {
   username: string;
