@@ -19,6 +19,10 @@ function Base({ loggedIn, openSignUp }: any) {
 
 function App() {
   const [isSignUp, setSignUp] = useState(false);
+  const [isMakeAListing, setMakeAListing] = useState(false);
+
+  const openMakeAListing = () => setMakeAListing(true);
+  const closeMakeAListing = () => setMakeAListing(false);
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
@@ -35,8 +39,9 @@ function App() {
           </Route>
 
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
+          <Route path="/sign-up" element={<SignUp />} />
         </Routes>
-        <SignUp isOpen={isSignUp} onClose={closeSignUp} />
+       
       </BrowserRouter>
     </>
   )
