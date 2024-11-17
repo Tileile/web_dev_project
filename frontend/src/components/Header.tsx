@@ -1,5 +1,6 @@
 import React from 'react';
 import logo from '../assets/react.svg';
+import { Link } from 'react-router-dom';
 
 interface HeaderProps {
     loggedIn: boolean;
@@ -17,7 +18,11 @@ const Header: React.FC<HeaderProps> = ({loggedIn}) => {
                     // Render when loggedIn is false
                     <>
                         <a href="/login" className="flex items-center bg-light-green rounded-md px-3 py-1 text-2xl font-bold">Login</a>
-                        <a href="/sign-up" className="flex items-center bg-orange-600 rounded-md px-3 py-1 text-2xl font-bold">Sign up</a>
+                        
+                        <Link
+                        to="/sign-up"
+                        className='className="flex font-bold text-2xl items-center bg-orange-600 rounded-md px-3 py-1 text-2xl font-bold"'
+                        >Sign Up</Link>
                     </>
                 )}
             </div>

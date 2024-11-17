@@ -39,8 +39,9 @@ function App() {
           </Route>
 
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
+          <Route path="/sign-up" element={<SignUp />} />
         </Routes>
-        <SignUp isOpen={isSignUp} onClose={closeSignUp} />
+       
       </BrowserRouter>
     </>
   )
