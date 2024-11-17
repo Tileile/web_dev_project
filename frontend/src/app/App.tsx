@@ -5,7 +5,7 @@ import SignUp from '../components/SignUpScreen'
 import Login from '../components/login/LoginPage'
 import { HtmlHTMLAttributes, useState } from 'react'
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import SearchBar from '../components/searchBar/SearchBar'
+import SearchBar from '../components/search/SearchBar'
 import SearchPage from '../components/search/SearchPage'
 
 

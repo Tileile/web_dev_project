@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { useState } from 'react';
 import { useNavigate } from "react-router-dom";
 
-const SearchBar = () => {
-    const [searchQuery, setSearchQuery] = useState("");
+const SearchBox = ({ query }: { query: string | null }) => {
+    const [searchQuery, setSearchQuery] = useState(query || '');
     const navigate = useNavigate();
 
     const handleSearch = () => {
@@ -12,23 +12,23 @@ const SearchBar = () => {
     };
 
     return (
-        
-        <div className="flex flex-wrap container mx-auto justify-center rounded-[1rem] bg-light-green p-[1rem] mt-[1rem]">
+        <div className='flex'>
             <input
-                className="ml-auto rounded-l-[1rem] pl-1"
+                className="w-full rounded-l-2xl pl-3"
                 type="text"
                 placeholder="Search..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
             />
             <button
-                className="bg-white rounded-r-[1rem] pr-1 bg-gray-100"
+                // TODO: should this use the same color as other buttons so it is clearly a button?
+                className="bg-white rounded-r-2xl pr-1 bg-gray-100"
                 onClick={handleSearch}
             >
                 <i className="fa fa-search p-2"></i>
             </button>
         </div>
-    );
-};
+    )
+}
 
-export default SearchBar;
+export default SearchBox;
