@@ -1,10 +1,21 @@
-import FeaturedItem from '../components/FeaturedItem'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
 import SignUp from '../components/SignUpScreen'
-import MakeAListing from '../components/MakeAListing'
+import Login from '../components/login/LoginPage'
 import { HtmlHTMLAttributes, useState } from 'react'
+import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
+import Home from '../components/Home/Home'
+import Footer from '../components/Footer';
+import Header from '../components/Header';
+import SearchPage from '../components/search/SearchPage';
 
+function Base({ loggedIn, openSignUp }: any) {
+  return (
+    <>
+      <Header loggedIn={loggedIn} />
+      <Outlet />
+      <Footer openSignUp={openSignUp} />
+    </>
+  );
+}
 
 function App() {
   const [isSignUp, setSignUp] = useState(false);
@@ -15,23 +26,22 @@ function App() {
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
-
+  const [loggedIn, setLoggedIn] = useState<boolean>(false);
 
   return (
     <>
-      <Navbar openMakeAListing={openMakeAListing}/>
+      <BrowserRouter>
+        <Routes>
 
-      <MakeAListing isOpen={isMakeAListing} onClose={closeMakeAListing} />
+          <Route path="/" element={<Base loggedIn={loggedIn} openSignUp={openSignUp} />}>
+            <Route index element={<Home />} />
+            <Route path='/search' element={<SearchPage />} />
+          </Route>
 
-      <div className='flex flex-wrap container mx-auto justify-center'>
-        {[...Array(10)].map((_, i) =>
-          <FeaturedItem title={"Example Item " + (i + 1)} img={"https://picsum.photos/300?random=" + i} href='' price="100€" desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!" />
-        )}
-      </div>
-
-      <Footer openSignUp={openSignUp} />
-      
-      <SignUp isOpen={isSignUp} onClose={closeSignUp} />
+          <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
+        </Routes>
+        <SignUp isOpen={isSignUp} onClose={closeSignUp} />
+      </BrowserRouter>
     </>
   )
 }
