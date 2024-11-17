@@ -21,8 +21,7 @@ const SearchBox = ({ query }: { query: string | null }) => {
                 onChange={(e) => setSearchQuery(e.target.value)}
             />
             <button
-                // TODO: should this use the same color as other buttons so it is clearly a button?
-                className="bg-white rounded-r-2xl pr-1 bg-gray-100"
+                className="bg-gray-300 rounded-r-2xl pr-1"
                 onClick={handleSearch}
             >
                 <i className="fa fa-search p-2"></i>

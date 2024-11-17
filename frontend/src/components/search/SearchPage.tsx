@@ -37,9 +37,9 @@ const SearchPage = () => {
         <div>
             <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-20">
                 <div className="flex">
-                    <button className="bg-white rounded-2xl px-3 bg-gray-100">Filters</button>
+                    <button className="bg-white rounded-2xl px-3">Filters</button>
 
-                    <select className="bg-white rounded-2xl px-3 bg-gray-100 mx-5" onChange={(e) => setSort(e.target.value)}>
+                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => setSort(e.target.value)}>
                         <option value="new">Newest</option>
                         <option value="old">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
@@ -48,10 +48,10 @@ const SearchPage = () => {
                         <option value="title-z">Title: Z to A</option>
                     </select>
 
-                    <button className="bg-white rounded-l-2xl px-3 bg-gray-100" onClick={() => setGridView(false)}>
+                    <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => setGridView(false)}>
                         <i className="fa fa-bars"></i>
                     </button>
-                    <button className="bg-white rounded-r-2xl px-3 bg-gray-100" onClick={() => setGridView(true)}>
+                    <button className={"rounded-r-2xl pr-3 pl-2 " + (gridView ? "bg-gray-300" : "bg-white")} onClick={() => setGridView(true)}>
                         <i className="fa fa-th"></i>
                     </button>
                 </div>
@@ -59,10 +59,10 @@ const SearchPage = () => {
                 <SearchBox query={searchParams.get("query")} />
             </div>
 
-            <div className="container mx-auto flex flex-wrap justify-center">
+            <div className="container mx-auto flex flex-wrap justify-center bg-light-green rounded-2xl mt-5 pt-2.5">
                 {pageitems}
             </div>
-        </div>
+        </div >
     );
 }
 
