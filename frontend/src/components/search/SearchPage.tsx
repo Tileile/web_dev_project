@@ -27,7 +27,7 @@ const SearchPage = () => {
         pageitems = <p>No items found</p>;
     } else {
         if (gridView) {
-            pageitems = items.map((item, i) => <FeaturedItem key={i} title={item.name} img={item.image} href='' price={item.price + "€"} desc={item.description} />);
+            pageitems = items.map((item, i) => <FeaturedItem key={i} item={item} />);
         } else {
             pageitems = items.map((item, i) => <SearchItem key={i} item={item} />);
         }

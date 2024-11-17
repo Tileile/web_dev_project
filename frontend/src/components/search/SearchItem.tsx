@@ -1,16 +1,7 @@
 import { Link } from 'react-router-dom';
+import { Item } from '../../types';
 
-interface SearchItem {
-    id: number;
-    name: string;
-    location: string;
-    description: string;
-    price: number;
-    image: string;
-    date: Date;
-}
-
-const SearchItem = ({ item }: { item: SearchItem }) => {
+const SearchItem = ({ item }: { item: Item }) => {
     return (
         <Link to={`/item/${item.id}`} className='flex flex-wrap py-5 mx-5 my-2.5 bg-main-bg rounded-2xl'>
             <div className="searchitem-info flex-1 px-5">
