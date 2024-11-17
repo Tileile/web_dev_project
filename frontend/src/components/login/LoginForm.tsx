@@ -1,12 +1,12 @@
 import React from 'react';
-import { NavigateFunction, RedirectFunction } from 'react-router-dom';
+import { NavigateFunction } from 'react-router-dom';
 
 interface LoginFormProps {
   username: string;
   password: string;
   error: string;
-  setUsername: React.Dispatch<React.SetStateAction<string>>;
-  setPassword: React.Dispatch<React.SetStateAction<string>>;
+  setUsername: (value: string) => void;
+  setPassword: (value: string) => void;
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   navigate: NavigateFunction;
 }
