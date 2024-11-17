@@ -1,24 +1,66 @@
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+
 import SearchItem from "./SearchItem";
+import FeaturedItem from "../FeaturedItem";
+import SearchBox from "./SearchBox";
 
 const SearchPage = () => {
+    const [searchParams, _] = useSearchParams();
+    const [sort, setSort] = useState("new");
+    const [gridView, setGridView] = useState(false);
+
+    const items = [...Array(100)].map((_, i) => {
+        return {
+            id: 0,
+            name: "Example Item " + (i + 1),
+            location: "Example Location",
+            description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!",
+            price: 100,
+            image: "https://picsum.photos/1000?random=" + i,
+            date: new Date()
+        }
+    });
+
+    let pageitems;
+    if (items.length === 0) {
+        pageitems = <p>No items found</p>;
+    } else {
+        if (gridView) {
+            pageitems = items.map((item, i) => <FeaturedItem key={i} title={item.name} img={item.image} href='' price={item.price + "€"} desc={item.description} />);
+        } else {
+            pageitems = items.map((item, i) => <SearchItem key={i} item={item} />);
+        }
+    }
+
     return (
         <div>
-            <div className="container mx-auto bg-main-bg rounded-xl p-5 mt-10">
-                <p>todo: searchbar & filter</p>
+            <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-20">
+                <div className="flex">
+                    <button className="bg-white rounded-2xl px-3 bg-gray-100">Filters</button>
+
+                    <select className="bg-white rounded-2xl px-3 bg-gray-100 mx-5" onChange={(e) => setSort(e.target.value)}>
+                        <option value="new">Newest</option>
+                        <option value="old">Oldest</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="title-a">Title: A to Z</option>
+                        <option value="title-z">Title: Z to A</option>
+                    </select>
+
+                    <button className="bg-white rounded-l-2xl px-3 bg-gray-100" onClick={() => setGridView(false)}>
+                        <i className="fa fa-bars"></i>
+                    </button>
+                    <button className="bg-white rounded-r-2xl px-3 bg-gray-100" onClick={() => setGridView(true)}>
+                        <i className="fa fa-th"></i>
+                    </button>
+                </div>
+
+                <SearchBox query={searchParams.get("query")} />
             </div>
 
-            <div className="container mx-auto">
-                {[...Array(10)].map((_, i) =>
-                    <SearchItem key={i} item={{
-                        id: 0,
-                        name: "Example Item " + (i + 1),
-                        location: "Example Location",
-                        description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!",
-                        price: 100,
-                        image: "https://picsum.photos/1000?random=" + i,
-                        date: new Date()
-                    }} />
-                )}
+            <div className="container mx-auto flex flex-wrap justify-center">
+                {pageitems}
             </div>
         </div>
     );

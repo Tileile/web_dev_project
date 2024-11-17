@@ -12,7 +12,7 @@ const SearchBox = ({ query }: { query: string | null }) => {
     };
 
     return (
-        <div className='flex'>
+        <div className='flex flex-1'>
             <input
                 className="w-full rounded-l-2xl pl-3"
                 type="text"
