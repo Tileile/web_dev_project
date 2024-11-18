@@ -1,4 +1,4 @@
-const { addUser, User, comparePassword, getUserID } = require('../model/user');
+const { addUser, User, comparePassword, getUserID, sendMessage, fetchMessages } = require('../model/user');
 const fs = require('fs');
 
 const registerUser = async (req, res) => {
@@ -35,7 +35,7 @@ const loginUser =  async (req, res) => {
             res.status(400).send('password or username incorrect');
         }
     } catch (error) {
-        res.status(500).send('error');
+        res.status(500).send('error: ' + error);
     }
 }
 
@@ -49,4 +49,28 @@ const getUserByName = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, getUserByName };
+const sendMessageToUser = async (req, res) => {
+    const { sender, receiver, message } = req.body;
+    try {
+        const result = await sendMessage(sender, receiver, message);
+        if (result.success) {
+            res.status(201).send(result.message);
+        } else {
+            res.status(400).send(result.message);
+        }
+    } catch (error) {
+        res.status(500).send('error: ' + error);
+    }
+}
+
+const fetchMessagesByUser = async (req, res) => {
+    const username = req.body.username;
+    const messages = await fetchMessages(username);
+    if (!messages) {
+        res.status(400).send('no messages found');
+    } else {
+        res.status(200).send(messages);
+    }
+}
+
+module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser };

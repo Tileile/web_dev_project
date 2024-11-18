@@ -11,6 +11,14 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model('User', userSchema);
 
+const messageSchema = new mongoose.Schema({
+    sender: { type: String, ref: 'User' },
+    receiver: { type: String, ref: 'User' },
+    message: { type: String, required: true }
+});
+
+const Message = mongoose.model('Message', messageSchema);
+
 // Hashing password
 async function hashPassword(password) {
     console.log('hashing password');
@@ -57,4 +65,31 @@ async function getUserID(username) {
     return user._id;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, User };
+async function sendMessage(sender, receiver, message) {
+    const senderName = await User
+        .findOne({ username : sender })
+        .exec();
+    const receiverName = await User
+        .findOne({ username: receiver })
+        .exec();
+    const messageContent = new Message({ sender: senderName.username, receiver: receiverName.username, message: message });
+    try {
+        await messageContent.save();
+        return { success: true, message: 'Message sent successfully' };
+    } catch (error) {
+        console.error('Error sending message', error);
+        return { success: false, message: 'Error sending message' };
+    }
+}
+
+async function fetchMessages(username) {
+    const user = await User
+        .findOne({ username: username })
+        .exec();
+    const messages = await Message
+        .find({ receiver: user.username })
+        .exec();
+    return messages;
+}
+
+module.exports = { addUser, hashPassword, comparePassword, getUserID, sendMessage, fetchMessages, User };
