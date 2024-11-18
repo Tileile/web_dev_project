@@ -92,23 +92,24 @@ type Action =
         return (
             <div className='flex flex-col justify-center bg-light-green items-center md:my-[150px] py-9 w-full h-full'>
                   
-                <div className='flex flex-col relative bg-accent-bg shadow-2xl p-8 w-1/2 space-around justify-center items-center'>
+                <div className='flex flex-col relative bg-accent-bg shadow-2xl border border-4 border-dark-green p-4 md:p-8 w-full md:w-1/2 max-w-[90%] space-around justify-center items-center'>
 
                 <h2 className='font-bold text-2xl '>
                     {isSubmitted ? "Listing created!" : "Create a listing"}
                 </h2> 
                 
-                    <form onSubmit={handleSubmit} className="flex flex-col py-1 font-bold w-full space-around">
-                        <div  className='flex flex-col md:flex-row space-between justify-center'>
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-4 py-1 font-bold w-full space-around">
+                        <div  className='flex flex-wrap gap-4 flex-col md:flex-row space-between justify-center items-center'>
 
-                            <div id="imageContainer" className='md:mx-10 px-5 md:px-10 border border-2 border-black rounded-lg'>
-                                <img src={state.image} alt="Product" className='w-32 h-32'/>
+                            <div id="imageContainer" className='md:mx-10 p-4 md:p-10 border border-2 border-black rounded-lg w-64 aspect-square overflow-hidden flex items-center justify-center'>
+                                <img src={state.image} alt="Product" className='w-full h-full object-cover'/>
                             </div>
 
-                            <div id="input-fieldit">
+                            <div id="input-fieldit" className='flex flex-col gap-4 w-full md:w-1/2'>
                                 <div className='flex flex-col'>
-                                    <label htmlFor="Title">Title</label>
-                                    <input type="text"
+                                    <label htmlFor="Title"  className='text-base md:text-lg py-1'>Title</label>
+                                    <input className='text-base md:text-lg p-1 border border-dark-green rounded w-full'
+                                    type="text"
                                     placeholder='Add title'
                                     value={state.title}
                                     onChange={(e) => dispatch({ type: 'SET_TITLE', payload: e.target.value })}
@@ -116,8 +117,8 @@ type Action =
                                 </div>
 
                                 <div className='flex flex-col py-1'>
-                                    <label htmlFor="Price">Price</label>
-                                    <input type="text"
+                                    <label htmlFor="Price"  className='text-base md:text-lg py-1'>Price</label>
+                                    <input className='text-base md:text-lg p-1 border border-dark-green rounded w-full' type="text"
                                         placeholder='0,00'
                                         value={state.price}
                                         onChange={(e) => {
@@ -130,8 +131,8 @@ type Action =
                                 </div>
 
                                 <div className='flex flex-col py-1'>
-                                    <label htmlFor="Category">Category</label>
-                                    <input type="text"
+                                    <label  className='text-base md:text-lg py-1' htmlFor="Category">Category</label>
+                                    <input  className='text-base md:text-lg p-1 border border-dark-green rounded w-full' type="text"
                                     placeholder='category'
                                     value={state.category}
                                     onChange={(e) => dispatch({ type: 'SET_CATEGORY', payload: e.target.value})} 
@@ -139,8 +140,8 @@ type Action =
                                 </div>
 
                                 <div className='flex flex-col py-1'>
-                                    <label htmlFor="Condition">Condition</label>
-                                    <input type="text"
+                                    <label className='text-base md:text-lg py-1' htmlFor="Condition">Condition</label>
+                                    <input className='text-base md:text-lg p-1 border border-dark-green rounded w-full' type="text"
                                     placeholder='Perfect, Good, Fair, Poor'
                                     value={state.condition}
                                     onChange={e => dispatch({ type: 'SET_CONDITION', payload: e.target.value})}
@@ -148,8 +149,8 @@ type Action =
                                 </div>
 
                                 <div className='flex flex-col py-1'>
-                                    <label htmlFor="Tag">Tags</label>
-                                    <input
+                                    <label className='text-base md:text-lg py-1' htmlFor="Tag">Tags</label>
+                                    <input className='text-base md:text-lg p-1 border border-dark-green rounded w-full'
                                     type="text"
                                     placeholder="Add Tag"
                                     onKeyDown={(e) => {
@@ -182,18 +183,18 @@ type Action =
                         </div>
 
                             <div className='flex flex-col py-1'>
-                                <label htmlFor="Description">Description</label>
-                                <textarea
+                                <label className='text-base md:text-lg py-2 md:py-4'  htmlFor="Description">Description</label>
+                                <textarea className='p-5'
                                 placeholder="Add description"
                                 value={state.description}
                                 onChange={(e) => dispatch({ type: 'SET_DESCRIPTION', payload: e.target.value})} 
                                 />
                             </div>
 
-                            <div id="napit" className='flex'>
-                                <button type="submit">Create Listing</button>
+                            <div id="napit" className='flex gap-2 justify-center'>
+                                <button type="submit" className='bg-green-300 text-dark-green hover:text-main-bg px-4 py-2 rounded hover:bg-green-500'>Create Listing</button>
                         
-                                <button type="button" onClick={handleClose}>
+                                <button type="button" onClick={handleClose} className='bg-slate-200 hover:bg-slate-400 px-4 py-2'>
                                     Cancel
                                 </button>
                             </div>
