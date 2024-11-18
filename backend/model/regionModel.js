@@ -10,4 +10,4 @@ const regionSchema = new Schema({
 // Create the Mongoose model
 const Region = mongoose.model('Region', regionSchema);
 
-module.exports = {Region, regionSchema};
+module.exports = Region;

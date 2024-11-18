@@ -2,10 +2,10 @@ const express = require('express')
 const router = express.Router();
 
 const {
-getItemsByCategory
+getItemsByQuery
 } = require("../controllers/searchControllers")
 
 //not working yet, only placeholder
-//router.get('/:category', getItemsByCategory)
+router.get('/', getItemsByQuery)
 
 module.exports =  router;

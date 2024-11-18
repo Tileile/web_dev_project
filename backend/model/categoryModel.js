@@ -17,4 +17,4 @@ const categorySchema = new Schema({
   // Create the Mongoose model
 const Category = mongoose.model('Category', categorySchema);
 
-module.exports = {Category, categorySchema};
+module.exports = Category;

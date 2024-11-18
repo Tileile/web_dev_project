@@ -40,7 +40,7 @@ const itemDataSchema = new Schema({
     subCategory2:{ type:String, required: true},
     images: { type: [String], default: [] },  // Array of image URLs
     tags: { type: [String], default: [] }     // Array of tags
-});
+}, { timestamps: true });
 
 // Create the Mongoose model
 const Item = mongoose.model('Item', itemDataSchema);

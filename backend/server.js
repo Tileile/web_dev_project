@@ -7,13 +7,7 @@ const mongoose = require('mongoose');
 const userRoutes = require('./routes/userRoutes');
 const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
-
-
-
-const itemRouter = require('./routes/itemRouter')
-
-
-
+const categoryRouter = require('./routes/categoryRouter')
 app.use(express.json());
 app.use(cors());
 
@@ -24,7 +18,7 @@ connectDB();
 app.use('/user', userRoutes);
 app.use('/items', itemRouter)
 app.use('/search', searchRouter)
-
+app.use('/categories', categoryRouter)
 
 
 const port = process.env.PORT || 4000;

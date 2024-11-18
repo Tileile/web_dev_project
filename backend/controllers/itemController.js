@@ -1,13 +1,9 @@
 const Item = require('../model/itemModel');
 const {
   validateLocationData, 
-  isCategory
-  //validateMainCategory,
-  //validateSubCategory1,
- // validateSubCategory2,
-  //isSubCategory1
 } = require('../model/validatorFunctions')
 
+const {isCategory} = require('../model/category')
 const mongoose = require('mongoose')
 // GET /items
 const getAllItems = async (req, res) => {
@@ -109,10 +105,31 @@ const deleteItem = async (req, res) => {
   }
 };
 
+// GET /items/user/:userId
+const getItemsByUserId = async (req, res) => {
+  const { userId } = req.params;
+
+  if (false){// use when user id implemented(!mongoose.Types.ObjectId.isValid(userId)) {
+    return res.status(400).json({ message: "Invalid user ID" });
+  }
+
+  try {
+    const items = await Item.find({seller_id:userId});
+    if (items) {
+      res.status(200).json(items);
+    } else {
+      res.status(404).json({ message: "Items not found" });
+    }
+  } catch (error) {
+    res.status(500).json({ message: "Failed to retrieve item" });
+  }
+};
+
 module.exports = {
   getAllItems,
   getItemById,
   createItem,
   updateItem,
   deleteItem,
+  getItemsByUserId
 };
