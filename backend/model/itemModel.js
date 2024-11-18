@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
 /* data model
+_id, createdAt and updatedAt will be created by database and will be sent back when getted
 {
     "seller_name": "pekka",
     "seller_id": "m2fp3m32m",
