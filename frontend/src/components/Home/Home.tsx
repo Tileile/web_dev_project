@@ -11,7 +11,7 @@ const Home: React.FC = () => {
                 <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto'>
                     {[...Array(10)].map((_, i) =>
                         <FeaturedItem key={i} item={{
-                            id: i,
+                            id: i+1,
                             name: "Example Item " + (i + 1),
                             location: "helsinki",
                             description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!",

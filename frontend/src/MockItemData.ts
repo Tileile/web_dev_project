@@ -1,19 +1,21 @@
 interface Item {
     id: number;
-    name: string;
+    title: string;
     location: string;
     description: string;
     price?: number;
+    seller: string;
     image: string[];
     date: Date;
 }
 
-const mockDataListing: Item[] = [
+const mockData: Item[] = [
     {
         id: 1,
-        name: "Vintage Watch",
+        title: "Vintage Watch",
         location: "New York, USA",
         description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, error.",
+        seller: "Emma Davis",
         price: 150,
         image: [
             "https://picsum.photos/300?random=1",
@@ -24,9 +26,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 2,
-        name: "Antique Vase",
+        title: "Antique Vase",
         location: "London, UK",
         description: "Exercitationem, vero. Asperiores fuga eveniet optio itaque reiciendis.",
+        seller: "James Wilson",
         price: 100,
         image: [
             "https://picsum.photos/300?random=4",
@@ -37,9 +40,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 3,
-        name: "Handmade Painting",
+        title: "Handmade Painting",
         location: "Paris, France",
         description: "Molestiae nisi repellendus ipsum labore amet reprehenderit harum.",
+        seller: "Olivia Martinez",
         price: 200,
         image: [
             "https://picsum.photos/300?random=7",
@@ -50,9 +54,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 4,
-        name: "Gaming Console",
+        title: "Gaming Console",
         location: "Tokyo, Japan",
         description: "Voluptates dicta, obcaecati velit nobis nemo cum sapiente.",
+        seller: "Noah Smith",
         price: 50,
         image: [
             "https://picsum.photos/300?random=10",
@@ -63,9 +68,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 5,
-        name: "Professional Camera",
+        title: "Professional Camera",
         location: "Berlin, Germany",
         description: "Dolorum, quidem deleniti. Repellendus aspernatur aliquid eos labore.",
+        seller: "Ava Johnson",
         price: 300,
         image: [
             "https://picsum.photos/300?random=13",
@@ -76,9 +82,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 6,
-        name: "Classic Guitar",
+        title: "Classic Guitar",
         location: "Los Angeles, USA",
         description: "Beautiful acoustic guitar, perfect for beginners and professionals.",
+        seller: "William Lee",
         price: 250,
         image: [
             "https://picsum.photos/300?random=16",
@@ -89,9 +96,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 7,
-        name: "Leather Jacket",
+        title: "Leather Jacket",
         location: "Milan, Italy",
         description: "Premium leather jacket, ideal for fashion-forward individuals.",
+        seller: "Isabella Brown",
         price: 180,
         image: [
             "https://picsum.photos/300?random=19",
@@ -102,9 +110,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 8,
-        name: "Electric Scooter",
+        title: "Electric Scooter",
         location: "Berlin, Germany",
         description: "Eco-friendly electric scooter for fast urban commuting.",
+        seller: "Liam Harris",
         price: 400,
         image: [
             "https://picsum.photos/300?random=22",
@@ -115,9 +124,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 9,
-        name: "Smartphone",
+        title: "Smartphone",
         location: "Seoul, South Korea",
         description: "High-tech smartphone with all the latest features and specs.",
+        seller: "Mia Clark",
         price: 600,
         image: [
             "https://picsum.photos/300?random=25",
@@ -128,9 +138,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 10,
-        name: "Vintage Typewriter",
+        title: "Vintage Typewriter",
         location: "Paris, France",
         description: "A fully functional, retro typewriter in mint condition.",
+        seller: "Benjamin Lewis",
         price: 120,
         image: [
             "https://picsum.photos/300?random=28",
@@ -141,9 +152,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 11,
-        name: "Antique Mirror",
+        title: "Antique Mirror",
         location: "Rome, Italy",
         description: "Gorgeous antique mirror with intricate designs, a true piece of art.",
+        seller: "Sophia Walker",
         price: 250,
         image: [
             "https://picsum.photos/300?random=31",
@@ -154,9 +166,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 12,
-        name: "Smartwatch",
+        title: "Smartwatch",
         location: "San Francisco, USA",
         description: "Latest model smartwatch with fitness tracking and notifications.",
+        seller: "Elijah King",
         price: 180,
         image: [
             "https://picsum.photos/300?random=34",
@@ -167,9 +180,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 13,
-        name: "Luxury Handbag",
+        title: "Luxury Handbag",
         location: "Paris, France",
         description: "Exclusive luxury handbag with timeless design.",
+        seller: "Amelia Allen",
         price: 500,
         image: [
             "https://picsum.photos/300?random=37",
@@ -180,9 +194,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 14,
-        name: "Mountain Bike",
+        title: "Mountain Bike",
         location: "Denver, USA",
         description: "Durable mountain bike with top-of-the-line components.",
+        seller: "Lucas Scott",
         price: 350,
         image: [
             "https://picsum.photos/300?random=40",
@@ -193,9 +208,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 15,
-        name: "Camping Tent",
+        title: "Camping Tent",
         location: "Vancouver, Canada",
         description: "Spacious camping tent for outdoor adventures.",
+        seller: "Harper Young",
         price: 150,
         image: [
             "https://picsum.photos/300?random=43",
@@ -206,9 +222,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 16,
-        name: "Electric Guitar",
+        title: "Electric Guitar",
         location: "Nashville, USA",
         description: "High-quality electric guitar, perfect for all types of music.",
+        seller: "Alexander Taylor",
         price: 500,
         image: [
             "https://picsum.photos/300?random=46",
@@ -219,9 +236,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 17,
-        name: "Designer Sneakers",
+        title: "Designer Sneakers",
         location: "Tokyo, Japan",
         description: "Limited edition designer sneakers, both stylish and comfortable.",
+        seller: "Evelyn Green",
         price: 220,
         image: [
             "https://picsum.photos/300?random=49",
@@ -232,9 +250,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 18,
-        name: "Smart Home Speaker",
+        title: "Smart Home Speaker",
         location: "Austin, USA",
         description: "Advanced smart speaker with voice assistant and great sound quality.",
+        seller: "Samuel Adams",
         price: 130,
         image: [
             "https://picsum.photos/300?random=52",
@@ -245,9 +264,10 @@ const mockDataListing: Item[] = [
     },
     {
         id: 19,
-        name: "Kitchen Mixer",
+        title: "Kitchen Mixer",
         location: "Chicago, USA",
         description: "High-performance kitchen mixer for all your cooking needs.",
+        seller: "Chloe Carter",
         price: 180,
         image: [
             "https://picsum.photos/300?random=55",
@@ -258,3 +278,4 @@ const mockDataListing: Item[] = [
     }
 ]
 
+export default mockData;

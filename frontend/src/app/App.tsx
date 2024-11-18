@@ -6,6 +6,7 @@ import Home from '../components/home/Home'
 import SearchPage from '../components/search/SearchPage';
 import Base from '../components/pageBase/Base'
 import MakeAListing from '../components/listing/MakeAListing';
+import Listing from '../components/listing/Listing';
 
 
 function App() {
@@ -27,14 +28,14 @@ function App() {
           <Route path="/" element={<Base loggedIn={loggedIn} openSignUp={openSignUp} />}>
             <Route index element={<Home />} />
             <Route path='/search' element={<SearchPage />} />
-            <Route path='item/:id' element={<MakeAListing />}/>
+            <Route path='item/:id' element={<Listing />} />
           </Route>
 
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
           <Route path="/sign-up" element={<SignUp />} />
           <Route path="/make-listing" element={<MakeAListing />} />
         </Routes>
-       
+
       </BrowserRouter>
     </>
   )
