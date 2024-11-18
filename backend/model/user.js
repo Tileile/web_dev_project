@@ -6,6 +6,9 @@ const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     hashedPassword: { type: String, required: true },
     email: { type: String, required: true },
+    phone: { type: String, required: true },
+    city: { type: String, required: true },
+    region: { type: String, required: true },
     fullName: { type: String, required: true }
 });
 
@@ -35,13 +38,16 @@ async function comparePassword(inputPw, hashPw) {
 }
 
 // Adding user to the json file
-async function addUser(username, password, email, fullName) {
+async function addUser(username, password, email, phone, city, region, fullName) {
     const hashedPassword = await hashPassword(password);
 
     const user = new User({
         username: username,
         hashedPassword: hashedPassword,
         email: email,
+        phone: phone,
+        city: city,
+        region: region,
         fullName: fullName
     });
 
@@ -63,6 +69,17 @@ async function getUserID(username) {
         .findOne({ username: username })
         .exec();
     return user._id;
+}
+
+async function getUserInfo(username) {
+    const user = await User
+        .findOne({ username: username })
+        .exec();
+    return user;
+}
+
+async function saveListing(listing) {
+    
 }
 
 async function sendMessage(sender, receiver, message) {
@@ -92,4 +109,4 @@ async function fetchMessages(username) {
     return messages;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, sendMessage, fetchMessages, User };
+module.exports = { addUser, hashPassword, comparePassword, getUserID, getUserInfo, sendMessage, fetchMessages, User };

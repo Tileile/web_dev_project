@@ -1,18 +1,18 @@
+require('dotenv').config();
 const express = require('express');
 const app = express();
 const cors = require('cors');
 const mongoose = require('mongoose');
 const userRoutes = require('./routes/userRoutes');
-
-const itemRouter = require('./routes/itemRouter')
-
-
+const itemRouter = require('./routes/itemRouter');
+const verifyToken = require('./middleware/verifyToken');
 
 app.use(express.json());
 app.use(cors());
 
+
 // replace <username> and <passwd> with your username and password
-mongoose.connect('mongodb+srv://<username>:<passw>9@swapspace.fqea1.mongodb.net/swapspace?retryWrites=true&w=majority', {
+mongoose.connect('mongodb+srv://<username>:<passw>@swapspace.fqea1.mongodb.net/swapspace?retryWrites=true&w=majority', {
 })
 .then(() => {
   console.log("Connected to the database");
