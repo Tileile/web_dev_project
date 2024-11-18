@@ -12,7 +12,7 @@ const SearchPage = () => {
 
     const items = [...Array(100)].map((_, i) => {
         return {
-            id: 0,
+            id: i,
             name: "Example Item " + (i + 1),
             location: "Example Location",
             description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!",
