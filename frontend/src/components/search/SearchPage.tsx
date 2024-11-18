@@ -59,7 +59,7 @@ const SearchPage = () => {
                 <SearchBox query={searchParams.get("query")} />
             </div>
 
-            <div className="container mx-auto flex flex-wrap justify-center bg-light-green rounded-2xl mt-5 pt-2.5">
+            <div className={"container mx-auto bg-light-green rounded-2xl mt-5 pt-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
                 {pageitems}
             </div>
         </div >

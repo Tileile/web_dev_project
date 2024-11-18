@@ -1,5 +1,3 @@
-import Header from "../Header"
-import Footer from "../Footer"
 import SearchBar from "../search/SearchBar"
 import FeaturedItem from "../FeaturedItem"
 
@@ -10,7 +8,7 @@ const Home: React.FC = () => {
         <div>
             <>
                 <SearchBar />
-                <div className='flex flex-wrap container mx-auto justify-center'>
+                <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto'>
                     {[...Array(10)].map((_, i) =>
                         <FeaturedItem key={i} item={{
                             id: i,
