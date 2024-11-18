@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 
 /* data model
-"user": {
+{
     "username": "",
     "hashedPassword": ""
     "email": "",
