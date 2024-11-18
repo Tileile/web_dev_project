@@ -2,7 +2,7 @@ import SignUp from '../components/SignUpScreen'
 import Login from '../components/login/LoginPage'
 import { HtmlHTMLAttributes, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
-import Home from '../components/Home/Home'
+import Home from '../components/home/Home'
 import SearchPage from '../components/search/SearchPage';
 import Base from '../components/pageBase/Base'
 import MakeAListing from '../components/listing/MakeAListing';
