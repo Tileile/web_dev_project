@@ -90,7 +90,7 @@ type Action =
         };
 
         return (
-            <div className='flex flex-col justify-center items-center my-20 w-full'>
+            <div className='flex flex-col justify-center bg-light-green items-center md:my-[150px] py-9 w-full h-full'>
                   
                 <div className='flex flex-col relative bg-accent-bg shadow-2xl p-8 w-1/2 space-around justify-center items-center'>
 
@@ -99,9 +99,9 @@ type Action =
                 </h2> 
                 
                     <form onSubmit={handleSubmit} className="flex flex-col py-1 font-bold w-full space-around">
-                        <div  className='flex space-around justify-center'>
+                        <div  className='flex flex-col md:flex-row space-between justify-center'>
 
-                            <div id="imageContainer" className='mx-10 px-10 border border-2 border-black rounded-lg'>
+                            <div id="imageContainer" className='md:mx-10 px-5 md:px-10 border border-2 border-black rounded-lg'>
                                 <img src={state.image} alt="Product" className='w-32 h-32'/>
                             </div>
 
@@ -164,7 +164,7 @@ type Action =
                                     />
                                 </div>
 
-                                <div className='p-1 flex'>
+                                <div className='p-1 flex flex-wrap overflow-hidden'>
                                     {state.tags.map((tag, index) => (
                                         <span className='p-1 border border-1 border-black rounded-lg m-1   ' key={index}>
                                         {tag} 
