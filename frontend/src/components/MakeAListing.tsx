@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 interface Listing {
     title: string;
     description: string;
-    price: number;
+    price: string;
     category: string;
     condition: string;
     image: string;
@@ -16,7 +16,7 @@ interface Listing {
 type Action = 
     | { type: 'SET_TITLE'; payload: string }
     | { type: 'SET_DESCRIPTION'; payload: string }
-    | { type: 'SET_PRICE'; payload: number }
+    | { type: 'SET_PRICE'; payload: string }
     | { type: 'SET_CATEGORY'; payload: string }
     | { type: 'SET_CONDITION'; payload: string }
     | { type: 'SET_IMAGE'; payload: string }
@@ -28,7 +28,7 @@ type Action =
     const initialState: Listing = {
         title: "",
         description: "",
-        price: 0,
+        price: "",
         category: "",
         condition: "",
         image: "",
@@ -71,7 +71,7 @@ type Action =
         const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
             e.preventDefault();
 
-            if (!state.title || !state.description || !state.price || !state.category || !state.condition || !state.image) {
+            if (!state.title || !state.description || !state.price || !state.category || !state.condition ) {
                 alert("Please fill in all fields"); // Tämä nyt vaan tässä vaiheessa, pitää tehdä joku custom viesti
                 return;
             }
@@ -90,85 +90,120 @@ type Action =
         };
 
         return (
-            <div>
-                <h2>
+            <div className='flex flex-col justify-center items-center my-20 w-full'>
+                  
+                <div className='flex flex-col relative bg-accent-bg shadow-2xl p-8 w-1/2 space-around justify-center items-center'>
+
+                <h2 className='font-bold text-2xl '>
                     {isSubmitted ? "Listing created!" : "Create a listing"}
-                </h2>
-                <form onSubmit={handleSubmit}>
-                    <input type="text"
-                    placeholder='Title'
-                    value={state.title}
-                    onChange={(e) => dispatch({ type: 'SET_TITLE', payload: e.target.value })}
-                    />
+                </h2> 
+                
+                    <form onSubmit={handleSubmit} className="flex flex-col py-1 font-bold w-full space-around">
+                        <div  className='flex space-around justify-center'>
 
-                    <input type="text"
-                    placeholder="description"
-                    value={state.description}
-                    onChange={(e) => dispatch({ type: 'SET_DESCRIPTION', payload: e.target.value})} 
-                    />
+                            <div id="imageContainer" className='mx-10 px-10 border border-2 border-black rounded-lg'>
+                                <img src={state.image} alt="Product" className='w-32 h-32'/>
+                            </div>
 
-                    <input type="text"
-                    placeholder='price'
-                    value={state.price}
-                    onChange={(e) => dispatch({ type: 'SET_PRICE', payload: Number(e.target.value)})}
-                    />
+                            <div id="input-fieldit">
+                                <div className='flex flex-col'>
+                                    <label htmlFor="Title">Title</label>
+                                    <input type="text"
+                                    placeholder='Add title'
+                                    value={state.title}
+                                    onChange={(e) => dispatch({ type: 'SET_TITLE', payload: e.target.value })}
+                                    />
+                                </div>
 
-                    <input type="text"
-                    placeholder='category'
-                    value={state.category}
-                    onChange={(e) => dispatch({ type: 'SET_CATEGORY', payload: e.target.value})} 
-                    />
+                                <div className='flex flex-col py-1'>
+                                    <label htmlFor="Price">Price</label>
+                                    <input type="text"
+                                        placeholder='0,00'
+                                        value={state.price}
+                                        onChange={(e) => {
+                                            const value = e.target.value;
+                                            if (/^\d*[.,]?\d*$/.test(value)) {
+                                                // const converted = value.replace(',', '.');
+                                                dispatch({ type: 'SET_PRICE', payload: value});}
+                                                }}
+                                    />
+                                </div>
 
-                    <input type="text"
-                    placeholder='condition'
-                    value={state.condition}
-                    onChange={e => dispatch({ type: 'SET_CONDITION', payload: e.target.value})}
-                    />
+                                <div className='flex flex-col py-1'>
+                                    <label htmlFor="Category">Category</label>
+                                    <input type="text"
+                                    placeholder='category'
+                                    value={state.category}
+                                    onChange={(e) => dispatch({ type: 'SET_CATEGORY', payload: e.target.value})} 
+                                    />
+                                </div>
 
-                    <input
-                    type="text"
-                    placeholder="Image URL"
-                    value={state.image}
-                    onChange={(e) => dispatch({ type: 'SET_IMAGE', payload: e.target.value })}
-                    />
+                                <div className='flex flex-col py-1'>
+                                    <label htmlFor="Condition">Condition</label>
+                                    <input type="text"
+                                    placeholder='Perfect, Good, Fair, Poor'
+                                    value={state.condition}
+                                    onChange={e => dispatch({ type: 'SET_CONDITION', payload: e.target.value})}
+                                    />
+                                </div>
 
-                    <input
-                    type="text"
-                    placeholder="Add Tag"
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            if (e.currentTarget.value.trim() !== '') {
-                                dispatch({ type: 'ADD_TAG', payload: e.currentTarget.value.trim() });
-                                e.currentTarget.value = ''; // Clear the input
-                            }
-                            }           
-                        }}
-                    />
+                                <div className='flex flex-col py-1'>
+                                    <label htmlFor="Tag">Tags</label>
+                                    <input
+                                    type="text"
+                                    placeholder="Add Tag"
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                        if (e.currentTarget.value.trim() !== '') {
+                                            dispatch({ type: 'ADD_TAG', payload: e.currentTarget.value.trim() });
+                                            e.currentTarget.value = ''; // Clear the input
+                                        }
+                                    }           
+                                    }}
+                                    />
+                                </div>
 
-                    <div>
-                    {state.tags.map((tag, index) => (
-                    <span key={index}>
-                    {tag} 
-                    <button
-                    type="button"
-                    onClick={() => dispatch({ type: 'REMOVE_TAG', payload: tag })}
-                    >
-                    &times;
-                    </button>
-                    </span>
-                        ))}
-                    </div>
+                                <div className='p-1 flex'>
+                                    {state.tags.map((tag, index) => (
+                                        <span className='p-1 border border-1 border-black rounded-lg m-1   ' key={index}>
+                                        {tag} 
+                                        <button
+                                            type="button"
+                                            onClick={() => dispatch({ type: 'REMOVE_TAG', payload: tag })}
+                                        >
+                                            &times;
+                                        </button>
+                                        </span>
+                                        ))}
+                                </div>
 
-                    <button type="submit">Create Listing</button>
+                            </div>
+                        </div>
 
-                    <button type="button" onClick={handleClose}>
-                        Cancel
-                    </button>
+                            <div className='flex flex-col py-1'>
+                                <label htmlFor="Description">Description</label>
+                                <textarea
+                                placeholder="Add description"
+                                value={state.description}
+                                onChange={(e) => dispatch({ type: 'SET_DESCRIPTION', payload: e.target.value})} 
+                                />
+                            </div>
 
-                </form>
+                            <div id="napit" className='flex'>
+                                <button type="submit">Create Listing</button>
+                        
+                                <button type="button" onClick={handleClose}>
+                                    Cancel
+                                </button>
+                            </div>
+
+                            
+
+                        </form>
 
             </div>
+        </div>
         );
     }
 
