@@ -1,17 +1,23 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import React from 'react';
-
-interface ModalProps {
+import { useNavigate } from "react-router-dom";
+/*
+interface SignUpProps {
+    
     isOpen: boolean;
     onClose: () => void;
+    
     // onSubmit: (SignUpInfo: { name: string, password: string, phone: string, email: string, address: string, region: string }) => void;
 }
+    */
 
 
 
 
-export default function SignUp({ isOpen, onClose }: ModalProps) {
+export default function SignUp() {
+
+    const navigate = useNavigate();
 
     const [name, setName] = useState("");
     
@@ -41,6 +47,7 @@ export default function SignUp({ isOpen, onClose }: ModalProps) {
     } , [name, password, phone, email, street, postNumber, city, region]);
 
     // Poistaa inputit kun suljetaan.
+    /*
     useEffect(() => {
         if (!isOpen) {
             setName("");
@@ -54,6 +61,7 @@ export default function SignUp({ isOpen, onClose }: ModalProps) {
             setRegion("");
         }
     }, [isOpen]);
+    */
 
     useEffect(() => {
         setPasswordValid(passWordRegex.test(password));
@@ -63,10 +71,12 @@ export default function SignUp({ isOpen, onClose }: ModalProps) {
         setpsRepeatValid(password === passwordAgain && passWordValid);
     }, [passwordAgain]);
 
+    /*
 
     if (!isOpen) {
         return null;
     }
+        */
 
     const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -88,18 +98,23 @@ export default function SignUp({ isOpen, onClose }: ModalProps) {
         setPostNumber("");
         setCity("");
         setRegion("");
+        navigate('/login');
         
-        // TÄmä vaan, että ehtii näyttää jonkun viestin, että rekisteröityminen onnistui
+       
         setTimeout(() => {
             setIsSubmitted(false);
-            onClose();
+            // onClose();
+            navigate('/login');
         }, 2000);
+    };
 
-    }
+    const  handleClose = () => {
+        navigate('/');
+    };
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div className="absolute inset-0 bg-black opacity-50" onClick={onClose}></div>
+            <div className="absolute inset-0 bg-black opacity-50" ></div>
 
             <div className="relative bg-accent-bg rounded-md shadow-lg p-6 w-full max-w-md">
                 <h2 className="text-xl font-bold mb-4 text-center">
@@ -126,7 +141,7 @@ export default function SignUp({ isOpen, onClose }: ModalProps) {
                     placeholder=" Type password again"
                     value={passwordAgain}
                     onChange={e => setPasswordAgain(e.target.value)} 
-                    id="password"
+                    id="passwordagain"
                     className={`rounded-md px-1 border border-3 ${psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                     />
 
@@ -188,7 +203,8 @@ export default function SignUp({ isOpen, onClose }: ModalProps) {
 
                 <button
                 className="absolute top-2 right-2 text-2xl text-gray-500 hover:text-black"
-                onClick={onClose}>
+                onClick={handleClose}
+               >
                     &times;
                 </button>
             </div>
