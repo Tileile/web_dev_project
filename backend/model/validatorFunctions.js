@@ -1,48 +1,8 @@
 const fs = require('fs')
-/*test functions
-console.log(isCondition('new'))
-console.log(isCategory("Animals & Pet Supplies"))
-console.log(isSubCategory1("Animals & Pet Supplies", 'Live Animals'));
-console.log(isSubCategory2("Animals & Pet Supplies", 'Pet Supplies', 'Pet Sunscreen'))
-*/
-const categories = getCategories();
 
-//get all categories and subcategories from categories3.json file
-function getCategories() {
-  try {
-    const categories = JSON.parse(fs.readFileSync('./categories3.json', 'utf-8')); // Read the file as a string
-    return categories;
-  }
-  catch (error) {
-    console.error('Error reading file', error);
-    return {"message":"Error reading file."};
-  }
-}
-
-function isCategory(category) {
-  if (!categories[category])
-    return false
-  else
-    return true;
-}
-
-function isSubCategory1(category, subCategory) {
-  if (!categories[category]?.[subCategory] && !(subCategory == "-"))
-    return false
-  else
-    return true;
-}
-
-function isSubCategory2(category, subCategory1, subCategory2) {
-  if (!categories[category]?.[subCategory1]?.[subCategory2] && !(subCategory2 == "-"))
-    return false
-  else
-    return true;
-}
-
-const conditions = ["new", "like new", "used", "worn", "broken"]
+const conditions = ["new", "like new", "used", "worn", "broken", "-"]
 function isCondition(condition) {
-  if (conditions.includes(condition) || condition == "-")
+  if (conditions.includes(condition))
     return true;
   else
     return false;
@@ -72,7 +32,7 @@ const validateLocationData = async (city, region) => {
 
 const {Category} = require('./CategoryModel'); // Import your Region model
 
-const validateMainCategory = async (category) => {
+async function isCategory(category){
   //console.log(category)
 try {
   // Query the Region collection for the specified region
@@ -92,14 +52,11 @@ try {
 };
 
 
-const validateSubCategory1 = async (category, sub) => {
+async function isCategory(category, sub) {
   console.log(category, sub)
 try {
   // Query the Region collection for the specified region
   const categoryExists = await Category.exists({name:category, 'subcategories.name':sub});
-  //
-  //console.log("exists", regionExists)
-  // Check if the region exists and the city is part of that region
   if (categoryExists) {
     return true; // 
   } else {
@@ -112,15 +69,12 @@ try {
 };
 
 
-const validateSubCategory2 = async (category, sub, sub2) => {
+async function isCategory(category, sub, sub2){
   console.log(category, sub, sub2)
 try {
-  // Query the Region collection for the specified region
+  // Query the Category collection for the specified mainCategorys subcategory of subcategory
   const categoryExists = await Category.exists({name:category, 
     'subcategories.name':sub, 'subcategories.subcategories.name': sub2});
-  //
-  //console.log("exists", regionExists)
-  // Check if the region exists and the city is part of that region
   if (categoryExists) {
     return true; // 
   } else {
@@ -135,11 +89,12 @@ try {
 
 module.exports = { 
   isCondition, 
-  isSubCategory1, 
-  isSubCategory2, 
-  isCategory, 
   validateLocationData,
-  validateMainCategory,
-  validateSubCategory1,
-  validateSubCategory2
+  isCategory,
 };
+
+/*
+validateMainCategory,
+validateSubCategory1,
+validateSubCategory2
+*/
