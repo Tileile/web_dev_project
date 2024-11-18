@@ -13,8 +13,14 @@ const Header: React.FC<HeaderProps> = ({loggedIn}) => {
             <div className="flex items-center ml-auto space-x-4">
                 {loggedIn ? (
                     // Render when loggedIn is true
-                    <a href="/profile" className="flex items-center bg-light-green rounded-md px-3 py-1 text-2xl font-bold">Profile</a>
-                ) : (
+                    <div className='flex flex-col md:flex-row m-2'>
+                    // Render when loggedIn is true
+                    <a href="/profile" className="flex items-center bg-light-green rounded-md px-3 py-1 m-2 text-2xl font-bold">Profile</a>
+                    <Link
+                    to="/make-listing"
+                    className="flex font-bold text-2xl items-center bg-orange-600 rounded-md px-3 py-1 m-2 text-2xl font-bold"
+                    >Make a Listing</Link>
+                    </div>) : (
                     // Render when loggedIn is false
                     <>
                         <a href="/login" className="flex items-center bg-light-green rounded-md px-3 py-1 text-2xl font-bold">Login</a>

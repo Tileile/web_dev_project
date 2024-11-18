@@ -2,10 +2,10 @@ import SignUp from '../components/SignUpScreen'
 import Login from '../components/login/LoginPage'
 import { HtmlHTMLAttributes, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
-import Home from '../components/home/Home'
+import Home from '../components/Home/Home'
 import SearchPage from '../components/search/SearchPage';
 import Base from '../components/pageBase/Base'
-import Listing from '../components/listing/Listing';
+import MakeAListing from '../components/listing/MakeAListing';
 
 
 function App() {
@@ -17,7 +17,7 @@ function App() {
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
-  const [loggedIn, setLoggedIn] = useState<boolean>(false);
+  const [loggedIn, setLoggedIn] = useState<boolean>(true);
 
   return (
     <>
@@ -27,11 +27,12 @@ function App() {
           <Route path="/" element={<Base loggedIn={loggedIn} openSignUp={openSignUp} />}>
             <Route index element={<Home />} />
             <Route path='/search' element={<SearchPage />} />
-            <Route path='item/:id' element={<Listing />}/>
+            <Route path='item/:id' element={<MakeAListing />}/>
           </Route>
 
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
           <Route path="/sign-up" element={<SignUp />} />
+          <Route path="/make-listing" element={<MakeAListing />} />
         </Routes>
        
       </BrowserRouter>
