@@ -1,6 +1,29 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
+/* data model
+{
+    "seller_name": "pekka",
+    "seller_id": "m2fp3m32m",
+    "title": "Brand New Mountain Bike",
+    "description": "A high-quality mountain bike suitable for all terrains. 27.5-inch wheels, front suspension, and a lightweight aluminum frame.",
+    "price": 450.00,
+    "city": "Espoo",
+    "region": "Uusimaa",
+    "condition": "new",
+    "mainCategory":"Sporting Goods",
+    "subCategory1": "Athletics",
+    "subCategory2": "American Football",
+    "images": [
+        "no.img"
+    ],
+    "tags": [
+        "mountain bike",
+        "cycling",
+        "sports"
+    ]
+}
+*/
 // Define the ItemData schema
 const itemDataSchema = new Schema({
     seller_id: { type: String, required: true },

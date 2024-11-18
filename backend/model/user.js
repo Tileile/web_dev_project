@@ -2,6 +2,16 @@ const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 
+/* data model
+"user": {
+    "username": "",
+    "hashedPassword": ""
+    "email": "",
+    "phone": "",
+    "city": "",
+    "region": ""
+}
+*/
 const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     hashedPassword: { type: String, required: true },
