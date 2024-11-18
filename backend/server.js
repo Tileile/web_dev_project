@@ -10,6 +10,10 @@ const searchRouter = require('./routes/searchRouter')
 
 
 
+const itemRouter = require('./routes/itemRouter')
+
+
+
 app.use(express.json());
 app.use(cors());
 
