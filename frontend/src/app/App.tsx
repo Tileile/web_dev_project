@@ -6,6 +6,7 @@ import Home from '../components/Home/Home'
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import SearchPage from '../components/search/SearchPage';
+import MakeAListing from '../components/MakeAListing';
 
 function Base({ loggedIn, openSignUp }: any) {
   return (
@@ -26,7 +27,7 @@ function App() {
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
-  const [loggedIn, setLoggedIn] = useState<boolean>(false);
+  const [loggedIn, setLoggedIn] = useState<boolean>(true);
 
   return (
     <>
@@ -40,6 +41,7 @@ function App() {
 
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
           <Route path="/sign-up" element={<SignUp />} />
+          <Route path="/make-listing" element={<MakeAListing />} />
         </Routes>
        
       </BrowserRouter>
