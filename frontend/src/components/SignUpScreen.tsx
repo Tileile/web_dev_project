@@ -116,7 +116,7 @@ export default function SignUp() {
 
     return (
         <div className="fixed bg-accent-bg lg:bg-white inset-0 z-50 flex items-center justify-center overflow-y-auto">
-            <div className="absolute inset-0 md:bg-black md:opacity-50" ></div>
+            <div className="absolute inset-0 md:bg-white md:opacity-50" ></div>
 
             <div className="relative bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-screen">
                 <h2 className="text-xl font-bold mb-4 text-center">
@@ -232,7 +232,7 @@ export default function SignUp() {
                     <button
                     type="submit"
                     disabled={!formValid}
-                    className={`px-4 py-2 ${formValid ? " bg-light-green text-dark-green rounded-md hover:bg-dark-green hover:text-accent-bg" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+                    className={`px-4 py-2 ${formValid ? " bg-dark-green text-white rounded-md hover:bg-light-green hover:text-accent-bg" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
                     >Create an account</button>
 
                 </form>
