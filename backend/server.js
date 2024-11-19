@@ -1,31 +1,28 @@
-require('dotenv').config();
+
+const connectDB = require("./config/db");
 const express = require('express');
 const app = express();
 const cors = require('cors');
 const mongoose = require('mongoose');
 const userRoutes = require('./routes/userRoutes');
-const itemRouter = require('./routes/itemRouter');
 const verifyToken = require('./middleware/verifyToken');
-
+const itemRouter = require('./routes/itemRouter')
+const searchRouter = require('./routes/searchRouter')
+const categoryRouter = require('./routes/categoryRouter')
 app.use(express.json());
 app.use(cors());
 
-const mongoURL = process.env.MONGODB_URI
-mongoose.connect(mongoURL, {
-})
-.then(() => {
-  console.log("Connected to the database");
-})
-.catch((error) => {
-  console.error("Error connecting to the database: ", error);
-});
+//connects to database
+connectDB();
 
-app.use('/items', itemRouter)
 
 app.use('/user', userRoutes);
+app.use('/items', itemRouter)
+app.use('/search', searchRouter)
+app.use('/categories', categoryRouter)
 
 
-const port = 4000;
+const port = process.env.PORT || 4000;
 // Start the server
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);

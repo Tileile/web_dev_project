@@ -2,6 +2,18 @@ const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 
+<<<<<<< HEAD
+/* data model
+{
+    "username": "",
+    "hashedPassword": ""
+    "email": "",
+    "phone": "",
+    "city": "",
+    "region": ""
+}
+*/
+=======
 /*
 // id is added when user is added to the database with the header "_id"
 
@@ -15,6 +27,7 @@ const mongoose = require('mongoose');
     "fullName": "fullName"
 } */
 
+>>>>>>> 8fa61de1caa46a61abcbca5e33d1d269e456325f
 const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     hashedPassword: { type: String, required: true },

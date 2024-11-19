@@ -1,0 +1,44 @@
+{
+    "chats": [
+        {
+            "_id": "fdewefewfewffefewwe",
+            "title": "Item listing title here?",
+            "seller_id": "maybe seller id here, for authentication",
+            "buyer_id": "maybe buyer id here, for authentication",
+            "messages": [
+                {
+                    "message": "Hey, im interested in item X",
+                    "sender": "Sender name",
+                    "sender_id": "fao23fjon249nf32",
+                    "timestamp": "enter timestamp here"
+                },
+                {
+                    "message": "Hey, thanks for interest, lets chat more!",
+                    "sender": "Sender name",
+                    "sender_id": "3rfeffewfefdwq324d",
+                    "timestamp": "enter timestamp here"
+                }
+            ]
+        },
+        {
+            "_id": "some othere sdfsdfefew",
+            "title": "Some other item title here",
+            "seller_id": "maybe seller id here, for authentication",
+            "buyer_id": "maybe buyer id here, for authentication",
+            "messages": [
+                {
+                    "message": "Hey, im interested in item Y",
+                    "sender": "Sender name",
+                    "sender_id": "efwf3f2f2wqda2",
+                    "timestamp": "enter timestamp here"
+                },
+                {
+                    "message": "Hey, thanks for interest, lets chat more!",
+                    "sender": "Sender name",
+                    "sender_id": "nof32032032f32qo",
+                    "timestamp": "enter timestamp here"
+                }
+            ]
+        }
+    ]
+}
