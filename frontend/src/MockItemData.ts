@@ -1,0 +1,281 @@
+interface Item {
+    id: number;
+    title: string;
+    location: string;
+    description: string;
+    price?: number;
+    seller: string;
+    image: string[];
+    date: Date;
+}
+
+const mockData: Item[] = [
+    {
+        id: 1,
+        title: "Vintage Watch",
+        location: "New York, USA",
+        description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut, error.",
+        seller: "Emma Davis",
+        price: 150,
+        image: [
+            "https://picsum.photos/300?random=1",
+            "https://picsum.photos/300?random=2",
+            "https://picsum.photos/300?random=3",
+        ],
+        date: new Date("2024-11-10"),
+    },
+    {
+        id: 2,
+        title: "Antique Vase",
+        location: "London, UK",
+        description: "Exercitationem, vero. Asperiores fuga eveniet optio itaque reiciendis.",
+        seller: "James Wilson",
+        price: 100,
+        image: [
+            "https://picsum.photos/300?random=4",
+            "https://picsum.photos/300?random=5",
+            "https://picsum.photos/300?random=6",
+        ],
+        date: new Date("2024-11-12"),
+    },
+    {
+        id: 3,
+        title: "Handmade Painting",
+        location: "Paris, France",
+        description: "Molestiae nisi repellendus ipsum labore amet reprehenderit harum.",
+        seller: "Olivia Martinez",
+        price: 200,
+        image: [
+            "https://picsum.photos/300?random=7",
+            "https://picsum.photos/300?random=8",
+            "https://picsum.photos/300?random=9",
+        ],
+        date: new Date("2024-11-15"),
+    },
+    {
+        id: 4,
+        title: "Gaming Console",
+        location: "Tokyo, Japan",
+        description: "Voluptates dicta, obcaecati velit nobis nemo cum sapiente.",
+        seller: "Noah Smith",
+        price: 50,
+        image: [
+            "https://picsum.photos/300?random=10",
+            "https://picsum.photos/300?random=11",
+            "https://picsum.photos/300?random=12",
+        ],
+        date: new Date("2024-11-16"),
+    },
+    {
+        id: 5,
+        title: "Professional Camera",
+        location: "Berlin, Germany",
+        description: "Dolorum, quidem deleniti. Repellendus aspernatur aliquid eos labore.",
+        seller: "Ava Johnson",
+        price: 300,
+        image: [
+            "https://picsum.photos/300?random=13",
+            "https://picsum.photos/300?random=14",
+            "https://picsum.photos/300?random=15",
+        ],
+        date: new Date("2024-11-18"),
+    },
+    {
+        id: 6,
+        title: "Classic Guitar",
+        location: "Los Angeles, USA",
+        description: "Beautiful acoustic guitar, perfect for beginners and professionals.",
+        seller: "William Lee",
+        price: 250,
+        image: [
+            "https://picsum.photos/300?random=16",
+            "https://picsum.photos/300?random=17",
+            "https://picsum.photos/300?random=18",
+        ],
+        date: new Date("2024-11-20"),
+    },
+    {
+        id: 7,
+        title: "Leather Jacket",
+        location: "Milan, Italy",
+        description: "Premium leather jacket, ideal for fashion-forward individuals.",
+        seller: "Isabella Brown",
+        price: 180,
+        image: [
+            "https://picsum.photos/300?random=19",
+            "https://picsum.photos/300?random=20",
+            "https://picsum.photos/300?random=21",
+        ],
+        date: new Date("2024-11-21"),
+    },
+    {
+        id: 8,
+        title: "Electric Scooter",
+        location: "Berlin, Germany",
+        description: "Eco-friendly electric scooter for fast urban commuting.",
+        seller: "Liam Harris",
+        price: 400,
+        image: [
+            "https://picsum.photos/300?random=22",
+            "https://picsum.photos/300?random=23",
+            "https://picsum.photos/300?random=24",
+        ],
+        date: new Date("2024-11-22"),
+    },
+    {
+        id: 9,
+        title: "Smartphone",
+        location: "Seoul, South Korea",
+        description: "High-tech smartphone with all the latest features and specs.",
+        seller: "Mia Clark",
+        price: 600,
+        image: [
+            "https://picsum.photos/300?random=25",
+            "https://picsum.photos/300?random=26",
+            "https://picsum.photos/300?random=27",
+        ],
+        date: new Date("2024-11-23"),
+    },
+    {
+        id: 10,
+        title: "Vintage Typewriter",
+        location: "Paris, France",
+        description: "A fully functional, retro typewriter in mint condition.",
+        seller: "Benjamin Lewis",
+        price: 120,
+        image: [
+            "https://picsum.photos/300?random=28",
+            "https://picsum.photos/300?random=29",
+            "https://picsum.photos/300?random=30",
+        ],
+        date: new Date("2024-11-24"),
+    },
+    {
+        id: 11,
+        title: "Antique Mirror",
+        location: "Rome, Italy",
+        description: "Gorgeous antique mirror with intricate designs, a true piece of art.",
+        seller: "Sophia Walker",
+        price: 250,
+        image: [
+            "https://picsum.photos/300?random=31",
+            "https://picsum.photos/300?random=32",
+            "https://picsum.photos/300?random=33",
+        ],
+        date: new Date("2024-11-25"),
+    },
+    {
+        id: 12,
+        title: "Smartwatch",
+        location: "San Francisco, USA",
+        description: "Latest model smartwatch with fitness tracking and notifications.",
+        seller: "Elijah King",
+        price: 180,
+        image: [
+            "https://picsum.photos/300?random=34",
+            "https://picsum.photos/300?random=35",
+            "https://picsum.photos/300?random=36",
+        ],
+        date: new Date("2024-11-26"),
+    },
+    {
+        id: 13,
+        title: "Luxury Handbag",
+        location: "Paris, France",
+        description: "Exclusive luxury handbag with timeless design.",
+        seller: "Amelia Allen",
+        price: 500,
+        image: [
+            "https://picsum.photos/300?random=37",
+            "https://picsum.photos/300?random=38",
+            "https://picsum.photos/300?random=39",
+        ],
+        date: new Date("2024-11-27"),
+    },
+    {
+        id: 14,
+        title: "Mountain Bike",
+        location: "Denver, USA",
+        description: "Durable mountain bike with top-of-the-line components.",
+        seller: "Lucas Scott",
+        price: 350,
+        image: [
+            "https://picsum.photos/300?random=40",
+            "https://picsum.photos/300?random=41",
+            "https://picsum.photos/300?random=42",
+        ],
+        date: new Date("2024-11-28"),
+    },
+    {
+        id: 15,
+        title: "Camping Tent",
+        location: "Vancouver, Canada",
+        description: "Spacious camping tent for outdoor adventures.",
+        seller: "Harper Young",
+        price: 150,
+        image: [
+            "https://picsum.photos/300?random=43",
+            "https://picsum.photos/300?random=44",
+            "https://picsum.photos/300?random=45",
+        ],
+        date: new Date("2024-11-29"),
+    },
+    {
+        id: 16,
+        title: "Electric Guitar",
+        location: "Nashville, USA",
+        description: "High-quality electric guitar, perfect for all types of music.",
+        seller: "Alexander Taylor",
+        price: 500,
+        image: [
+            "https://picsum.photos/300?random=46",
+            "https://picsum.photos/300?random=47",
+            "https://picsum.photos/300?random=48",
+        ],
+        date: new Date("2024-11-30"),
+    },
+    {
+        id: 17,
+        title: "Designer Sneakers",
+        location: "Tokyo, Japan",
+        description: "Limited edition designer sneakers, both stylish and comfortable.",
+        seller: "Evelyn Green",
+        price: 220,
+        image: [
+            "https://picsum.photos/300?random=49",
+            "https://picsum.photos/300?random=50",
+            "https://picsum.photos/300?random=51",
+        ],
+        date: new Date("2024-12-01"),
+    },
+    {
+        id: 18,
+        title: "Smart Home Speaker",
+        location: "Austin, USA",
+        description: "Advanced smart speaker with voice assistant and great sound quality.",
+        seller: "Samuel Adams",
+        price: 130,
+        image: [
+            "https://picsum.photos/300?random=52",
+            "https://picsum.photos/300?random=53",
+            "https://picsum.photos/300?random=54",
+        ],
+        date: new Date("2024-12-02"),
+    },
+    {
+        id: 19,
+        title: "Kitchen Mixer",
+        location: "Chicago, USA",
+        description: "High-performance kitchen mixer for all your cooking needs.",
+        seller: "Chloe Carter",
+        price: 180,
+        image: [
+            "https://picsum.photos/300?random=55",
+            "https://picsum.photos/300?random=55",
+            "https://picsum.photos/300?random=55",
+        ],
+        date: new Date("2024-12-02")
+    }
+]
+
+export default mockData;
