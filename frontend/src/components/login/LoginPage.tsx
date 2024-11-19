@@ -53,7 +53,7 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
     }
 
     dispatch({ type: 'RESET_ERROR' });
-    console.log('Login successful', { username: state.username, password: state.password });
+    console.log('Login successful');
 
     setLoggedIn(true);
     navigate('/');
