@@ -28,8 +28,8 @@ Member participation:
 ## Main Trello
 https://trello.com/invite/b/672defbec5bad87666c3e5d6/ATTIacee4cd562fd1daaec1a122a8ce6196015CE6A9F/sprint-2
 
-## Sprint 1 Presentation
-https://docs.google.com/presentation/d/1UoFH2slZJke9RYr0B_Xw4vDcEAVM9D_Xo_bJo1MLsMg/edit?usp=sharing
+## Sprint 2 Presentation
+https://docs.google.com/presentation/d/12IXX58ohmfCcuBOm2669R6ApYtwxWP-cjDRKV1BEvZQ/edit?usp=sharing
 
 ## Sprint insights
 
