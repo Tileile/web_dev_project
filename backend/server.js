@@ -10,9 +10,8 @@ const verifyToken = require('./middleware/verifyToken');
 app.use(express.json());
 app.use(cors());
 
-
-// replace <username> and <passwd> with your username and password
-mongoose.connect('mongodb+srv://<username>:<passw>@swapspace.fqea1.mongodb.net/swapspace?retryWrites=true&w=majority', {
+const mongoURL = process.env.MONGODB_URI
+mongoose.connect(mongoURL, {
 })
 .then(() => {
   console.log("Connected to the database");
