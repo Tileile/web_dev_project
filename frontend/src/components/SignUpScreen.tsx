@@ -39,7 +39,9 @@ export default function SignUp() {
     const [isSubmitted, setIsSubmitted] = useState(false); // Sitä varten, että voidaan laittaa joku viesti käyttäjälle, että rekisteröityminen onnistui
     
     const [passWordValid, setPasswordValid] = useState(false);
-    const [psRepeatValid, setpsRepeatValid] = useState(false); // Nämä kaksi sitä varten, että voidaan säätää password-fieldejä
+    const [psRepeatValid, setpsRepeatValid] = useState(false);
+    
+    const [isPasswordFocused, setPasswordFocused] = useState(false); 
 
     // Tarkistaa onko inputit täytetty. vaikuttaa submit-nappiin
     useEffect(() => {
@@ -113,85 +115,119 @@ export default function SignUp() {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div className="absolute inset-0 bg-black opacity-50" ></div>
+        <div className="fixed bg-accent-bg lg:bg-white inset-0 z-50 flex items-center justify-center overflow-y-auto">
+            <div className="absolute inset-0 md:bg-black md:opacity-50" ></div>
 
-            <div className="relative bg-accent-bg rounded-md shadow-lg p-6 w-full max-w-md">
+            <div className="relative bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-screen">
                 <h2 className="text-xl font-bold mb-4 text-center">
                     {isSubmitted ? "Thank you for signing up!" : "Sign up"}
                 </h2>
                 <form onSubmit={onSubmit} className="flex flex-col space-y-4">
-                    <input type="text"
-                    placeholder=" Name"
-                    value={name}
-                    onChange={e => setName(e.target.value)} 
-                    id="name"
-                    className="rounded-md  pl-1"
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="name">Full Name:</label>
+                        <input type="text"
+                        placeholder=" Name"
+                        value={name}
+                        onChange={e => setName(e.target.value)} 
+                        id="name"
+                        className="rounded-md  pl-1"
+                        />
+                    </div>
 
-                    <input type="password"
-                    placeholder=" Password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)} 
-                    id="password"
-                    className={`rounded-md px-1 border border-3 ${passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
-                    />
+                    <div className="flex flex-col md:flex-wrap md:flex-row p-1 justify-between">
+                        <label htmlFor="password" className="text-lg">Password: </label>
+                        <input type="password"
+                        placeholder=" Password"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)} 
+                        id="password"
+                        onFocus={() => setPasswordFocused(true)}
+                        onBlur={() => setPasswordFocused(false)}
+                        className={`rounded-md px-1 border border-3 ${passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        />
+                        {isPasswordFocused && (
+                            <div className="mt-2 md:mt-1 w-full bg-gray-50 border border-gray-300 rounded-md shadow-lg p-3 text-sm text-gray-700">
+                                Password must contain at least 8 characters, one letter and one number
+                            </div>
+                        )}
+                    </div>
 
-                    <input type="password"
-                    placeholder=" Type password again"
-                    value={passwordAgain}
-                    onChange={e => setPasswordAgain(e.target.value)} 
-                    id="passwordagain"
-                    className={`rounded-md px-1 border border-3 ${psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="passwordAgain" className="text-lg">Repeat password: </label>
+                        <input type="password"
+                        placeholder=" Type password again"
+                        value={passwordAgain}
+                        onChange={e => setPasswordAgain(e.target.value)} 
+                        id="passwordAgain"
+                        className={`rounded-md px-1 border border-3 ${psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        />
+                    </div>
 
-                    <input type="text"
-                    placeholder=" Phone"
-                    value={phone}
-                    onChange={e => setPhone(e.target.value)} 
-                    id="phone"
-                    className="rounded-md px-1" 
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="phone" className="text-lg">Phone:</label>
+                        <input type="text"
+                        placeholder=" Phone"
+                        value={phone}
+                        onChange={e => setPhone(e.target.value)} 
+                        id="phone"
+                        className="rounded-md px-1" 
+                        />
+                    </div>
 
-                    <input type="email"
-                    placeholder=" Email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)} 
-                    id="email"
-                    className="rounded-md px-1"
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="email" className="text-lg">Email:</label>
+                        <input type="email"
+                        placeholder=" Email"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)} 
+                        id="email"
+                        className="rounded-md px-1"
+                        />
+                    </div>
 
-                    <input type="text"
-                    placeholder=" Street name and number"
-                    value={street}
-                    onChange={e => setStreet(e.target.value)} 
-                    id="street"
-                    className="rounded-md px-1"
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="street" className="text-lg">Address</label>
+                        <input type="text"
+                        placeholder=" Street name and number"
+                        value={street}
+                        onChange={e => setStreet(e.target.value)} 
+                        id="street"
+                        className="rounded-md px-1"
+                        />
+                    </div>
 
-                    <input type="text"
-                    placeholder=" Post number"
-                    value={postNumber}
-                    onChange={e => setPostNumber(e.target.value)} 
-                    id="postNumber"
-                    className="rounded-md px-1"
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="postnro" className="text-lg">Post Number:</label>
+                        <input type="text"
+                        placeholder=" Post number"
+                        value={postNumber}
+                        onChange={e => setPostNumber(e.target.value)} 
+                        id="postNumber"
+                        className="rounded-md px-1"
+                        />
+                    </div>
 
-                    <input type="text"
-                    placeholder=" City"
-                    value={city}
-                    onChange={e => setCity(e.target.value)} 
-                    id="city"
-                    className="rounded-md px-1"
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="city" className="text-lg">City/Town:</label>
+                        <input type="text"
+                        placeholder=" City"
+                        value={city}
+                        onChange={e => setCity(e.target.value)} 
+                        id="city"
+                        className="rounded-md px-1"
+                        />
+                    </div>
 
-                    <input type="text"
-                    placeholder=" Region"
-                    value={region}
-                    onChange={e => setRegion(e.target.value)} 
-                    id="region"
-                    className="rounded-md px-1"
-                    />
+                    <div className="flex flex-col md:flex-row p-1 justify-between">
+                        <label htmlFor="region" className="text-lg">Region</label>
+                        <input type="text"
+                        placeholder=" Region"
+                        value={region}
+                        onChange={e => setRegion(e.target.value)} 
+                        id="region"
+                        className="rounded-md px-1"
+                        />
+                    </div>
 
                     <button
                     type="submit"
