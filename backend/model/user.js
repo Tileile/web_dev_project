@@ -2,14 +2,38 @@ const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 
+/*
+// id is added when user is added to the database with the header "_id"
+
+ userModel = {
+    "username": "username",
+    "password": "password", // hashed when added to the database
+    "email": "email",
+    "phone": "phone",
+    "city": "city",
+    "region": "region",
+    "fullName": "fullName"
+} */
+
 const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     hashedPassword: { type: String, required: true },
     email: { type: String, required: true },
+    phone: { type: String, required: true },
+    city: { type: String, required: true },
+    region: { type: String, required: true },
     fullName: { type: String, required: true }
 });
 
 const User = mongoose.model('User', userSchema);
+
+const messageSchema = new mongoose.Schema({
+    sender: { type: String, ref: 'User' },
+    receiver: { type: String, ref: 'User' },
+    message: { type: String, required: true }
+});
+
+const Message = mongoose.model('Message', messageSchema);
 
 // Hashing password
 async function hashPassword(password) {
@@ -27,13 +51,16 @@ async function comparePassword(inputPw, hashPw) {
 }
 
 // Adding user to the json file
-async function addUser(username, password, email, fullName) {
+async function addUser(username, password, email, phone, city, region, fullName) {
     const hashedPassword = await hashPassword(password);
 
     const user = new User({
         username: username,
         hashedPassword: hashedPassword,
         email: email,
+        phone: phone,
+        city: city,
+        region: region,
         fullName: fullName
     });
 
@@ -57,4 +84,42 @@ async function getUserID(username) {
     return user._id;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, User };
+async function getUserInfo(username) {
+    const user = await User
+        .findOne({ username: username })
+        .exec();
+    return user;
+}
+
+async function saveListing(listing) {
+    
+}
+
+async function sendMessage(sender, receiver, message) {
+    const senderName = await User
+        .findOne({ username : sender })
+        .exec();
+    const receiverName = await User
+        .findOne({ username: receiver })
+        .exec();
+    const messageContent = new Message({ sender: senderName.username, receiver: receiverName.username, message: message });
+    try {
+        await messageContent.save();
+        return { success: true, message: 'Message sent successfully' };
+    } catch (error) {
+        console.error('Error sending message', error);
+        return { success: false, message: 'Error sending message' };
+    }
+}
+
+async function fetchMessages(username) {
+    const user = await User
+        .findOne({ username: username })
+        .exec();
+    const messages = await Message
+        .find({ receiver: user.username })
+        .exec();
+    return messages;
+}
+
+module.exports = { addUser, hashPassword, comparePassword, getUserID, getUserInfo, sendMessage, fetchMessages, User };
