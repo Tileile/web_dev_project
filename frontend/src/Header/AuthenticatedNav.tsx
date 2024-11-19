@@ -6,8 +6,8 @@ const AuthenticatedNav = () => {
         <div className="flex flex-row shrink-0 m-2">
 
 
-            <a href="/profile" className="flex items-center max-h-[40px] rounded-md px-3 py-1 m-2 text-2xl font-bold bg-light-green">
-                Profile
+            <a href="/profile" className="flex items-center rounded-full">
+                <img className="h-[40px] w-[40px]"src="https://avatar.iran.liara.run/public/37" alt="" />
             </a>
             <Link
                 to="/make-listing"
