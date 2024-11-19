@@ -102,7 +102,8 @@ type Action =
                         <div  className='flex flex-wrap gap-4 flex-col md:flex-row space-between justify-center items-center'>
 
                             <div id="imageContainer" className='md:mx-10 p-4 md:p-10 border border-2 border-black rounded-lg w-64 aspect-square overflow-hidden flex items-center justify-center'>
-                                <img src={state.image} alt="Product" className='w-full h-full object-cover'/>
+                                {/*<img src={state.image} alt="Product" className='w-full h-full object-cover'/>*/}
+                                <button className='border border-2 border-slate-500 bg-slate-300 hover:bg-slate-400 rounded-lg p-1 shadow-md'>Upload</button>
                             </div>
 
                             <div id="input-fieldit" className='flex flex-col gap-4 w-full md:w-1/2'>

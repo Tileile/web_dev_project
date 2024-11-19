@@ -5,6 +5,7 @@ const app = express();
 const cors = require('cors');
 const mongoose = require('mongoose');
 const userRoutes = require('./routes/userRoutes');
+const verifyToken = require('./middleware/verifyToken');
 const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')

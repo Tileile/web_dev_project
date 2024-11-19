@@ -22,12 +22,14 @@ const Listing = () => {
     console.log(id);
     const [listing, setListing] = useState<Item | null>(null)
 
+
     useEffect(() => {
         const fetchListing = async () => {
             const selectedListing = await MockItemData.find((item: Item) => item.id === Number(id));
 
             if (selectedListing) {
                 setListing((selectedListing));
+
             }
         };
 
@@ -35,23 +37,22 @@ const Listing = () => {
     }, [id]);
 
     const nextImage = () => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % listing.image.length);
+        setCurrentIndex((prevIndex) => (listing?.image ? (prevIndex + 1) % listing.image.length : prevIndex));
     };
 
     const prevImage = () => {
-        setCurrentIndex((prevIndex) => (prevIndex - 1 + listing.image.length) % listing.image.length);
+        setCurrentIndex((prevIndex) => (listing?.image ? (prevIndex - 1 + listing.image.length) % listing.image.length : prevIndex));
     };
 
     return (
-        
-            <div className="container mx-auto bg-main-bg rounded-2xl p-5 mt-10 mb-10 flex justify-center max-w-fit ">
-                { listing && (
-                <div>
-                    <h1 className="relative text-center w-full font-bold p-6">{listing.title}</h1>
-                    <section className="relative flex justify-center w-full h-[400px]">
+        <div className="container mx-auto p-5 mt-10 mb-10 justify-center max-w-fit max-h-fit bg-main-bg rounded-2xl">
+            {listing && (
+                <div className="relative">
+                    <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
+                    <section className="relative flex h-full w-full shadow">
                         <button
                             onClick={prevImage}
-                            className="relative left-0 top-1/2 mr-[4rem] transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:left-10 h-[50px] hidden sm:block"
+                            className="absolute left-0 max-w-max max-h-max top-1/2 transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:left-10 hidden sm:block justify-center"
                         >
                             ←
                         </button>
@@ -59,19 +60,29 @@ const Listing = () => {
                         <img
                             src={listing.image[currentIndex]}
                             alt={listing.title}
-                            className="w-full max-w-lg touch-action-none"
+                            className=" object-contain object-center cursor-pointer mx-auto"
                         />
-                        <div>{ }</div>
+
                         <button
                             onClick={nextImage}
-                            className="relative right-0 top-1/2 ml-[4rem] transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:right-10 h-[50px] hidden sm:block"
+                            className="absolute right-0 max-w-max max-h-max top-1/2 transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:right-10 hidden sm:block justify-center"
                         >
                             →
                         </button>
                     </section>
 
+                    <div className="flex justify-center space-x-2 mt-4">
+                        {listing.image.map((_, index) => (
+                            <div
+                                key={index}
+                                onClick={() => setCurrentIndex(index)}
+                                className={`w-3 h-3 rounded-full ${index === currentIndex ? "bg-blue-500" : "bg-gray-300"}`}>
+                            </div>
+                        ))}
+                    </div>
+
                     <section className="flex flex-col sm:flex-row justify-center w-full gap-4 mt-5">
-                        <div className="max-w-[400px] listings-start overflow-y-auto">
+                        <div className="max-w-[400px] listings-start break-words">
                             <p>{listing?.description}</p>
                         </div>
                         <div className="max-w-fit flex flex-col listings-start ">
@@ -83,8 +94,8 @@ const Listing = () => {
                         </div>
                     </section>
                 </div>
-                )}
-            </div>
+            )}
+        </div>
 
 
     );
