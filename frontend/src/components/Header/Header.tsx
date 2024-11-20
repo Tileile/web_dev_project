@@ -1,5 +1,4 @@
 import React from 'react';
-import logo from '../../assets/fulllogo.svg';
 import Logo from './Logo';
 import AuthenticatedNav from './AuthenticatedNav';
 import UnauthenticatedNav from './UnauthenticatedNav';
@@ -11,7 +10,7 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ loggedIn }) => {
     return (
         <nav className="sticky z-50 top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full max-h-[60px]">
-            <Logo logo={logo} />
+            <Logo />
             <div className="flex items-center ml-auto space-x-4">
                 {loggedIn ? <AuthenticatedNav /> : <UnauthenticatedNav />}
             </div>
