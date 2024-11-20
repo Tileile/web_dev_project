@@ -1,5 +1,5 @@
 import React from 'react';
-import logo from '../assets/fulllogo.svg';
+import logo from '../../assets/fulllogo.svg';
 import Logo from './Logo';
 import AuthenticatedNav from './AuthenticatedNav';
 import UnauthenticatedNav from './UnauthenticatedNav';

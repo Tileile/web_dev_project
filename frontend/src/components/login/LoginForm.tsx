@@ -22,9 +22,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
 }) => {
   return (
     <div>
-      <form className="px-8"onSubmit={handleSubmit}>
+      <form className="px-8" onSubmit={handleSubmit}>
         <div className="bold mb-8 flex flex-col">
-          <label className="text-white">Username</label>
+          <label className="text-black">Username</label>
           <input
             className="w-full h-[2rem] rounded-lg items-center"
             type="text"
@@ -35,7 +35,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           />
         </div>
         <div className="bold mb-8 flex flex-col">
-          <label className="text-white">Password</label>
+          <label className="text-black">Password</label>
           <input
             className="w-full h-[2rem] rounded-lg items-center"
             type="password"
@@ -48,10 +48,9 @@ const LoginForm: React.FC<LoginFormProps> = ({
         {error && <div>{error}</div>}
         <button
           className="
-          w-3/4 mx-auto mt-4 
-          text-white rounded-lg mt-2 p-2 flex flex-col 
-          items-center bg-orange-600
-          hover:bg-orange-700 shadow-md shadow-orange-300 font-bold
+          w-3/4 mx-auto mt-4 text-white 
+          rounded-lg mt-2 p-2 flex flex-col items-center
+          hover:bg-dark-green bg-light-green shadow-md font-bold
         "
           type="submit"
         >

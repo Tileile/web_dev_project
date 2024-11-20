@@ -12,7 +12,7 @@ const SearchPage = () => {
 
     const items = [...Array(100)].map((_, i) => {
         return {
-            id: i,
+            id: i + 1,
             name: "Example Item " + (i + 1),
             location: "Example Location",
             description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!",
@@ -59,7 +59,7 @@ const SearchPage = () => {
                 <SearchBox query={searchParams.get("query")} />
             </div>
 
-            <div className={"container mx-auto bg-light-green rounded-2xl mt-5 pt-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
+            <div className={"container mx-auto bg-light-green rounded-2xl my-5 py-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
                 {pageitems}
             </div>
         </div >

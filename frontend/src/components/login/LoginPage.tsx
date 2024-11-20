@@ -53,7 +53,7 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
     }
 
     dispatch({ type: 'RESET_ERROR' });
-    console.log('Login successful', { username: state.username, password: state.password });
+    console.log('Login successful');
 
     setLoggedIn(true);
     navigate('/');
@@ -61,8 +61,8 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
 
   return (
     <div className="flex items-center justify-center min-h-screen">
-      <div className="bg-dark-green p-6 rounded-lg shadow-lg">
-        <h2 className="bold mb-8 text-center text-white">Login</h2>
+      <div className="bg-accent-bg p-6 rounded-lg shadow-lg">
+        <h2 className="text-center mb-8 bold text-black text-xl">Login</h2>
         <LoginForm
           username={state.username}
           password={state.password}

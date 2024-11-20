@@ -15,11 +15,10 @@ interface Item {
     date: Date;
 }
 
-const Listing = () => {
+const Listing: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const { id } = useParams();
-    console.log(id);
     const [listing, setListing] = useState<Item | null>(null)
 
 

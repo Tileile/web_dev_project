@@ -29,11 +29,11 @@ function App() {
             <Route index element={<Home />} />
             <Route path='/search' element={<SearchPage />} />
             <Route path='item/:id' element={<Listing />} />
+            <Route path="/make-listing" element={<MakeAListing />} />
           </Route>
 
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
           <Route path="/sign-up" element={<SignUp />} />
-          <Route path="/make-listing" element={<MakeAListing />} />
         </Routes>
 
       </BrowserRouter>

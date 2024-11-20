@@ -4,12 +4,18 @@ SwapSpace is an online marketplace designed to specifically target trading betwe
 
 # Front-End code
 
-The Front-End code is available in \WebDevProject_Group1\frontend inside this repository
+The Front-End code is available in [/frontend/](../frontend/) inside this repository. The code contains all the main components of the website, excluding the option to make an offer on an item. The components follow what was taught to us on our lessons, and some more advanced techniques we researched ourselves.
+
+Toni made the Navbar-, Login-, Main Page- and the Listed item-components. He also implemented routing on the App.tsx-file for navigation, and the container for the SearchBox-component
+
+Sasu made the Featured items- , SearchPage- and the SearchBar-components. 
+
+Ville made the Sign-up-, Make a listing- and Footer-components. 
 
 # Back-End code
 The Back-End was developed by Ilkka Löfman and Veeti Kolanen. So far, the implemented features include the ability to create users and log in to the server, the ability to create listings and primitive JSON Web Token authentication for specific routes. The app is also capable of saving all information to a MongoDB database hosted in an Atlas Cluster.
 
-The Back-End code is available in \WebDevProject_Group1\backend inside this repository
+The Back-End code is available in [/backend/](../backend/) inside this repository
 
 Member participation:
 - Toni Hirvikallio: Front-End code
@@ -22,8 +28,8 @@ Member participation:
 ## Main Trello
 https://trello.com/invite/b/672defbec5bad87666c3e5d6/ATTIacee4cd562fd1daaec1a122a8ce6196015CE6A9F/sprint-2
 
-## Sprint 1 Presentation
-https://docs.google.com/presentation/d/1UoFH2slZJke9RYr0B_Xw4vDcEAVM9D_Xo_bJo1MLsMg/edit?usp=sharing
+## Sprint 2 Presentation
+https://docs.google.com/presentation/d/12IXX58ohmfCcuBOm2669R6ApYtwxWP-cjDRKV1BEvZQ/edit?usp=sharing
 
 ## Sprint insights
 
