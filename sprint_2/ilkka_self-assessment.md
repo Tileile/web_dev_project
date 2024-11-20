@@ -95,7 +95,7 @@ async function isCategory(category, sub = null, sub2 = null) {
 ### Function to validate location data
 
 Given location is validated by checking if location exist in database or not. Could be improved by adding indexing, because locations in database are static. Better error handling and error messages should be implemented.
-```
+```js
 const validateLocationData = async (city, region) => {
     console.log(region, city)
   try {
