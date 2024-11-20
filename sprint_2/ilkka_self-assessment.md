@@ -1,4 +1,4 @@
-##Generally
+## Generally
 Backend needs to implement middleware for logging requests and printing them to console.
 
 ## Function to get items from database
