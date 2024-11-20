@@ -322,11 +322,7 @@ const Listing: React.FC = () => {
 - **Responsive Design**: Utilizes TailwindCSS for styling, ensuring flexibility and consistency.
 - **Reusability**: Encapsulates `Header` functionality, making it reusable and testable.
 
-### Weaknesses
-- **Hardcoded Values**: Logo and classNames like `logo` and `bg-dark-green` could benefit from configurable or dynamic inputs.
-
 ### Improvements
-- Externalize `logo` as a prop to improve reusability.
 - Add prop type definitions for `Logo`, `AuthenticatedNav`, and `UnauthenticatedNav` if used elsewhere.
 
 
@@ -337,10 +333,10 @@ interface HeaderProps {
     loggedIn: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ loggedIn }) => {
+const Header: React.FC<HeaderProps> = () => {
     return (
         <nav className="sticky z-50 top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full max-h-[60px]">
-            <Logo logo={logo} />
+            <Logo />
             <div className="flex items-center ml-auto space-x-4">
                 {loggedIn ? <AuthenticatedNav /> : <UnauthenticatedNav />}
             </div>
