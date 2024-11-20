@@ -59,3 +59,33 @@ const getItemsByQuery = async (req, res) => {
 };
 
 ```
+
+### Overloaded functions to check if given category is valid
+Categories are validated by checking if they exist in database or not. Could be improved by adding indexing, because categories in database are static. 
+```js
+
+async function isCategory(category, sub = null, sub2 = null) {
+    try {
+      if (!category) {
+        throw new Error("Category name is required");
+      }
+        const query = { name: category };
+  
+      if (sub) {
+        query['subcategories.name'] = sub;
+      }
+      if (sub2) {
+        query['subcategories.subcategories.name'] = sub2;
+      }
+  
+      // Check if the category exists
+      const categoryExists = await Category.exists(query);
+  
+      return !!categoryExists; // Return true if it exists, otherwise false
+    } catch (error) {
+      console.error("Error validating category:", error.message);
+      return false; // 
+    }
+  }
+
+```
