@@ -1,117 +1,165 @@
 import { useState } from "react";
 import { useEffect } from "react";
+import { useReducer } from "react";
 import React from 'react';
 import { useNavigate } from "react-router-dom";
-/*
-interface SignUpProps {
-    
-    isOpen: boolean;
-    onClose: () => void;
-    
-    // onSubmit: (SignUpInfo: { name: string, password: string, phone: string, email: string, address: string, region: string }) => void;
-}
-    */
 
 
+type State = {
+    name: string;
+    password: string;
+    passwordAgain: string;
+    phone: string;
+    email: string;
+    street: string;
+    postNumber: string;
+    city: string;
+    region: string;
+    formValid: boolean;
+    isSubmitted: boolean;
+    passWordValid: boolean;
+    psRepeatValid: boolean;
+    error?: string;
+};
+
+type Action = 
+    | { type: 'SET_FIELD'; field: string; payload: any }
+    | { type: 'SET_VALIDATION'; formValid: boolean }
+    | { type: 'SET_ERROR'; payload: string }
+    | { type: 'CLEAR_ERROR' }
+    | { type: 'RESET' }
+    | { type: 'SET_INITIAL'; payload: State }
+
+const reducer = (state: State, action: Action): State => {
+    switch (action.type) {
+        case 'SET_FIELD':
+            return {
+                ...state,
+                [action.field]: action.payload
+            };
+        case 'SET_ERROR':
+            return {
+                ...state,
+                error: action.payload
+            };
+
+        case 'SET_VALIDATION':
+            return {
+                ...state,
+                formValid: action.formValid
+            }
+        case 'CLEAR_ERROR':
+            return {
+                ...state,
+                error: ""
+            };
+        case 'SET_INITIAL':
+            return {
+                 ...action.payload
+            };
+        case 'RESET':
+            return {...initialState};
+        default: return state;
+    };
+};
+
+const initialState = {
+    name: "",
+    userName: "",
+    password: "",
+    passwordAgain: "",
+    phone: "",
+    email: "",
+    street: "",
+    postNumber: "",
+    city: "",
+    region: "",
+    formValid: false,
+    isSubmitted: false,
+    passWordValid: false,
+    psRepeatValid: false,
+    error: ""
+};
 
 
 export default function SignUp() {
 
     const navigate = useNavigate();
 
-    const [name, setName] = useState("");
-    
-    const [password, setPassword] = useState("");
-    const [passwordAgain, setPasswordAgain] = useState("");
-    const passWordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/ // vähintään 8 merkkiä, vähintään yksi numero ja yksi kirjain
-    
-    const [phone, setPhone] = useState("");
-    
-    const [email, setEmail] = useState("");
-    const emailRegex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/; // Tätä ei vielä implementoitu, browserin oma tarkistus riittää tässä vaiheessa.
-    
-    const [street, setStreet] = useState("");
-    const [postNumber, setPostNumber]= useState("");
-    const [city, setCity] = useState("");
-    const [region, setRegion] = useState(""); // esim uusimaa, lappi jne.
+    const [state, dispatchEvent] = useReducer(reducer, initialState);
 
-    const [formValid, setFormValid] = useState(false); // boolean. Tarkistaa onko inputit täytetty
-    const [isSubmitted, setIsSubmitted] = useState(false); // Sitä varten, että voidaan laittaa joku viesti käyttäjälle, että rekisteröityminen onnistui
-    
-    const [passWordValid, setPasswordValid] = useState(false);
-    const [psRepeatValid, setpsRepeatValid] = useState(false);
-    
-    const [isPasswordFocused, setPasswordFocused] = useState(false); 
 
-    // Tarkistaa onko inputit täytetty. vaikuttaa submit-nappiin
-    useEffect(() => {
-        setFormValid(!!name && !!password && !!phone && !!email && !!street && !!postNumber && !!city && !!region);
-    } , [name, password, phone, email, street, postNumber, city, region]);
+    const [isPasswordFocused, setPasswordFocused] = useState(false);
+    
 
-    // Poistaa inputit kun suljetaan.
-    /*
-    useEffect(() => {
-        if (!isOpen) {
-            setName("");
-            setPassword("");
-            setPasswordAgain("");
-            setPhone("");
-            setEmail("");
-            setStreet("");
-            setPostNumber("");
-            setCity("");
-            setRegion("");
-        }
-    }, [isOpen]);
-    */
+    const passWordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/
 
     useEffect(() => {
-        setPasswordValid(passWordRegex.test(password));
-    }, [password]);
+        const passwordValid = passWordRegex.test(state.password);
+        const repeatValid = state.password === state.passwordAgain && passwordValid;
+        const formValid = !!(
+            state.name &&
+            state.password &&
+            state.phone &&
+            state.email &&
+            state.street &&
+            state.postNumber &&
+            state.city &&
+            state.region &&
+            passwordValid &&
+            repeatValid
+        );
 
-    useEffect(() => {
-        setpsRepeatValid(password === passwordAgain && passWordValid);
-    }, [passwordAgain]);
+        if (state.passWordValid !== passwordValid || state.psRepeatValid !== repeatValid || state.formValid !== formValid) {
+            dispatchEvent({ type: 'SET_VALIDATION', formValid });
+            dispatchEvent({ type: 'SET_FIELD', field: 'passWordValid', payload: passwordValid.toString() });
+            dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatValid.toString() });
+        }}, [state.name, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
 
-    /*
 
-    if (!isOpen) {
-        return null;
-    }
-        */
+    
 
-    const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         // TÄhän kohtaa pitää pistää sitten jotain tsekkejä, että onko formi validi.
+        if (!state.formValid) {
+            dispatchEvent({
+                type: 'SET_ERROR',
+                payload: "Please fill in all the fields"
+            });
+            return
+        }
 
         const signUpInfo = {
-            name, password, phone, email, street, postNumber, city, region, submittedOn: new Date()
+            name: state.name,
+            password: state.password,
+            phone: state.phone,
+            email: state.email,
+            street: state.street,
+            postNumber: state.postNumber,
+            city: state.city,
+            region: state.region
         };
 
-        console.log(signUpInfo);
-        setIsSubmitted(true);
-
-        setName("");
-        setPassword("");
-        setPhone("");
-        setEmail("");
-        setStreet("");
-        setPostNumber("");
-        setCity("");
-        setRegion("");
+        dispatchEvent({ type: 'RESET' });
         navigate('/login');
-        
-       
-        setTimeout(() => {
-            setIsSubmitted(false);
-            // onClose();
-            navigate('/login');
-        }, 2000);
+
+
+        console.log(signUpInfo);
+
     };
 
     const  handleClose = () => {
         navigate('/');
+    };
+
+    const handleInputChange = (field: string, value: string) => {
+        dispatchEvent({
+            type: 'SET_FIELD',
+            field,
+            payload: value
+        });
     };
 
     return (
@@ -120,15 +168,15 @@ export default function SignUp() {
 
             <div className="relative bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-screen">
                 <h2 className="text-xl font-bold mb-4 text-center">
-                    {isSubmitted ? "Thank you for signing up!" : "Sign up"}
+                    {state.isSubmitted ? "Thank you for signing up!" : "Sign up"}
                 </h2>
-                <form onSubmit={onSubmit} className="flex flex-col space-y-4">
+                <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
                     <div className="flex flex-col md:flex-row p-1 justify-between">
                         <label htmlFor="name">Full Name:</label>
                         <input type="text"
                         placeholder=" Name"
-                        value={name}
-                        onChange={e => setName(e.target.value)} 
+                        value={state.name}
+                        onChange={(e) => handleInputChange('name', e.target.value,)} 
                         id="name"
                         className="rounded-md  pl-1"
                         />
@@ -138,12 +186,12 @@ export default function SignUp() {
                         <label htmlFor="password" className="text-lg">Password: </label>
                         <input type="password"
                         placeholder=" Password"
-                        value={password}
-                        onChange={e => setPassword(e.target.value)} 
+                        value={state.password}
+                        onChange={(e) => handleInputChange('password', e.target.value,)} 
                         id="password"
                         onFocus={() => setPasswordFocused(true)}
                         onBlur={() => setPasswordFocused(false)}
-                        className={`rounded-md px-1 border border-3 ${passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        className={`rounded-md px-1 border border-3 ${state.passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                         />
                         {isPasswordFocused && (
                             <div className="mt-2 md:mt-1 w-full bg-gray-50 border border-gray-300 rounded-md shadow-lg p-3 text-sm text-gray-700">
@@ -156,10 +204,10 @@ export default function SignUp() {
                         <label htmlFor="passwordAgain" className="text-lg">Repeat password: </label>
                         <input type="password"
                         placeholder=" Type password again"
-                        value={passwordAgain}
-                        onChange={e => setPasswordAgain(e.target.value)} 
+                        value={state.passwordAgain}
+                        onChange={(e) => handleInputChange('passwordAgain', e.target.value,)}
                         id="passwordAgain"
-                        className={`rounded-md px-1 border border-3 ${psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        className={`rounded-md px-1 border border-3 ${state.psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                         />
                     </div>
 
@@ -167,8 +215,8 @@ export default function SignUp() {
                         <label htmlFor="phone" className="text-lg">Phone:</label>
                         <input type="text"
                         placeholder=" Phone"
-                        value={phone}
-                        onChange={e => setPhone(e.target.value)} 
+                        value={state.phone}
+                        onChange={(e) => handleInputChange('phone', e.target.value,)} 
                         id="phone"
                         className="rounded-md px-1" 
                         />
@@ -178,8 +226,8 @@ export default function SignUp() {
                         <label htmlFor="email" className="text-lg">Email:</label>
                         <input type="email"
                         placeholder=" Email"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)} 
+                        value={state.email}
+                        onChange={(e) => handleInputChange('email', e.target.value,)}
                         id="email"
                         className="rounded-md px-1"
                         />
@@ -189,8 +237,8 @@ export default function SignUp() {
                         <label htmlFor="street" className="text-lg">Address</label>
                         <input type="text"
                         placeholder=" Street name and number"
-                        value={street}
-                        onChange={e => setStreet(e.target.value)} 
+                        value={state.street}
+                        onChange={(e) => handleInputChange('street', e.target.value,)}
                         id="street"
                         className="rounded-md px-1"
                         />
@@ -200,8 +248,8 @@ export default function SignUp() {
                         <label htmlFor="postnro" className="text-lg">Post Number:</label>
                         <input type="text"
                         placeholder=" Post number"
-                        value={postNumber}
-                        onChange={e => setPostNumber(e.target.value)} 
+                        value={state.postNumber}
+                        onChange={(e) => handleInputChange('postNumber', e.target.value,)}
                         id="postNumber"
                         className="rounded-md px-1"
                         />
@@ -211,8 +259,8 @@ export default function SignUp() {
                         <label htmlFor="city" className="text-lg">City/Town:</label>
                         <input type="text"
                         placeholder=" City"
-                        value={city}
-                        onChange={e => setCity(e.target.value)} 
+                        value={state.city}
+                        onChange={(e) => handleInputChange('city', e.target.value,)} 
                         id="city"
                         className="rounded-md px-1"
                         />
@@ -222,8 +270,8 @@ export default function SignUp() {
                         <label htmlFor="region" className="text-lg">Region</label>
                         <input type="text"
                         placeholder=" Region"
-                        value={region}
-                        onChange={e => setRegion(e.target.value)} 
+                        value={state.region}
+                        onChange={(e) => handleInputChange('region', e.target.value,)} 
                         id="region"
                         className="rounded-md px-1"
                         />
@@ -231,8 +279,8 @@ export default function SignUp() {
 
                     <button
                     type="submit"
-                    disabled={!formValid}
-                    className={`px-4 py-2 ${formValid ? " bg-dark-green text-white rounded-md hover:bg-light-green hover:text-accent-bg" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+                    disabled={!state.formValid}
+                    className={`px-4 py-2 ${state.formValid ? " bg-dark-green text-white rounded-md hover:bg-light-green hover:text-accent-bg" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
                     >Create an account</button>
 
                 </form>
@@ -245,8 +293,5 @@ export default function SignUp() {
                 </button>
             </div>
         </div>
-    )
-
-
-
+    );
 }

@@ -80,7 +80,7 @@ const Listing: React.FC = () => {
                         ))}
                     </div>
 
-                    <section className="flex flex-col sm:flex-row justify-center w-full gap-4 mt-5">
+                    <section className="flex flex-col md:flex-row justify-center w-full gap-4 mt-5">
                         <div className="max-w-[400px] listings-start break-words">
                             <p>{listing?.description}</p>
                         </div>
@@ -88,8 +88,8 @@ const Listing: React.FC = () => {
                             <p><strong>Price:</strong> {listing.price}</p>
                             <p><strong>Listing Type:</strong> sell</p>
                             <p><strong>Seller:</strong> {listing.seller}</p>
-                            <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-[120px]">Make an offer</button>
-                            <button className="mt-1 p-2 bg-light-green rounded-2xl w-[120px]">Contact seller</button>
+                            <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
+                            <button className="mt-1 p-2 bg-light-green rounded-2xl w-32 text-nowrap">Contact seller</button>
                         </div>
                     </section>
                 </div>
