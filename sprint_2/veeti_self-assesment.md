@@ -1,3 +1,5 @@
+# Sprint 2 Self-Assesment, Veeti Kolanen
+
 # User model
 
 ``` javascript
