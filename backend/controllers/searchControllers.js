@@ -1,40 +1,58 @@
 const Search = require('../model/search');
 const Item = require('../model/itemModel')
 
+// GET /search
+// Get items by query, category and location, sort by timestamp or price
+// and limit amount of listings fetched. All options can be omitted, 
+// including query, to search by category and/or location for example
 const getItemsByQuery = async (req, res) => {
-  const { 
-    query, 
-    city, 
-    region, 
-    category, 
-    subCategory1,
-    subCategory2,
-    sortOrder, // order descending  is "desc", default ascending
-    sortBy,   //sorting by price = price, default sorted by time created
-    limit
-  } = req.query;
+  try {
+    const {
+      query,
+      city,
+      region,
+      category,
+      subCategory1,
+      subCategory2,
+      sortOrder = 'asc', // Default to ascending
+      sortBy = 'createdAt', // Default sorting by creation date
+      limit = 10,
+      page = 1,
+    } = req.query;
+    const validSortFields = ['price', 'createdAt', 'views', 'rating'];
+    const sanitizedSortBy = validSortFields.includes(sortBy) ? sortBy : 'createdAt';
+    const sanitizedOrderBy = sortOrder === 'desc' ? -1 : 1;
+    const sanitizedLimit =  Math.min(Math.max(1, parseInt(limit) > 0 ? parseInt(limit) : 10), 100);
+    const sanitizedPage = Math.min(Math.max(1, parseInt(page) > 0 ? parseInt(page) : 1), 100);
+    const filters = {};
+    if (region) filters.region = region;
+    if (city) filters.city = city;
+    if (category) filters.category = category;
+    if (subCategory1) filters.subCategory1 = subCategory1;
+    if (subCategory2) filters.subCategory2 = subCategory2;
 
-  const type = sortBy === "price" ? "price" : "createdAt";
-  const order = sortOrder === 'desc' ? 1 : -1; // Default to ascending
-  const lim = parseInt(limit) || 10; // Default limit to 10
+    if (query) {
+      filters.$or = [
+        { title: { $regex: query, $options: 'i' } },
+        { description: { $regex: query, $options: 'i' } }
+      ];
+    }
+    const totalItems = await Item.countDocuments(filters);
+    const items = await Item.find(filters)
+      .sort({ [sanitizedSortBy]: sanitizedOrderBy })
+      .skip((sanitizedPage - 1) * sanitizedLimit)
+      .limit(sanitizedLimit);
 
-  const items = await Item.find({
-    $and:  [ region ? {region:region} :
-      city ? {city:city}: {}, 
-      category ? {category:category} :
-      subCategory1 ? {subCategory1:subCategory1}:
-      subCategory2 ? {subCategory2:subCategory2}: {},
-      query ? 
-    {$or: [
-      { title: { $regex: query, $options: 'i' } }, // 'i' makes it case-insensitive
-      { description: { $regex: query, $options: 'i' } }
-    ]} : {}]
-  }).sort({ [type]: order }).limit(lim);
-  if (items)
-    res.json(items)
-  else
-    res.status(404).json({ message: "No items found for query." })
-}
+    if (items.length > 0) {
+      res.json({items, totalItems});
+    } else {
+      res.status(200).json({ message: "No items found for the given query." });
+    }
+  } catch (error) {
+    res.status(500).json({ message: "Server error.", error: error.message });
+  }
+};
+
 
 module.exports = {
   getItemsByQuery
