@@ -1,12 +1,12 @@
-import SignUp from '../components/SignUpScreen'
-import Login from '../components/login/LoginPage'
+import SignUp from '../pages/signUp/SignUpScreen'
+import Login from '../pages/login/LoginPage'
 import { HtmlHTMLAttributes, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
-import Home from '../components/home/Home'
-import SearchPage from '../components/search/SearchPage';
+import Home from '../pages/home/Home';
+import SearchPage from '../pages/SearchPage/SearchPage';
 import Base from '../components/pageBase/Base'
-import MakeAListing from '../components/listing/MakeAListing';
-import Listing from '../components/listing/Listing';
+import MakeAListing from '../pages/createListing/MakeAListing';
+import Listing from '../pages/listing/Listing';
 
 
 function App() {

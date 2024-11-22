@@ -1,5 +1,5 @@
-import SearchBar from "../search/SearchBar"
-import FeaturedItem from "../FeaturedItem"
+import SearchBar from "../../components/search/SearchBar"
+import FeaturedItem from "../../components/FeaturedItem"
 
 
 const Home: React.FC = () => {

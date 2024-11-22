@@ -1,6 +1,6 @@
 import React, { useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
-import LoginForm from './LoginForm';
+import LoginForm from '../../components/login/LoginForm';
 
 
 interface LoginProps {
