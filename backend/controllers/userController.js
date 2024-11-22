@@ -35,7 +35,7 @@ const loginUser =  async (req, res) => {
         if (passwordMatch) {
             // JWT token creation
             const payload = { username: user.username, email: user.email };
-            const accessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
+            const accessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
             const refreshToken = jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET, {expiresIn: '7d'});
             
             let tokenDoc = await Token.findOne({ userId: user._id });
@@ -54,7 +54,7 @@ const loginUser =  async (req, res) => {
                 httpOnly: true,      // Cannot be accessed by JavaScript
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
-                maxAge: 1 * 60 * 60 * 1000, // 1 hour expiration
+                maxAge: 15000, // 1 hour expiration
             });
 
             res.cookie('refreshToken', refreshToken, {
