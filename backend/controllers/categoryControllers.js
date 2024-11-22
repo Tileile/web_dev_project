@@ -1,5 +1,4 @@
 const {getCategories} = require('../model/category');
-
 const mongoose = require('mongoose')
 
 // GET /categories // gets all category listings

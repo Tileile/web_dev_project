@@ -6,15 +6,24 @@ const {
     createItem,
     updateItem,
     deleteItem,
-    getItemsByUserId
   } = require("../controllers/itemController")
+const verifyToken = require('../middleware/verifyToken');
 
-router.get('/', getAllItems)
+// /api/item/
+
+// for getting single item data
 router.get('/:itemId', getItemById)
+
+//for creating item listing in db, add verify token middleware
 router.post("/", createItem)
+//for modifying item listing, add verify token middleware
 router.put('/:itemId', updateItem)
+// for deleting item listing, add verify token middleware
 router.delete('/:itemId', deleteItem)
-router.get('/user/:userId', getItemsByUserId)
+
+
+//for testing, add some admin auth middleware
+router.get('/', getAllItems)
 
 module.exports =  router;
 

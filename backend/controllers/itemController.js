@@ -1,11 +1,9 @@
 const Item = require('../model/itemModel');
-const {
-  validateLocationData, 
-} = require('../model/validatorFunctions')
-
+const { validateRegion } = require('../model/region')
 const {isCategory} = require('../model/category')
 const mongoose = require('mongoose')
-// GET /items
+
+// GET /api/item
 const getAllItems = async (req, res) => {
   try {
     const items = await Item.find({}).sort({ createdAt: -1 });
@@ -15,12 +13,12 @@ const getAllItems = async (req, res) => {
   }
 };
 
-// POST /items
+// POST /api/item
 const createItem = async (req, res) => {
   try {
     const {city, region, mainCategory, subCategory1, subCategory2} = req.body;
     //needs also category validation and condition validation, and user authentication
-    const isValidLocation = await validateLocationData(city, region);
+    const isValidLocation = await validateRegion(city, region);
     const isValidMainCategory = await isCategory(mainCategory); //validateMainCategory(mainCategory)
     const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);//validateSubCategory1(mainCategory, subCategory1);
     const isValidSubCategory2 = await isCategory(mainCategory, subCategory1, subCategory2);//validateSubCategory2(mainCategory, subCategory1, subCategory2)
@@ -40,7 +38,7 @@ const createItem = async (req, res) => {
   }
 };
 
-// GET /items/:itemId
+// GET /api/item/:itemId
 const getItemById = async (req, res) => {
   const { itemId } = req.params;
 
@@ -61,7 +59,7 @@ const getItemById = async (req, res) => {
 };
 
 
-// PUT /items/:itemId
+// PUT /api/item/:itemId
 const updateItem = async (req, res) => {
   const { itemId } = req.params;
 
@@ -85,7 +83,7 @@ const updateItem = async (req, res) => {
   }
 };
 
-// DELETE /items/:itemId
+// DELETE /api/item/:itemId
 const deleteItem = async (req, res) => {
   const { itemId } = req.params;
 
@@ -105,7 +103,7 @@ const deleteItem = async (req, res) => {
   }
 };
 
-// GET /items/user/:userId
+// GET /api/profile/items/:userId
 const getItemsByUserId = async (req, res) => {
   const { userId } = req.params;
 

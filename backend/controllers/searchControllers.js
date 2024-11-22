@@ -1,4 +1,3 @@
-const Search = require('../model/search');
 const Item = require('../model/itemModel')
 
 // GET /search

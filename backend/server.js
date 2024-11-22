@@ -9,6 +9,8 @@ const verifyToken = require('./middleware/verifyToken');
 const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')
+const profileRoutes = require('./routes/profileRoutes')
+const regionRoutes = require('./routes/regionRoutes')
 
 app.use(express.json());
 app.use(cors());
@@ -19,10 +21,11 @@ connectDB();
 
 
 app.use('/user', userRoutes);
-app.use('/items', itemRouter)
-app.use('/search', searchRouter)
-app.use('/categories', categoryRouter)
-
+app.use('/api/item', itemRouter)
+app.use('/api/search', searchRouter)
+app.use('/api/profile', profileRoutes)
+app.use('/api/categories', categoryRouter)
+app.use('/api/regions', regionRoutes)
 
 const port = process.env.PORT || 4000;
 // Start the server

@@ -1,5 +1,7 @@
 const Category = require('./CategoryModel'); // Import your Region model
 
+
+// GET  /categories
 async function getCategories(){
     return await Category.find({}).sort({ createdAt: -1 });
 }
