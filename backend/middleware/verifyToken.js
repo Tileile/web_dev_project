@@ -1,11 +1,13 @@
 require('dotenv').config(); 
 const jwt = require('jsonwebtoken');
+const User = require('../model/user');
+const Token = require('../model/tokenModel');
 
 const verifyToken = (req, res, next) => {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];
+    console.log(req.cookies.accessToken);
+    const authHeader = req.cookies.accessToken;
 
-    if(!token) {
+    if(!authHeader) {
         return res.status(403).send('A token is required for authentication');
     }
     try {
@@ -21,7 +23,7 @@ const verifyToken = (req, res, next) => {
 const checkRefreshToken = async (req, res, next) => {
     if (!req.authError) return next(); // Skip if no authentication error from the previous middleware
 
-    const refreshToken = req.headers['refreshtoken'];
+    const refreshToken = req.cookies.refreshToken;
 
     console.log("refresh token: ", refreshToken)
     if (!refreshToken) return res.status(401).json({ error: 'Refresh token required' });
@@ -35,18 +37,21 @@ const checkRefreshToken = async (req, res, next) => {
                 return res.status(403).json({ error: 'Refresh token not recognized' });
             }
 
-            const admin = await Admin.findById(tokenDoc.adminId);
-            if (!admin) {
-                return res.status(403).json({ error: 'Admin not found for this refresh token' });
+            const user = await User.findById(tokenDoc.userId);
+            if (!user) {
+                return res.status(403).json({ error: 'User not found for this refresh token' });
             }
 
             // Generate a new access token
-            const payload = { username: admin.username, email: admin.email };
-            const newAccessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
+            const payload = { username: user.username, email: user.email };
+            const newAccessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
 
-            // Attach new token to the response header
-            res.setHeader('Authorization', `Bearer ${newAccessToken}`);
-            req.user = payload; // Set user info for downstream use
+            res.cookie('accessToken', newAccessToken, {
+                httpOnly: true,      // Cannot be accessed by JavaScript
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
+                maxAge: 15000, // 15 second expiration
+            });
 
             next();
         });

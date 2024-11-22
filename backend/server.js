@@ -1,16 +1,18 @@
-
 const connectDB = require("./config/db");
 const express = require('express');
 const app = express();
 const cors = require('cors');
 const mongoose = require('mongoose');
+const cookieParser = require('cookie-parser');
 const userRoutes = require('./routes/userRoutes');
 const verifyToken = require('./middleware/verifyToken');
 const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')
+
 app.use(express.json());
 app.use(cors());
+app.use(cookieParser());
 
 //connects to database
 connectDB();

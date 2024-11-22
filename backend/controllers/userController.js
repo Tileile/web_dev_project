@@ -1,5 +1,6 @@
 require ('dotenv').config();  
 const { addUser, User, comparePassword, getUserID, sendMessage, fetchMessages } = require('../model/user');
+const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
 
 const registerUser = async (req, res) => {
@@ -28,14 +29,44 @@ const loginUser =  async (req, res) => {
             res.status(400).send('user not found');
             return;
         }
+
         // Password checking
         const passwordMatch = await comparePassword(password, user.hashedPassword);
         if (passwordMatch) {
             // JWT token creation
-            const JWTtoken = jwt.sign({ id: user._id, username: user.username }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '3h' });
-            res.status(200).send({ message: 'login successful', JWTtoken });
+            const payload = { username: user.username, email: user.email };
+            const accessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
+            const refreshToken = jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET, {expiresIn: '7d'});
+            
+            let tokenDoc = await Token.findOne({ userId: user._id });
+
+            if (tokenDoc) {
+                tokenDoc.token = refreshToken;
+                await tokenDoc.save();
+            } else {
+                tokenDoc = await Token.create({ token: refreshToken, userId: user._id });
+            }
+
+            user.refreshToken = tokenDoc._id;
+            await user.save();
+
+            res.cookie('accessToken', accessToken, {
+                httpOnly: true,      // Cannot be accessed by JavaScript
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
+                maxAge: 15000, // 1 hour expiration
+            });
+
+            res.cookie('refreshToken', refreshToken, {
+                httpOnly: true,      // Cannot be accessed by JavaScript
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
+                maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days expiration
+            });
+
+            return res.status(200).send('login successful');
         } else {
-            res.status(400).send('password or username incorrect');
+            res.status(403).send('password or username incorrect');
         }
     } catch (error) {
         res.status(500).send('error: ' + error);
