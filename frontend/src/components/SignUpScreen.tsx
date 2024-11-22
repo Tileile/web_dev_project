@@ -5,6 +5,14 @@ import React from 'react';
 import { useNavigate } from "react-router-dom";
 
 
+// 2. Säädä fieldit vastaamaan sitä modelia
+// 3. Tee se yhdistäminen backendiin, jotta saadaan jotain dataa sinne
+// 4. Tee se custom-hook sitä input-validointia varten, ja tuo se oleellisiin kenttiin.
+// 5. Kysy chatilta, että onko jotain parannettavaa. 
+// 6. Viimeistele, ja katso että suht ok. SItten vaan puske omaan branchiin.
+
+
+
 type State = {
     name: string;
     password: string;
@@ -15,9 +23,9 @@ type State = {
     postNumber: string;
     city: string;
     region: string;
-    formValid: boolean;
-    isSubmitted: boolean;
-    passWordValid: boolean;
+    formValid: boolean; // Vaikuttaa submit-nappiin
+    isSubmitted: boolean; // Antaa viestin käyttäjälle, että käyttäjän luominen onnistui
+    passWordValid: boolean; // salasanan tsekkaamista varten
     psRepeatValid: boolean;
     error?: string;
 };
@@ -90,14 +98,38 @@ export default function SignUp() {
 
 
     const [isPasswordFocused, setPasswordFocused] = useState(false);
+
+    const [isPasswordValid, setPasswordValid] = useState(false);
+    const [isRepeatValid, setRepeatValid] = useState(false);
     
 
-    const passWordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/
+    const passWordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/  // 8 merkkiä, ja vähintään 1 numero ja kirjain
+    
+    useEffect(() => {
+        const passwordOK = passWordRegex.test(state.password);
+        if (passwordOK) {
+            setPasswordValid(true);
+        } else {
+            setPasswordValid(false);
+        }
+    }, [state.password])
 
     useEffect(() => {
+        const repeatOK = passWordRegex.test(state.passwordAgain);
+        if (repeatOK && state.passwordAgain == state.password) {
+            setRepeatValid(true);
+        } else {
+            setRepeatValid(false);
+        }
+    }, [state.passwordAgain])
+
+
+       
+
+    useEffect(() => { // TÄmän ideana on seurata, että onko formi validi. Voi sitten aktivoida submit-napin
         const passwordValid = passWordRegex.test(state.password);
-        const repeatValid = state.password === state.passwordAgain && passwordValid;
-        const formValid = !!(
+        // const repeatValid = state.password === state.passwordAgain && passwordValid && state.passwordAgain !== " ";
+        const formValid = !!(  // Eli salis oikein molemmissa, ja kaikissa kentissä jotain
             state.name &&
             state.password &&
             state.phone &&
@@ -106,14 +138,14 @@ export default function SignUp() {
             state.postNumber &&
             state.city &&
             state.region &&
-            passwordValid &&
-            repeatValid
+            passwordValid
+            // repeatValid
         );
 
-        if (state.passWordValid !== passwordValid || state.psRepeatValid !== repeatValid || state.formValid !== formValid) {
+        if (state.passWordValid !== passwordValid ||/* state.psRepeatValid !== repeatValid ||*/ state.formValid !== formValid) {
             dispatchEvent({ type: 'SET_VALIDATION', formValid });
             dispatchEvent({ type: 'SET_FIELD', field: 'passWordValid', payload: passwordValid.toString() });
-            dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatValid.toString() });
+            // dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatValid.toString() });
         }}, [state.name, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
 
 
@@ -163,16 +195,16 @@ export default function SignUp() {
     };
 
     return (
-        <div className="fixed bg-accent-bg lg:bg-white inset-0 z-50 flex items-center justify-center overflow-y-auto">
-            <div className="absolute inset-0 md:bg-white md:opacity-50" ></div>
+        <div className="fixed bg-accent-bg md:bg-white inset-0 flex items-center justify-center overflow-y-auto">
+            
 
-            <div className="relative bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-screen">
+            <div className="bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-lg">
                 <h2 className="text-xl font-bold mb-4 text-center">
                     {state.isSubmitted ? "Thank you for signing up!" : "Sign up"}
                 </h2>
-                <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
-                    <div className="flex flex-col md:flex-row p-1 justify-between">
-                        <label htmlFor="name">Full Name:</label>
+                <form onSubmit={handleSubmit} className="flex flex-col space-y-2">
+                    <div className="flex flex-col md:flex-wrap md:flex-row p-1 justify-between">
+                        <label htmlFor="name" className="text-lg">Full Name:</label>
                         <input type="text"
                         placeholder=" Name"
                         value={state.name}
@@ -182,7 +214,7 @@ export default function SignUp() {
                         />
                     </div>
 
-                    <div className="flex flex-col md:flex-wrap md:flex-row p-1 justify-between">
+                    <div className="flex flex-col md:flex-wrap md:flex-row p-1 justify-between relative">
                         <label htmlFor="password" className="text-lg">Password: </label>
                         <input type="password"
                         placeholder=" Password"
@@ -191,13 +223,13 @@ export default function SignUp() {
                         id="password"
                         onFocus={() => setPasswordFocused(true)}
                         onBlur={() => setPasswordFocused(false)}
-                        className={`rounded-md px-1 border border-3 ${state.passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        className={`rounded-md px-1 border border-3 ${isPasswordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                         />
-                        {isPasswordFocused && (
-                            <div className="mt-2 md:mt-1 w-full bg-gray-50 border border-gray-300 rounded-md shadow-lg p-3 text-sm text-gray-700">
+                        <div
+                            className={`absolute top-8 mt-1 w-full bg-gray-50 border border-gray-300 rounded-md shadow-lg p-3 text-sm text-gray-700 transition-all duration-300 ease-in-out transform ${
+                            isPasswordFocused ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`}>
                                 Password must contain at least 8 characters, one letter and one number
-                            </div>
-                        )}
+                        </div>
                     </div>
 
                     <div className="flex flex-col md:flex-row p-1 justify-between">
@@ -207,7 +239,7 @@ export default function SignUp() {
                         value={state.passwordAgain}
                         onChange={(e) => handleInputChange('passwordAgain', e.target.value,)}
                         id="passwordAgain"
-                        className={`rounded-md px-1 border border-3 ${state.psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        className={`rounded-md px-1 border border-3 ${isRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                         />
                     </div>
 
