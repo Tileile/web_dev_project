@@ -85,12 +85,12 @@ async function getUserID(username) {
     return user._id;
 }
 
-async function getUserInfo(username) {
+async function fetchUserInfo(username) {
     const user = await User
         .findOne({ username: username })
         .exec();
     return user;
-}
+};
 
 async function saveListing(listing) {
     
@@ -123,4 +123,4 @@ async function fetchMessages(username) {
     return messages;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, getUserInfo, sendMessage, fetchMessages, User };
+module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserInfo, sendMessage, fetchMessages, User };

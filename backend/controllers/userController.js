@@ -1,5 +1,5 @@
 require ('dotenv').config();  
-const { addUser, User, comparePassword, getUserID, sendMessage, fetchMessages } = require('../model/user');
+const { addUser, User, comparePassword, getUserID, fetchUserInfo, sendMessage, fetchMessages } = require('../model/user');
 const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
 
@@ -83,6 +83,16 @@ const getUserByName = async (req, res) => {
     }
 }
 
+const getUserInfo = async (req, res) => {
+    const { username } = req.body;
+    const user = await fetchUserInfo(username);
+    if (!user) {
+        res.status(400).send('user not found');
+    } else {
+        res.status(200).send(user);
+    }
+}
+
 const sendMessageToUser = async (req, res) => {
     const { sender, receiver, message } = req.body;
     try {
@@ -107,4 +117,4 @@ const fetchMessagesByUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser };
+module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo };
