@@ -1,5 +1,7 @@
 require('dotenv').config(); 
 const jwt = require('jsonwebtoken');
+const User = require('../model/user');
+const Token = require('../model/tokenModel');
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
@@ -35,13 +37,13 @@ const checkRefreshToken = async (req, res, next) => {
                 return res.status(403).json({ error: 'Refresh token not recognized' });
             }
 
-            const admin = await Admin.findById(tokenDoc.adminId);
-            if (!admin) {
-                return res.status(403).json({ error: 'Admin not found for this refresh token' });
+            const user = await User.findById(tokenDoc.userId);
+            if (!user) {
+                return res.status(403).json({ error: 'User not found for this refresh token' });
             }
 
             // Generate a new access token
-            const payload = { username: admin.username, email: admin.email };
+            const payload = { username: user.username, email: user.email };
             const newAccessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
 
             // Attach new token to the response header
