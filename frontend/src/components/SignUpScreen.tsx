@@ -11,10 +11,22 @@ import { useNavigate } from "react-router-dom";
 // 5. Kysy chatilta, että onko jotain parannettavaa. 
 // 6. Viimeistele, ja katso että suht ok. SItten vaan puske omaan branchiin.
 
+interface User {
+    
+    userName: string;
+    password: string;
+    phone: string;
+    email: string;
+    city: string;
+    region: string;
+    name: string;
+
+}
 
 
 type State = {
     name: string;
+    userName: string;
     password: string;
     passwordAgain: string;
     phone: string;
@@ -131,6 +143,7 @@ export default function SignUp() {
         // const repeatValid = state.password === state.passwordAgain && passwordValid && state.passwordAgain !== " ";
         const formValid = !!(  // Eli salis oikein molemmissa, ja kaikissa kentissä jotain
             state.name &&
+            state.userName &&
             state.password &&
             state.phone &&
             state.email &&
@@ -146,10 +159,33 @@ export default function SignUp() {
             dispatchEvent({ type: 'SET_VALIDATION', formValid });
             dispatchEvent({ type: 'SET_FIELD', field: 'passWordValid', payload: passwordValid.toString() });
             // dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatValid.toString() });
-        }}, [state.name, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
+        }}, [state.name, state.userName, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
 
 
-    
+    const addUser = async (newUser: User ) => {
+        try {
+            const res = await fetch("reitti", {
+                method: "POST",
+                body: JSON.stringify(newUser),
+                headers: {
+                    "Content-type": "application-json",
+                },
+            });
+
+            if (!res.ok) {
+                throw new Error("Failed to create user");
+            }
+
+            const data = await res.json();
+            console.log("New user added", data);
+        } catch (error) {
+            if (error instanceof Error) {
+                console.error("Failed to create user", error.message);
+            } else {
+            console.error("Failed to create user", error);
+            }
+        }
+    }
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -164,15 +200,20 @@ export default function SignUp() {
         }
 
         const signUpInfo = {
-            name: state.name,
+            userName: state.userName,
             password: state.password,
-            phone: state.phone,
             email: state.email,
-            street: state.street,
-            postNumber: state.postNumber,
+            phone: state.phone,
+           // street: state.street,
+           // postNumber: state.postNumber,
             city: state.city,
-            region: state.region
+            region: state.region,
+            name: state.name
         };
+
+        addUser(signUpInfo);
+
+
 
         dispatchEvent({ type: 'RESET' });
         navigate('/login');
@@ -199,9 +240,12 @@ export default function SignUp() {
             
 
             <div className="bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-lg">
-                <h2 className="text-xl font-bold mb-4 text-center">
+                <h2 className="text-2xl font-bold mb-2 text-center">
                     {state.isSubmitted ? "Thank you for signing up!" : "Sign up"}
                 </h2>
+                <h3  className="text-lg font-bold mb-2 text-center">
+                    Please fill in all fields
+                </h3>
                 <form onSubmit={handleSubmit} className="flex flex-col space-y-2">
                     <div className="flex flex-col md:flex-wrap md:flex-row p-1 justify-between">
                         <label htmlFor="name" className="text-lg">Full Name:</label>
@@ -211,6 +255,17 @@ export default function SignUp() {
                         onChange={(e) => handleInputChange('name', e.target.value,)} 
                         id="name"
                         className="rounded-md  pl-1"
+                        />
+                    </div>
+
+                    <div className="flex flex-col md:flex-wrap md:flex-row p-1 justify-between">
+                        <label htmlFor="username" className="text-lg">Username:</label>
+                        <input type="text"
+                        placeholder="Username"
+                        value={state.userName}
+                        onChange={(e) => handleInputChange('username', e.target.value)}
+                        id="username"
+                        className="rounded-md pl-1"
                         />
                     </div>
 
