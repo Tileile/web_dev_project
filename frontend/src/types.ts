@@ -7,3 +7,16 @@ export interface Item {
     image: string;
     date: Date;
 }
+
+export interface User {
+    username: string;
+    email: string;
+    phone: string;
+    city: string;
+    region: string;
+    fullName: string;
+}
+
+export interface ApiError {
+    error: string;
+}

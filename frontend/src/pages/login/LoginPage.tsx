@@ -2,11 +2,6 @@ import React, { useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginForm from '../../components/login/LoginForm';
 
-
-interface LoginProps {
-  setLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
 interface State {
   username: string;
   password: string;
@@ -40,7 +35,7 @@ const reducer = (state: State, action: Action): State => {
   }
 };
 
-const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
+const Login = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const navigate = useNavigate();
 

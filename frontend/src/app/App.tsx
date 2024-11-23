@@ -1,6 +1,6 @@
 import SignUp from '../pages/signUp/SignUpScreen'
 import Login from '../pages/login/LoginPage'
-import { HtmlHTMLAttributes, useState } from 'react'
+import { HtmlHTMLAttributes, useState, useEffect, createContext } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
 import Home from '../pages/home/Home';
 import SearchPage from '../pages/SearchPage/SearchPage';
@@ -9,7 +9,14 @@ import MakeAListing from '../pages/createListing/MakeAListing';
 import Listing from '../pages/listing/Listing';
 import Profile from '../pages/profile/Profile';
 import EditListing from '../components/Profile/EditListing';
+import { User, ApiError } from '../types';
 
+type UserContextType = {
+  loggedIn: boolean;
+  user: User | null;
+}
+
+export const UserContext: React.Context<UserContextType> = createContext<UserContextType>({ loggedIn: false, user: null });
 
 function App() {
   const [isSignUp, setSignUp] = useState(false);
@@ -22,8 +29,33 @@ function App() {
   const closeSignUp = () => setSignUp(false);
   const [loggedIn, setLoggedIn] = useState<boolean>(false);
 
+  const [user, setUser] = useState<UserContextType>({ loggedIn: false, user: null });
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch("/user/whoami");
+        const data: User | ApiError = await res.json();
+
+        if (res.status === 200 && (data as User)) {
+          setUser({
+            loggedIn: true,
+            user: data as User
+          })
+        } else {
+          setUser({
+            loggedIn: false,
+            user: null
+          })
+        }
+      } catch (error: any) {
+        console.error(error, error.stack);
+      }
+    })();
+  }, [])
+
   return (
-    <>
+    <UserContext.Provider value={user}>
       <BrowserRouter>
         <Routes>
 
@@ -36,12 +68,12 @@ function App() {
             <Route path='/profile/item/:id' element={<EditListing />} />
           </Route>
 
-          <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
         </Routes>
 
       </BrowserRouter>
-    </>
+    </UserContext.Provider>
   )
 }
 
