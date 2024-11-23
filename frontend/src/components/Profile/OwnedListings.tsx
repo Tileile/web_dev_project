@@ -1,0 +1,58 @@
+
+import { useEffect, useState } from 'react';
+import mockData from '../../MockItemData';
+import { Link } from 'react-router-dom';
+
+function OwnedListings() {
+    const [listings, setListings] = useState([{}]);
+    const [isVisible, setIsVisible] = useState(true);
+
+    useEffect(() => {
+        const fetchListing = async () => {
+            const items = mockData.filter((item) => item);
+            setListings(items);
+        };
+
+        fetchListing();
+    }, []);
+
+    const Listing = ({ item }: any) => {
+        return (
+            <Link to={`/profile/item/${item.id}`}>
+                <div className="p-4 bg-white rounded shadow-md">
+                    <h2 className="text-xl font-bold mb-2">{item.title}</h2>
+                    <p className="text-gray-700">{item.description}</p>
+                    <p className="text-gray-900 font-semibold mt-2">Price: ${item.price}</p>
+                </div>
+            </Link >
+        );
+    };
+
+    const toggleVisibility = () => {
+        setIsVisible((prev) => !prev);
+    };
+
+    return (
+        <div className="h-full flex flex-col items-center justify-center mb-16 ">
+            <div className='w-3/4 bg-main-bg flex justify-center rounded-t-lg'>
+                <button
+                    onClick={toggleVisibility}
+                    className="mt-4 mb-4 px-4 py-2 bg-blue-500 text-white rounded"
+                >
+                    {isVisible ? "Hide Listings" : "Show Listings"}
+                </button>
+            </div>
+            {isVisible && (
+                <div className="relative w-3/4 p-4 bg-main-bg rounded-b-lg">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {listings.map((item, i) => (
+                            <Listing key={i} item={item} />
+                        ))}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default OwnedListings;
