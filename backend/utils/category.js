@@ -1,4 +1,4 @@
-const Category = require('./CategoryModel'); // Import your Region model
+const Category = require('../model/categoryModel'); // Import your Category model
 
 // GET  /categories
 async function getCategories(){

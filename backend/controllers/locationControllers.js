@@ -1,4 +1,4 @@
-const { getLocations } = require('../model/location')
+const { getLocations } = require('../utils/location')
 const mongoose = require('mongoose')
 
 // GET /regions // gets all locations listings

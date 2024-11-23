@@ -1,49 +1,17 @@
-const Item = require('../model/itemModel')
+const itemService = require('../services/ItemService');
 
 // GET /search
 // Get items by query, category and location, sort by timestamp or price
 // and limit amount of listings fetched. All options can be omitted, 
 // including query, to search by category and/or location for example
+
 const getItemsByQuery = async (req, res) => {
   try {
-    const {
-      query,
-      city,
-      region,
-      category,
-      subCategory1,
-      subCategory2,
-      sortOrder = 'asc', // Default to ascending
-      sortBy = 'createdAt', // Default sorting by creation date
-      limit = 10,
-      page = 1,
-    } = req.query;
-    const validSortFields = ['price', 'createdAt', 'views', 'rating'];
-    const sanitizedSortBy = validSortFields.includes(sortBy) ? sortBy : 'createdAt';
-    const sanitizedOrderBy = sortOrder === 'desc' ? -1 : 1;
-    const sanitizedLimit =  Math.min(Math.max(1, parseInt(limit) > 0 ? parseInt(limit) : 10), 100);
-    const sanitizedPage = Math.min(Math.max(1, parseInt(page) > 0 ? parseInt(page) : 1), 100);
-    const filters = {};
-    if (region) filters.region = region;
-    if (city) filters.city = city;
-    if (category) filters.category = category;
-    if (subCategory1) filters.subCategory1 = subCategory1;
-    if (subCategory2) filters.subCategory2 = subCategory2;
-
-    if (query) {
-      filters.$or = [
-        { title: { $regex: query, $options: 'i' } },
-        { description: { $regex: query, $options: 'i' } }
-      ];
-    }
-    const totalItems = await Item.countDocuments(filters);
-    const items = await Item.find(filters)
-      .sort({ [sanitizedSortBy]: sanitizedOrderBy })
-      .skip((sanitizedPage - 1) * sanitizedLimit)
-      .limit(sanitizedLimit);
+    const queryParams = req.query; // Keep raw query params
+    const { items, totalItems } = await itemService.searchItems(queryParams);
 
     if (items.length > 0) {
-      res.json({items, totalItems});
+      res.json({ items, totalItems });
     } else {
       res.status(200).json({ message: "No items found for the given query." });
     }
@@ -51,7 +19,6 @@ const getItemsByQuery = async (req, res) => {
     res.status(500).json({ message: "Server error.", error: error.message });
   }
 };
-
 
 module.exports = {
   getItemsByQuery
