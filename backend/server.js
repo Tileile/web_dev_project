@@ -10,7 +10,7 @@ const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')
 const profileRoutes = require('./routes/profileRoutes')
-const regionRoutes = require('./routes/regionRoutes')
+const locationRoutes = require('./routes/locationRoutes')
 
 app.use(express.json());
 app.use(cors());
@@ -25,7 +25,7 @@ app.use('/api/item', itemRouter)
 app.use('/api/search', searchRouter)
 app.use('/api/profile', profileRoutes)
 app.use('/api/categories', categoryRouter)
-app.use('/api/regions', regionRoutes)
+app.use('/api/locations', locationRoutes)
 
 const port = process.env.PORT || 4000;
 // Start the server

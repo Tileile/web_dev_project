@@ -4,11 +4,10 @@ const User = require('../model/user');
 const Token = require('../model/tokenModel');
 
 const verifyToken = (req, res, next) => {
-    console.log(req.cookies.accessToken);
+    //console.log(`Access Token: ${req.cookies.accessToken || 'No access token'}`);
     const authHeader = req.cookies.accessToken;
-
     if(!authHeader) {
-        return res.status(403).send('A token is required for authentication');
+        return next();
     }
     try {
         const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);

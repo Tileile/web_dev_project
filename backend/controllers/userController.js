@@ -3,6 +3,7 @@ const { addUser, User, comparePassword, getUserID, fetchUserInfo, sendMessage, f
 const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
 
+
 const registerUser = async (req, res) => {
     const { username, password, email, phone, city, region, fullName } = req.body;
     try {
