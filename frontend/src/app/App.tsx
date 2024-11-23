@@ -20,7 +20,7 @@ function App() {
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
-  const [loggedIn, setLoggedIn] = useState<boolean>(true);
+  const [loggedIn, setLoggedIn] = useState<boolean>(false);
 
   return (
     <>

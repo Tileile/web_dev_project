@@ -92,12 +92,12 @@ async function getUserInfo(username) {
 }
 
 async function saveListing(listing) {
-    
+
 }
 
 async function sendMessage(sender, receiver, message) {
     const senderName = await User
-        .findOne({ username : sender })
+        .findOne({ username: sender })
         .exec();
     const receiverName = await User
         .findOne({ username: receiver })
@@ -122,4 +122,4 @@ async function fetchMessages(username) {
     return messages;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, getUserInfo, sendMessage, fetchMessages, User };
+module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserInfo: getUserInfo, sendMessage, fetchMessages, User };

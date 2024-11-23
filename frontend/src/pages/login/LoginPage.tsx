@@ -44,7 +44,7 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!state.username || !state.password) {
@@ -52,11 +52,37 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
       return;
     }
 
-    dispatch({ type: 'RESET_ERROR' });
-    console.log('Login successful');
+    try {
+      const res = await fetch("/user/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: state.username,
+          password: state.password,
+        }),
+      });
 
-    setLoggedIn(true);
-    navigate('/');
+      const body = await res.json();
+
+      if (res.status !== 200) {
+        if (res.status === 500) {
+          console.log(body["error"])
+          dispatch({ type: 'SET_ERROR', payload: 'An unknown error occurred' });
+          return;
+        }
+        dispatch({ type: 'SET_ERROR', payload: body["error"] || 'An unknown error occurred' });
+        return;
+      }
+
+      dispatch({ type: 'RESET_ERROR' });
+      navigate('/');
+    } catch (err) {
+      console.error(err);
+      dispatch({ type: 'SET_ERROR', payload: 'An unknown error occurred' });
+      return;
+    }
   };
 
   return (

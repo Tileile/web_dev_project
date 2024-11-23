@@ -1,14 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo } = require('../controllers/userController');
-const {authenticate, checkRefreshToken} = require('../middleware/verifyToken');
+const { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser } = require('../controllers/userController');
+const { authenticate, checkRefreshToken } = require('../middleware/verifyToken');
 
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.use(authenticate, checkRefreshToken)
-router.post('/getUserID',  getUserByName);
+router.post('/getUserID', getUserByName);
 router.post('/sendMessage', sendMessageToUser);
 router.get('/fetchMessages', fetchMessagesByUser);
 router.get('/getUserInfo', getUserInfo);
+router.get("/whoami", getCurrentUser);
 
 module.exports = router;
