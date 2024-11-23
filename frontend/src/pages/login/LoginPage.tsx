@@ -1,6 +1,7 @@
-import React, { useReducer } from 'react';
+import React, { useContext, useEffect, useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginForm from '../../components/login/LoginForm';
+import { UserContext } from '../../app/App';
 
 interface State {
   username: string;
@@ -36,6 +37,14 @@ const reducer = (state: State, action: Action): State => {
 };
 
 const Login = () => {
+  const { loggedIn, refresh } = useContext(UserContext);
+
+  useEffect(() => {
+    if (loggedIn) {
+      navigate('/');
+    }
+  }, [loggedIn]);
+
   const [state, dispatch] = useReducer(reducer, initialState);
   const navigate = useNavigate();
 
@@ -72,7 +81,7 @@ const Login = () => {
       }
 
       dispatch({ type: 'RESET_ERROR' });
-      navigate('/');
+      refresh();
     } catch (err) {
       console.error(err);
       dispatch({ type: 'SET_ERROR', payload: 'An unknown error occurred' });

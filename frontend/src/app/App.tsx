@@ -1,6 +1,6 @@
 import SignUp from '../pages/signUp/SignUpScreen'
 import Login from '../pages/login/LoginPage'
-import { HtmlHTMLAttributes, useState, useEffect, createContext } from 'react'
+import { HtmlHTMLAttributes, useState, useEffect, createContext, useReducer } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
 import Home from '../pages/home/Home';
 import SearchPage from '../pages/SearchPage/SearchPage';
@@ -14,9 +14,11 @@ import { User, ApiError } from '../types';
 type UserContextType = {
   loggedIn: boolean;
   user: User | null;
+  refresh: () => void;
 }
 
-export const UserContext: React.Context<UserContextType> = createContext<UserContextType>({ loggedIn: false, user: null });
+export const UserContext: React.Context<UserContextType> = createContext<UserContextType>({ loggedIn: false, user: null, refresh: () => { } });
+export const RefreshUserContext = createContext<() => void>(() => { });
 
 function App() {
   const [isSignUp, setSignUp] = useState(false);
@@ -28,7 +30,8 @@ function App() {
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
 
-  const [user, setUser] = useState<UserContextType>({ loggedIn: false, user: null });
+  const [upd, updateUser] = useReducer((x: number) => x + 1, 0);
+  const [user, setUser] = useState<UserContextType>({ loggedIn: false, user: null, refresh: updateUser });
 
   useEffect(() => {
     (async () => {
@@ -39,19 +42,21 @@ function App() {
         if (res.status === 200 && (data as User)) {
           setUser({
             loggedIn: true,
-            user: data as User
+            user: data as User,
+            refresh: user.refresh
           })
         } else {
           setUser({
             loggedIn: false,
-            user: null
+            user: null,
+            refresh: user.refresh
           })
         }
       } catch (error: any) {
         console.error(error, error.stack);
       }
     })();
-  }, [])
+  }, [upd])
 
   return (
     <UserContext.Provider value={user}>
