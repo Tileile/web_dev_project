@@ -50,8 +50,6 @@ const getItemById = async (req, res) => {
 
   try {
     const item = await Item.findById(itemId);
-    if (item.username !== req.user.username)
-      res.status(403).json({message: "No access"});
 
     if (item) {
       res.status(200).json(item);
@@ -73,6 +71,11 @@ const updateItem = async (req, res) => {
   }
 
   try {
+    //validate that user own the item
+    const item = await Item.findById(itemId);
+    if (item.seller_name !== req.user.username)
+      return res.status(403).json({message: "No access"});
+    
     const updatedItem = await Item.findOneAndUpdate(
       { _id: itemId },
       { ...req.body },
@@ -97,6 +100,12 @@ const deleteItem = async (req, res) => {
   }
 
   try {
+
+    //validate that user has access to item
+    const item = await Item.findById(itemId);
+    if (item.seller_name !== req.user.username)
+        res.status(403).json({message: "No access"});
+    
     const deletedItem = await Item.findOneAndDelete({ _id: itemId });
     if (deletedItem) {
       res.status(200).json({ message: "Item deleted successfully" });
