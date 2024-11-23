@@ -1,16 +1,17 @@
 require('dotenv').config(); 
 const jwt = require('jsonwebtoken');
-const User = require('../model/user');
+const { User } = require('../model/user');
 const Token = require('../model/tokenModel');
 
-const verifyToken = (req, res, next) => {
+const authenticate = (req, res, next) => {
     //console.log(`Access Token: ${req.cookies.accessToken || 'No access token'}`);
     const authHeader = req.cookies.accessToken;
     if(!authHeader) {
+        req.authError = 'Invalid token';
         return next();
     }
     try {
-        const decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+        const decoded = jwt.verify(req.cookies.accessToken, process.env.ACCESS_TOKEN_SECRET);
         req.user = decoded;
         return next();
     } catch (err) {
@@ -24,7 +25,6 @@ const checkRefreshToken = async (req, res, next) => {
 
     const refreshToken = req.cookies.refreshToken;
 
-    console.log("refresh token: ", refreshToken)
     if (!refreshToken) return res.status(401).json({ error: 'Refresh token required' });
 
     try {
@@ -44,7 +44,7 @@ const checkRefreshToken = async (req, res, next) => {
             // Generate a new access token
             const payload = { username: user.username, email: user.email };
             const newAccessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
-
+            req.user = payload;
             res.cookie('accessToken', newAccessToken, {
                 httpOnly: true,      // Cannot be accessed by JavaScript
                 secure: process.env.NODE_ENV === 'production',
@@ -60,4 +60,4 @@ const checkRefreshToken = async (req, res, next) => {
     }
 };
 
-module.exports = verifyToken, checkRefreshToken;
+module.exports = {authenticate, checkRefreshToken};

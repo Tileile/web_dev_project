@@ -15,7 +15,13 @@ const getAllItems = async (req, res) => {
 
 // POST /api/item
 const createItem = async (req, res) => {
-  try {
+  try {    
+    const user = req.user
+    console.log(user)
+    if(!user) {
+        return res.status(403).json({message:"No user payload"});
+    }
+    const username = user.username
     const {city, region, mainCategory, subCategory1, subCategory2} = req.body;
     //needs also category validation and condition validation, and user authentication
     const isValidLocation = await validateLocation(city, region);
@@ -23,7 +29,7 @@ const createItem = async (req, res) => {
     const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);//validateSubCategory1(mainCategory, subCategory1);
     const isValidSubCategory2 = await isCategory(mainCategory, subCategory1, subCategory2);//validateSubCategory2(mainCategory, subCategory1, subCategory2)
     if (isValidLocation) {
-      const newItem = await Item.create({ ...req.body });
+      const newItem = await Item.create({ ...req.body, seller_name:username});
       res.status(201).json(newItem);
     } else {
       res.status(400).json({ message: "Location is not valid"});
@@ -44,6 +50,9 @@ const getItemById = async (req, res) => {
 
   try {
     const item = await Item.findById(itemId);
+    if (item.username !== req.user.username)
+      res.status(403).json({message: "No access"});
+
     if (item) {
       res.status(200).json(item);
     } else {

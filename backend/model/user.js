@@ -30,8 +30,7 @@ const User = mongoose.model('User', userSchema);
 const messageSchema = new mongoose.Schema({
     sender: { type: String, ref: 'User' },
     receiver: { type: String, ref: 'User' },
-    message: { type: String, required: true },
-    time_created: { type: Date, default: Date.now }
+    message: { type: String, required: true }
 });
 
 const Message = mongoose.model('Message', messageSchema);
@@ -85,12 +84,12 @@ async function getUserID(username) {
     return user._id;
 }
 
-async function fetchUserInfo(username) {
+async function getUserInfo(username) {
     const user = await User
         .findOne({ username: username })
         .exec();
     return user;
-};
+}
 
 async function saveListing(listing) {
     
@@ -123,4 +122,4 @@ async function fetchMessages(username) {
     return messages;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserInfo, sendMessage, fetchMessages, User };
+module.exports = { addUser, hashPassword, comparePassword, getUserID, getUserInfo, sendMessage, fetchMessages, User };

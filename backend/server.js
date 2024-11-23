@@ -5,13 +5,12 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const userRoutes = require('./routes/userRoutes');
-const verifyToken = require('./middleware/verifyToken');
+const {authenticate, checkRefreshToken} = require('./middleware/verifyToken');
 const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')
 const profileRoutes = require('./routes/profileRoutes')
 const locationRoutes = require('./routes/locationRoutes')
-
 app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
@@ -27,6 +26,9 @@ app.use('/api/profile', profileRoutes)
 app.use('/api/categories', categoryRouter)
 app.use('/api/locations', locationRoutes)
 
+//frontend
+//app.use('/api/token/auth', authenticate)
+//app.use('/api/token/auth/refresh', checkRefreshToken)
 const port = process.env.PORT || 4000;
 // Start the server
 app.listen(port, () => {
