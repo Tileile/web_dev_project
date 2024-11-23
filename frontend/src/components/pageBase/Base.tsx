@@ -4,14 +4,14 @@ import Header from "../Header/Header";
 
 
 
-function Base({ loggedIn, openSignUp }: any) {
-    return (
-      <>
-        <Header loggedIn={loggedIn} />
-        <Outlet />
-        <Footer openSignUp={openSignUp} />
-      </>
-    );
-  }
+function Base({ openSignUp }: any) {
+  return (
+    <>
+      <Header />
+      <Outlet />
+      <Footer openSignUp={openSignUp} />
+    </>
+  );
+}
 
 export default Base;

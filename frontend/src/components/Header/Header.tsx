@@ -1,15 +1,11 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import Logo from './Logo';
 import AuthenticatedNav from './AuthenticatedNav';
 import UnauthenticatedNav from './UnauthenticatedNav';
 
 import { UserContext } from '../../app/App'
 
-interface HeaderProps {
-    loggedIn: boolean;
-}
-
-const Header: React.FC<HeaderProps> = ({ loggedIn: _ }) => {
+const Header = () => {
     const { loggedIn } = useContext(UserContext);
 
     return (

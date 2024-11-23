@@ -27,7 +27,6 @@ function App() {
 
   const openSignUp = () => setSignUp(true);
   const closeSignUp = () => setSignUp(false);
-  const [loggedIn, setLoggedIn] = useState<boolean>(false);
 
   const [user, setUser] = useState<UserContextType>({ loggedIn: false, user: null });
 
@@ -59,7 +58,7 @@ function App() {
       <BrowserRouter>
         <Routes>
 
-          <Route path="/" element={<Base loggedIn={loggedIn} openSignUp={openSignUp} />}>
+          <Route path="/" element={<Base openSignUp={openSignUp} />}>
             <Route index element={<Home />} />
             <Route path='/search' element={<SearchPage />} />
             <Route path='item/:id' element={<Listing />} />
