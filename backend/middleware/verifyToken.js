@@ -42,7 +42,7 @@ const checkRefreshToken = async (req, res, next) => {
             }
 
             // Generate a new access token
-            const payload = { username: user.username, email: user.email };
+            const payload = { username: user.username, email: user.email, user_id: user._id };
             const newAccessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
             req.user = payload;
             res.cookie('accessToken', newAccessToken, {

@@ -22,6 +22,7 @@ const createItem = async (req, res) => {
         return res.status(403).json({message:"No user payload"});
     }
     const username = user.username
+    const userId = user.user_id
     const {city, region, mainCategory, subCategory1, subCategory2} = req.body;
     //needs also category validation and condition validation, and user authentication
     const isValidLocation = await validateLocation(city, region);
@@ -29,7 +30,7 @@ const createItem = async (req, res) => {
     const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);//validateSubCategory1(mainCategory, subCategory1);
     const isValidSubCategory2 = await isCategory(mainCategory, subCategory1, subCategory2);//validateSubCategory2(mainCategory, subCategory1, subCategory2)
     if (isValidLocation) {
-      const newItem = await Item.create({ ...req.body, seller_name:username});
+      const newItem = await Item.create({ ...req.body, seller_id: userId, seller_name:username});
       res.status(201).json(newItem);
     } else {
       res.status(400).json({ message: "Location is not valid"});
@@ -121,7 +122,7 @@ const deleteItem = async (req, res) => {
 const getItemsByUserId = async (req, res) => {
   const { userId } = req.params;
 
-  if (false){// use when user id implemented(!mongoose.Types.ObjectId.isValid(userId)) {
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
     return res.status(400).json({ message: "Invalid user ID" });
   }
 
