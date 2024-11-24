@@ -1,14 +1,24 @@
 export interface Item {
-    id: number;
-    name: string;
-    location: string;
+    _id: number;
+    seller_id: string; 
+    seller_name: string;
+    title: string;
     description: string;
     price?: number;
-    image: string;
-    date: Date;
+    region: string;
+    city: string;
+    mainCategory: string;
+    subCategory1: string;
+    subCategory2: string;
+    images: string[];
+    tags: string[];
+    createdAt: string; 
+    updatedAt: string;
+
 }
 
 export interface User {
+    _id: string;
     username: string;
     email: string;
     phone: string;
