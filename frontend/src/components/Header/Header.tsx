@@ -1,13 +1,12 @@
-import React from 'react';
 import Logo from './Logo';
 import AuthenticatedNav from './AuthenticatedNav';
 import UnauthenticatedNav from './UnauthenticatedNav';
+import { useAuthContext } from '../../hooks/useAuthContext';
 
-interface HeaderProps {
-    loggedIn: boolean;
-}
 
-const Header: React.FC<HeaderProps> = ({ loggedIn }) => {
+const Header = () => {
+    const { data: { loggedIn } } = useAuthContext();
+
     return (
         <nav className="sticky z-50 top-0 flex items-center justify-between p-4 bg-dark-green text-white w-full max-h-[60px]">
             <Logo />
