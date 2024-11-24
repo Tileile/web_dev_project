@@ -30,7 +30,8 @@ const User = mongoose.model('User', userSchema);
 const messageSchema = new mongoose.Schema({
     sender: { type: String, ref: 'User' },
     receiver: { type: String, ref: 'User' },
-    message: { type: String, required: true }
+    message: { type: String, required: true },
+    time_created: { type: Date, default: Date.now }
 });
 
 const Message = mongoose.model('Message', messageSchema);
@@ -139,6 +140,7 @@ async function fetchMessages(username) {
         .exec();
     const messages = await Message
         .find({ receiver: user.username })
+        .sort({ time_created: -1})
         .exec();
     return messages;
 }
