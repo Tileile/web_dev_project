@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Item } from '../../types';
 import { useAuthContext } from '../../hooks/useAuthContext';
 
@@ -9,12 +9,7 @@ function OwnedListings() {
     const [listings, setListings] = useState<Item[]>([]);
     const [isVisible, setIsVisible] = useState(true);
     const { data } = useAuthContext()
-    const navigate = useNavigate()
-
-    if (!data.user) {
-        navigate("/login")
-        return;
-    }
+    
     useEffect(() => {
         const fetchListing = async () => {
             console.log(data)
