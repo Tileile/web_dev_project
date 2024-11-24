@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { addUser, User, comparePassword, getUserID, fetchUserInfo, sendMessage, fetchMessages } = require('../model/user');
+const { addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo, sendMessage, fetchMessages } = require('../model/user');
 const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
 
@@ -75,7 +75,7 @@ const loginUser = async (req, res) => {
 }
 
 const getUserByName = async (req, res) => {
-    const username = req.body.username;
+    const { username } = req.body;
     const id = await getUserID(username);
     if (!id) {
         red.status(400).send('user not found');
@@ -94,8 +94,30 @@ const getUserInfo = async (req, res) => {
     }
 }
 
+const userDelete = async (req, res) => {
+    const { username } = req.user.username;
+    const result = await deleteUser(username);
+    if (result.success) {
+        res.status(200).send(result.message);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
+const userUpdate = async (req, res) => {
+    const { username } = req.user.username;
+    const { email, phone, city, region, fullName } = req.body;
+    const result = await updateUser(username, email, phone, city, region, fullName);
+    if (result.success) {
+        res.status(200).send(result.message);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
 const sendMessageToUser = async (req, res) => {
-    const { sender, receiver, message } = req.body;
+    const { username: sender } = req.user;
+    const { receiver, message } = req.body;
     try {
         const result = await sendMessage(sender, receiver, message);
         if (result.success) {
@@ -135,4 +157,4 @@ const logoutUser = async (req, res) => {
     res.status(204).send();
 };
 
-module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser, logoutUser };
+module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser, logoutUser };

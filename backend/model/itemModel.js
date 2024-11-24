@@ -34,11 +34,17 @@ const itemDataSchema = new Schema({
     price: { type: Number, required: true },
     condition: { type: String, required: true },
     region: { type: String, required: true },
-    city: { type:String, required: true },
-    mainCategory:{ type:String, required: true},
-    subCategory1:{ type:String, required: true},
-    subCategory2:{ type:String, required: true},
-    images: { type: [String], default: [] },  // Array of image URLs
+    city: { type: String, required: true },
+    mainCategory: { type: String, required: true },
+    subCategory1: { type: String, required: true },
+    subCategory2: { type: String, required: true },
+    images: {
+        type: [String], // Array of image URLs or paths
+        validate: {
+            validator: (arr) => arr.length <= 5, // Max 5 images
+            message: "You can only add up to 5 images.",
+        }
+    },
     tags: { type: [String], default: [] }     // Array of tags
 }, { timestamps: true });
 

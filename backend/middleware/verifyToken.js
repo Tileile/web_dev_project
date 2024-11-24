@@ -23,11 +23,12 @@ const authenticate = (req, res, next) => {
 }
 
 const checkRefreshToken = async (req, res, next) => {
-    if (!req.authError) return next(); // Skip if no authentication error from the previous middleware
 
+    if (!req.authError) return next(); // Skip if no authentication error from the previous middleware
     const refreshToken = req.cookies.refreshToken;
 
-    if (!refreshToken) return res.status(401).json({ error: 'Refresh token required' });
+    if (!refreshToken)
+        return res.status(401).json({ error: 'Refresh token required' });
 
     try {
         jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, async (err, decodedRefreshToken) => {
@@ -56,7 +57,7 @@ const checkRefreshToken = async (req, res, next) => {
                 httpOnly: true,      // Cannot be accessed by JavaScript
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
-                maxAge: 15000, // 15 second expiration
+                maxAge: 15 * 60 * 1000, // 15 min expiration
             });
 
             next();

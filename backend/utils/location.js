@@ -1,4 +1,4 @@
-const Location = require('./locationModel');
+const Location = require('../model/locationModel');
 
 // GET  /regions
 async function getLocations(){
