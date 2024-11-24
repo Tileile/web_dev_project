@@ -22,7 +22,7 @@ const createItem = async (req, res) => {
     const metadata = JSON.parse(req.body.metadata);
     const imagePaths = req.files.map(file => path.normalize(file.path).replace(/\\/g, '/')); // Normalize image paths
 
-    console.log(user, metadata)
+    console.log(user, metadata, imagePaths)
     // Delegate business logic to a service
     const newItem = await ItemService.createItem(user, metadata, imagePaths);
 

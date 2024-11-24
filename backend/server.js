@@ -11,6 +11,8 @@ const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')
 const profileRoutes = require('./routes/profileRoutes')
 const locationRoutes = require('./routes/locationRoutes')
+const path = require('path')
+
 app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
@@ -26,6 +28,7 @@ app.use('/api/profile', profileRoutes)
 app.use('/api/categories', categoryRouter)
 app.use('/api/locations', locationRoutes)
 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 //frontend
 //app.use('/api/token/auth', authenticate)
 //app.use('/api/token/auth/refresh', checkRefreshToken)
