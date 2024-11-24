@@ -65,7 +65,9 @@ const loginUser = async (req, res) => {
                 maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days expiration
             });
 
-            return res.status(200).send({ message: 'login successful' });
+            const resUser = await fetchUserInfo(user.username);
+
+            return res.status(200).send(resUser);
         } else {
             res.status(403).send({ error: 'password or username incorrect' });
         }

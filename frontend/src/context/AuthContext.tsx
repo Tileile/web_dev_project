@@ -33,16 +33,10 @@ export const authReducer = (state: LogonData, action: LogonAction) => {
 }
 
 export const AuthContextProvider = ({ children }: any) => {
-    const [state, dispatch]: [LogonData, React.Dispatch<LogonAction>] = useReducer(authReducer, { loggedIn: false, user: null })
+    const storedUser = localStorage.getItem('user');
+    const localUser = storedUser ? { loggedIn: true, user: JSON.parse(storedUser) } : { loggedIn: false, user: null };
 
-    useEffect(() => {
-        const storedUser = localStorage.getItem('user');
-        const user = storedUser ? JSON.parse(storedUser) : null;
-
-        if (user) {
-            dispatch({ type: 'LOGIN', payload: user });
-        }
-    }, [])
+    const [state, dispatch]: [LogonData, React.Dispatch<LogonAction>] = useReducer(authReducer, localUser)
 
     useEffect(() => {
         (async () => refreshLogin(dispatch))();
