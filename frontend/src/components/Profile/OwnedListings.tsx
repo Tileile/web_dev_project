@@ -1,33 +1,35 @@
 
 import { useEffect, useState } from 'react';
-import mockData from '../../MockItemData';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Item } from '../../types';
 import { useAuthContext } from '../../hooks/useAuthContext';
 
+
 function OwnedListings() {
-    const [listings, setListings] = useState([{}]);
+    const [listings, setListings] = useState<Item[]>([]);
     const [isVisible, setIsVisible] = useState(true);
     const { data } = useAuthContext()
+    const navigate = useNavigate()
 
+    if (!data.user) {
+        navigate("/login")
+        return;
+    }
     useEffect(() => {
         const fetchListing = async () => {
             console.log(data)
             const items = await fetch(`/api/profile/items/${data.user?._id}`)
-
             if (items.ok) {
-
-                setListings(await items.json());
-
+                setListings(await items.json() as Item[]);
             }
         };
 
         fetchListing();
     }, [data]);
 
-    const Listing = ({ item }: any) => {
+    const Listing = ({ item }: { item: Item }) => {
         return (
-            <Link to={`/profile/item/${item.id}`}>
+            <Link to={`/profile/item/${item._id}`}>
                 <div className="p-4 bg-white rounded shadow-md">
                     <h2 className="text-xl font-bold mb-2">{item.title}</h2>
                     <p className="text-gray-700">{item.description}</p>
@@ -42,6 +44,7 @@ function OwnedListings() {
     };
 
     return (
+
         <div className="h-full flex flex-col items-center justify-center mb-16 ">
             <div className='w-3/4 bg-main-bg flex justify-center rounded-t-lg'>
                 <button
@@ -54,13 +57,14 @@ function OwnedListings() {
             {isVisible && (
                 <div className="relative w-3/4 p-4 bg-main-bg rounded-b-lg">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {listings.map((item, i) => (
+                        {listings.map((item: Item, i) => (
                             <Listing key={i} item={item} />
                         ))}
                     </div>
                 </div>
             )}
         </div>
+
     );
 }
 
