@@ -2,45 +2,39 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom"
 import MockItemData from "../../MockItemData.ts"
+import { Item } from "../../types.ts";
 
-
-interface Item {
-    id: number;
-    title: string;
-    location: string;
-    description: string;
-    seller: string;
-    price?: number;
-    image: string[];
-    date: Date;
-}
 
 const Listing: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const { id } = useParams();
-    const [listing, setListing] = useState<Item | null>(null)
+    const [listing, setListing] = useState<Item>()
 
 
     useEffect(() => {
         const fetchListing = async () => {
-            const selectedListing = await MockItemData.find((item: Item) => item.id === Number(id));
-
-            if (selectedListing) {
-                setListing((selectedListing));
-
+            try {
+                const response = await fetch(`/api/item/${id}`);
+                if (!response.ok) {
+                    throw new Error(`Error: ${response.status}`);
+                }
+                const data = await response.json();
+                setListing(data);
+            } catch (error) {
+                console.error("Failed to fetch listing:", error);
             }
         };
-
+    
         fetchListing();
     }, [id]);
-
+    
     const nextImage = () => {
-        setCurrentIndex((prevIndex) => (listing?.image ? (prevIndex + 1) % listing.image.length : prevIndex));
+        setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex + 1) % listing.images.length : prevIndex));
     };
 
     const prevImage = () => {
-        setCurrentIndex((prevIndex) => (listing?.image ? (prevIndex - 1 + listing.image.length) % listing.image.length : prevIndex));
+        setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex - 1 + listing.images.length) % listing.images.length : prevIndex));
     };
 
     return (
@@ -57,7 +51,7 @@ const Listing: React.FC = () => {
                         </button>
 
                         <img
-                            src={listing.image[currentIndex]}
+                            src={`/${listing.images[currentIndex]}`}  
                             alt={listing.title}
                             className=" object-contain object-center cursor-pointer mx-auto"
                         />
@@ -71,7 +65,7 @@ const Listing: React.FC = () => {
                     </section>
 
                     <div className="flex justify-center space-x-2 mt-4">
-                        {listing.image.map((_, index) => (
+                        {listing.images.map((_, index) => (
                             <div
                                 key={index}
                                 onClick={() => setCurrentIndex(index)}
@@ -87,7 +81,7 @@ const Listing: React.FC = () => {
                         <div className="max-w-fit flex flex-col listings-start ">
                             <p><strong>Price:</strong> {listing.price}</p>
                             <p><strong>Listing Type:</strong> sell</p>
-                            <p><strong>Seller:</strong> {listing.seller}</p>
+                            <p><strong>Seller:</strong> {listing.seller_name}</p>
                             <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
                             <button className="mt-1 p-2 bg-light-green rounded-2xl w-32 text-nowrap">Contact seller</button>
                         </div>
