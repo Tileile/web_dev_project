@@ -94,6 +94,26 @@ const getUserInfo = async (req, res) => {
     }
 }
 
+const userDelete = async (req, res) => {
+    const { username } = req.body;
+    const result = await deleteUser(username);
+    if (result.success) {
+        res.status(200).send(result.message);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
+const userUpdate = async (req, res) => {
+    const { username, email, phone, city, region, fullName } = req.body;
+    const result = await updateUser(username, email, phone, city, region, fullName);
+    if (result.success) {
+        res.status(200).send(result.message);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
 const sendMessageToUser = async (req, res) => {
     const { sender, receiver, message } = req.body;
     try {
@@ -118,4 +138,4 @@ const fetchMessagesByUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo };
+module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, sendMessageToUser, fetchMessagesByUser, getUserInfo };

@@ -84,16 +84,37 @@ async function getUserID(username) {
     return user._id;
 }
 
-async function getUserInfo(username) {
+async function fetchUserInfo(username) {
     const user = await User
         .findOne({ username: username })
+        .select('-hashedPassword')
         .exec();
     return user;
 }
 
-async function saveListing(listing) {
-    
+async function deleteUser(username) {
+    try {
+        await User.deleteOne
+            ({ username: username })
+            .exec();
+            return { success: true, message: 'User deleted successfully' };
+    } catch (error) {
+        console.error('Error deleting user', error);
+    }
 }
+
+async function updateUser(username, email, phone, city, region, fullName) {
+    try {
+        await User.updateOne
+            ({ username: username }, { email: email, phone: phone, city: city, region: region, fullName: fullName })
+            .exec();
+        return { success: true, message: 'User updated successfully' };
+    } catch (error) {
+        console.error('Error updating user', error);
+    }
+}
+
+
 
 async function sendMessage(sender, receiver, message) {
     const senderName = await User
@@ -122,4 +143,4 @@ async function fetchMessages(username) {
     return messages;
 }
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, getUserInfo, sendMessage, fetchMessages, User };
+module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserInfo, deleteUser, updateUser, sendMessage, fetchMessages, User };
