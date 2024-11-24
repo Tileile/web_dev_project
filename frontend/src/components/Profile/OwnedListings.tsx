@@ -2,19 +2,28 @@
 import { useEffect, useState } from 'react';
 import mockData from '../../MockItemData';
 import { Link } from 'react-router-dom';
+import { Item } from '../../types';
+import { useAuthContext } from '../../hooks/useAuthContext';
 
 function OwnedListings() {
     const [listings, setListings] = useState([{}]);
     const [isVisible, setIsVisible] = useState(true);
+    const { data } = useAuthContext()
 
     useEffect(() => {
         const fetchListing = async () => {
-            const items = mockData.filter((item) => item);
-            setListings(items);
+            console.log(data)
+            const items = await fetch(`/api/profile/items/${data.user?._id}`)
+
+            if (items.ok) {
+
+                setListings(await items.json());
+
+            }
         };
 
         fetchListing();
-    }, []);
+    }, [data]);
 
     const Listing = ({ item }: any) => {
         return (
