@@ -1,5 +1,7 @@
 const multer = require('multer');
 
+//middleware for images
+
 // Set up multer to store files in a directory called 'uploads'
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {

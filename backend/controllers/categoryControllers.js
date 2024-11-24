@@ -1,5 +1,6 @@
 const {getCategories} = require('../utils/category');
-const mongoose = require('mongoose')
+const mongoose = require('mongoose');
+const { handleErrorResponse } = require('../utils/customError');
 
 // GET /categories // gets all category listings
 const getAllCategories = async (req, res) => {
@@ -7,7 +8,7 @@ const getAllCategories = async (req, res) => {
     const categories = await getCategories();
     res.status(200).json(categories);
   } catch (error) {
-    res.status(500).json({ message: "Failed to retrieve categories" });
+    handleErrorResponse(res, error, "Failed to retrieve categories" )
   }
 };
 

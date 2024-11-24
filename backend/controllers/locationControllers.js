@@ -1,5 +1,6 @@
 const { getLocations } = require('../utils/location')
 const mongoose = require('mongoose')
+const { handleErrorResponse } = require('../utils/customError');
 
 // GET /regions // gets all locations listings
 const getAllLocations = async (req, res) => {
@@ -7,7 +8,7 @@ const getAllLocations = async (req, res) => {
       const locations = await getLocations();
       res.status(200).json(locations);
     } catch (error) {
-      res.status(500).json({ message: "Failed to retrieve locations" });
+      handleErrorResponse(res, error, "Failed to retrieve locations")
     }
   };
 
