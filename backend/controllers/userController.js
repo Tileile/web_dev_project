@@ -1,4 +1,4 @@
-require ('dotenv').config();  
+require('dotenv').config();
 const { addUser, User, comparePassword, getUserID, fetchUserInfo, sendMessage, fetchMessages } = require('../model/user');
 const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
@@ -12,14 +12,14 @@ const registerUser = async (req, res) => {
             res.status(201).send(result.message);
         } else {
             res.status(400).send(result.message);
-        } 
+        }
     } catch (error) {
         res.status(500).send('error');
     }
-    
+
 };
 
-const loginUser =  async (req, res) => {
+const loginUser = async (req, res) => {
     const { username, password } = req.body;
 
     try {
@@ -27,7 +27,7 @@ const loginUser =  async (req, res) => {
 
         // Checking if user exists
         if (!user) {
-            res.status(400).send('user not found');
+            res.status(400).send({ error: "User not found" });
             return;
         }
 
@@ -37,8 +37,8 @@ const loginUser =  async (req, res) => {
             // JWT token creation
             const payload = { username: user.username, email: user.email };
             const accessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
-            const refreshToken = jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET, {expiresIn: '7d'});
-            
+            const refreshToken = jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
+
             let tokenDoc = await Token.findOne({ userId: user._id });
 
             if (tokenDoc) {
@@ -65,12 +65,12 @@ const loginUser =  async (req, res) => {
                 maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days expiration
             });
 
-            return res.status(200).send('login successful');
+            return res.status(200).send({ message: 'login successful' });
         } else {
-            res.status(403).send('password or username incorrect');
+            res.status(403).send({ error: 'password or username incorrect' });
         }
     } catch (error) {
-        res.status(500).send('error: ' + error);
+        res.status(500).send({ error: 'error: ' + error });
     }
 }
 
@@ -88,7 +88,7 @@ const getUserInfo = async (req, res) => {
     const { username } = req.body;
     const user = await fetchUserInfo(username);
     if (!user) {
-        res.status(400).send('user not found');
+        res.status(400).send({ error: 'user not found' });
     } else {
         res.status(200).send(user);
     }
@@ -138,4 +138,21 @@ const fetchMessagesByUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, sendMessageToUser, fetchMessagesByUser, getUserInfo };
+const getCurrentUser = async (req, res) => {
+    const { username } = req.user;
+    const user = await fetchUserInfo(username);
+    if (!user) {
+        res.status(400).send({ error: 'user not found' });
+    } else {
+        res.status(200).send(user);
+    }
+}
+
+const logoutUser = async (req, res) => {
+    res.clearCookie('refreshToken');
+    res.clearCookie('accessToken');
+
+    res.status(204).send();
+};
+
+module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser, logoutUser };

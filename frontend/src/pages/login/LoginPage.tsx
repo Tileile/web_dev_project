@@ -1,11 +1,8 @@
-import React, { useReducer } from 'react';
+import React, { useEffect, useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginForm from '../../components/login/LoginForm';
-
-
-interface LoginProps {
-  setLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
-}
+import { useLogin } from '../../hooks/useLogin';
+import { useAuthContext } from '../../hooks/useAuthContext';
 
 interface State {
   username: string;
@@ -40,11 +37,27 @@ const reducer = (state: State, action: Action): State => {
   }
 };
 
-const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
+const Login = () => {
+  const { data: { loggedIn } } = useAuthContext();
+
+  useEffect(() => {
+    if (loggedIn) {
+      navigate('/');
+    }
+  }, [loggedIn]);
+
   const [state, dispatch] = useReducer(reducer, initialState);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const { Login, isLoading, error } = useLogin();
+
+  useEffect(() => {
+    if (error) {
+      dispatch({ type: 'SET_ERROR', payload: error });
+    }
+  }, [error])
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!state.username || !state.password) {
@@ -52,11 +65,7 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
       return;
     }
 
-    dispatch({ type: 'RESET_ERROR' });
-    console.log('Login successful');
-
-    setLoggedIn(true);
-    navigate('/');
+    Login(state.username, state.password);
   };
 
   return (
@@ -71,6 +80,7 @@ const Login: React.FC<LoginProps> = ({ setLoggedIn }) => {
           setPassword={(value) => dispatch({ type: 'SET_PASSWORD', payload: value })}
           handleSubmit={handleSubmit}
           navigate={navigate}
+          isLoading={isLoading}
         />
       </div>
     </div>

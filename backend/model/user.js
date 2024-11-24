@@ -118,7 +118,7 @@ async function updateUser(username, email, phone, city, region, fullName) {
 
 async function sendMessage(sender, receiver, message) {
     const senderName = await User
-        .findOne({ username : sender })
+        .findOne({ username: sender })
         .exec();
     const receiverName = await User
         .findOne({ username: receiver })
