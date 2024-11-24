@@ -24,12 +24,12 @@ const AuthenticatedNav = () => {
                     ${isMenuOpen ? 'top-full opacity-100' : 'top-[-400px] opacity-0'} right-0`}
                 >
                     <li>
-                        <button onClick={logout}>Logout</button>
-                    </li>
-                    <li>
                         <Link to="/profile">
                             Profile
                         </Link>
+                    </li>
+                    <li>
+                        <button onClick={logout}>Logout</button>
                     </li>
                 </ul>
             </div>
