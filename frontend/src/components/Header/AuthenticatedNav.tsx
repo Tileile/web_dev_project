@@ -20,15 +20,17 @@ const AuthenticatedNav = () => {
                     alt=""
                 />
                 <ul
-                    className={`absolute bg-dark-green rounded-b md:py-0 py-4 px-4 opacity-0 transition-all ease-in duration-500
+                    className={`absolute bg-dark-green rounded-b space-y-4 py-4 px-4 opacity-0 transition-all ease-in duration-500
                     ${isMenuOpen ? 'top-full opacity-100' : 'top-[-400px] opacity-0'} right-0`}
                 >
                     <li>
                         <button onClick={logout}>Logout</button>
                     </li>
-                    <Link to="/profile">
-                    Profile
-                    </Link>
+                    <li>
+                        <Link to="/profile">
+                            Profile
+                        </Link>
+                    </li>
                 </ul>
             </div>
             <Link
