@@ -13,6 +13,14 @@ interface Listing {
     tags: string[];
 }
 
+type Category = {
+    name: string;
+}
+
+
+
+
+
 type Action = 
     | { type: 'SET_TITLE'; payload: string }
     | { type: 'SET_DESCRIPTION'; payload: string }
@@ -62,7 +70,16 @@ type Action =
         }
     };
 
+    const Option: React.FC<{value: string; label: string}> = ({ value, label }) => {
+        return <option value={value}>{label}</option>;
+    };
+
+    
+
     export default function MakeAListing() {
+
+        const [categories, setCategories] = useState<Category[]>([]);
+        const [selectedCategory, setSelectedCategory] = useState<string>('');
 
         const [isSubmitted, setIsSubmitted] = useState(false);
         const [state, dispatch] = useReducer(reducer, initialState);
@@ -89,6 +106,24 @@ type Action =
             navigate('/');
         };
 
+        const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+            setSelectedCategory(e.target.value);
+        };
+
+        useEffect(() => {
+            const fetchCategories = async () => {
+                try {
+                    const response = await fetch('route to get categories');
+                    const data: Category[] = await response.json();
+                    setCategories(data);
+                } catch (error) {
+                    console.error('Error fetching categories', error);
+                }
+            };
+        
+            fetchCategories();
+        }, []);
+
         return (
             <div className='flex flex-col justify-center bg-light-green items-center md:my-[150px] py-9 w-full h-full'>
                   
@@ -107,6 +142,7 @@ type Action =
                             </div>
 
                             <div id="input-fieldit" className='flex flex-col gap-4 w-full md:w-1/2'>
+                            <div id="pikku-inputit" className='flex flex-col md:flex-row space-x-4 items-center'>
                                 <div className='flex flex-col'>
                                     <label htmlFor="Title"  className='text-base md:text-lg py-1'>Title</label>
                                     <input className='text-base md:text-lg p-1 border border-dark-green rounded w-full'
@@ -130,14 +166,22 @@ type Action =
                                                 }}
                                     />
                                 </div>
+                            </div>
 
                                 <div className='flex flex-col py-1'>
                                     <label  className='text-base md:text-lg py-1' htmlFor="Category">Category</label>
-                                    <input  className='text-base md:text-lg p-1 border border-dark-green rounded w-full' type="text"
-                                    placeholder='category'
-                                    value={state.category}
-                                    onChange={(e) => dispatch({ type: 'SET_CATEGORY', payload: e.target.value})} 
-                                    />
+                                    <select  className='text-base md:text-lg p-1 border border-dark-green rounded w-full'
+                                    required
+                                    name="category"
+                                    size={1}
+                                    value={selectedCategory}
+                                    onChange={handleCategoryChange}
+                                    >
+                                        <option value="" disabled>Select category</option>
+                                        {categories.map((category) => (
+                                            <Option key={category.name} value={category.name} label={category.name} />
+                                        ))}
+                                    </select>
                                 </div>
 
                                 <div className='flex flex-col py-1'>
