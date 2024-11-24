@@ -1,7 +1,8 @@
-import React, { useContext, useEffect, useReducer } from 'react';
+import React, { useEffect, useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginForm from '../../components/login/LoginForm';
-import { UserContext } from '../../app/App';
+import { useLogin } from '../../hooks/useLogin';
+import { useAuthContext } from '../../hooks/useAuthContext';
 
 interface State {
   username: string;
@@ -37,7 +38,7 @@ const reducer = (state: State, action: Action): State => {
 };
 
 const Login = () => {
-  const { loggedIn, refresh } = useContext(UserContext);
+  const { data: { loggedIn } } = useAuthContext();
 
   useEffect(() => {
     if (loggedIn) {
@@ -48,6 +49,14 @@ const Login = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
   const navigate = useNavigate();
 
+  const { Login, isLoading, error } = useLogin();
+
+  useEffect(() => {
+    if (error) {
+      dispatch({ type: 'SET_ERROR', payload: error });
+    }
+  }, [error])
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -56,37 +65,7 @@ const Login = () => {
       return;
     }
 
-    try {
-      const res = await fetch("/user/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username: state.username,
-          password: state.password,
-        }),
-      });
-
-      const body = await res.json();
-
-      if (res.status !== 200) {
-        if (res.status === 500) {
-          console.log(body["error"])
-          dispatch({ type: 'SET_ERROR', payload: 'An unknown error occurred' });
-          return;
-        }
-        dispatch({ type: 'SET_ERROR', payload: body["error"] || 'An unknown error occurred' });
-        return;
-      }
-
-      dispatch({ type: 'RESET_ERROR' });
-      refresh();
-    } catch (err) {
-      console.error(err);
-      dispatch({ type: 'SET_ERROR', payload: 'An unknown error occurred' });
-      return;
-    }
+    Login(state.username, state.password);
   };
 
   return (
@@ -101,6 +80,7 @@ const Login = () => {
           setPassword={(value) => dispatch({ type: 'SET_PASSWORD', payload: value })}
           handleSubmit={handleSubmit}
           navigate={navigate}
+          isLoading={isLoading}
         />
       </div>
     </div>

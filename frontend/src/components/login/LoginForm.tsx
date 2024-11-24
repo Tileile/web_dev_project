@@ -9,6 +9,7 @@ interface LoginFormProps {
   setPassword: (value: string) => void;
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   navigate: NavigateFunction;
+  isLoading: boolean;
 }
 
 const LoginForm: React.FC<LoginFormProps> = ({
@@ -19,6 +20,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
   setPassword,
   handleSubmit,
   navigate,
+  isLoading
 }) => {
   return (
     <div>
@@ -53,6 +55,8 @@ const LoginForm: React.FC<LoginFormProps> = ({
           hover:bg-dark-green bg-light-green shadow-md font-bold
         "
           type="submit"
+          disabled={isLoading}
+
         >
           Login
         </button>

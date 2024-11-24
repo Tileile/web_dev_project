@@ -128,4 +128,11 @@ const getCurrentUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser };
+const logoutUser = async (req, res) => {
+    res.clearCookie('refreshToken');
+    res.clearCookie('accessToken');
+
+    res.status(204).send();
+};
+
+module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser, logoutUser };
