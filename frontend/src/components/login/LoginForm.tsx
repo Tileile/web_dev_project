@@ -9,6 +9,7 @@ interface LoginFormProps {
   setPassword: (value: string) => void;
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   navigate: NavigateFunction;
+  isLoading: boolean;
 }
 
 const LoginForm: React.FC<LoginFormProps> = ({
@@ -19,6 +20,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
   setPassword,
   handleSubmit,
   navigate,
+  isLoading
 }) => {
   return (
     <div>
@@ -47,14 +49,17 @@ const LoginForm: React.FC<LoginFormProps> = ({
         </div>
         {error && <div>{error}</div>}
         <button
-          className="
+          className={`
           w-3/4 mx-auto mt-4 text-white 
           rounded-lg mt-2 p-2 flex flex-col items-center
           hover:bg-dark-green bg-light-green shadow-md font-bold
-        "
+          ${isLoading ? "cursor-not-allowed bg-gray-400" : "hover:bg-dark-green"}
+          `}
           type="submit"
+          disabled={isLoading}
+
         >
-          Login
+          {isLoading ? "Loading..." : "Login"}
         </button>
       </form>
       <button

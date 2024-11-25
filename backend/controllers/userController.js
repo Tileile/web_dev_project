@@ -1,6 +1,8 @@
-require ('dotenv').config();  
-const { addUser, User, comparePassword, getUserID, sendMessage, fetchMessages } = require('../model/user');
+require('dotenv').config();
+const { addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo, sendMessage, fetchMessages } = require('../model/user');
+const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
+
 
 const registerUser = async (req, res) => {
     const { username, password, email, phone, city, region, fullName } = req.body;
@@ -10,14 +12,14 @@ const registerUser = async (req, res) => {
             res.status(201).send(result.message);
         } else {
             res.status(400).send(result.message);
-        } 
+        }
     } catch (error) {
         res.status(500).send('error');
     }
-    
+
 };
 
-const loginUser =  async (req, res) => {
+const loginUser = async (req, res) => {
     const { username, password } = req.body;
 
     try {
@@ -25,25 +27,57 @@ const loginUser =  async (req, res) => {
 
         // Checking if user exists
         if (!user) {
-            res.status(400).send('user not found');
+            res.status(400).send({ error: "User not found" });
             return;
         }
+
         // Password checking
         const passwordMatch = await comparePassword(password, user.hashedPassword);
         if (passwordMatch) {
             // JWT token creation
-            const JWTtoken = jwt.sign({ id: user._id, username: user.username }, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '3h' });
-            res.status(200).send({ message: 'login successful', JWTtoken });
+            const payload = { username: user.username, email: user.email };
+            const accessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
+            const refreshToken = jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
+
+            let tokenDoc = await Token.findOne({ userId: user._id });
+
+            if (tokenDoc) {
+                tokenDoc.token = refreshToken;
+                await tokenDoc.save();
+            } else {
+                tokenDoc = await Token.create({ token: refreshToken, userId: user._id });
+            }
+
+            user.refreshToken = tokenDoc._id;
+            await user.save();
+
+            res.cookie('accessToken', accessToken, {
+                httpOnly: true,      // Cannot be accessed by JavaScript
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
+                maxAge: 15000, // 1 hour expiration
+            });
+
+            res.cookie('refreshToken', refreshToken, {
+                httpOnly: true,      // Cannot be accessed by JavaScript
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'Strict',  // CSRF protection, use 'Lax' if needed
+                maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days expiration
+            });
+
+            const resUser = await fetchUserInfo(user.username);
+
+            return res.status(200).send(resUser);
         } else {
-            res.status(400).send('password or username incorrect');
+            res.status(403).send({ error: 'password or username incorrect' });
         }
     } catch (error) {
-        res.status(500).send('error: ' + error);
+        res.status(500).send({ error: 'error: ' + error });
     }
 }
 
 const getUserByName = async (req, res) => {
-    const username = req.body.username;
+    const { username } = req.body;
     const id = await getUserID(username);
     if (!id) {
         red.status(400).send('user not found');
@@ -52,8 +86,40 @@ const getUserByName = async (req, res) => {
     }
 }
 
+const getUserInfo = async (req, res) => {
+    const { username } = req.body;
+    const user = await fetchUserInfo(username);
+    if (!user) {
+        res.status(400).send({ error: 'user not found' });
+    } else {
+        res.status(200).send(user);
+    }
+}
+
+const userDelete = async (req, res) => {
+    const { username } = req.user.username;
+    const result = await deleteUser(username);
+    if (result.success) {
+        res.status(200).send(result.message);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
+const userUpdate = async (req, res) => {
+    const { username } = req.user.username;
+    const { email, phone, city, region, fullName } = req.body;
+    const result = await updateUser(username, email, phone, city, region, fullName);
+    if (result.success) {
+        res.status(200).send(result.message);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
 const sendMessageToUser = async (req, res) => {
-    const { sender, receiver, message } = req.body;
+    const { username: sender } = req.user;
+    const { receiver, message } = req.body;
     try {
         const result = await sendMessage(sender, receiver, message);
         if (result.success) {
@@ -76,4 +142,21 @@ const fetchMessagesByUser = async (req, res) => {
     }
 }
 
-module.exports = { registerUser, loginUser, getUserByName, sendMessageToUser, fetchMessagesByUser };
+const getCurrentUser = async (req, res) => {
+    const { username } = req.user;
+    const user = await fetchUserInfo(username);
+    if (!user) {
+        res.status(400).send({ error: 'user not found' });
+    } else {
+        res.status(200).send(user);
+    }
+}
+
+const logoutUser = async (req, res) => {
+    res.clearCookie('refreshToken');
+    res.clearCookie('accessToken');
+
+    res.status(204).send();
+};
+
+module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser, logoutUser };

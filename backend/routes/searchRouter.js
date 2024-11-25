@@ -5,7 +5,7 @@ const {
 getItemsByQuery
 } = require("../controllers/searchControllers")
 
-//not working yet, only placeholder
+// /api/search
 router.get('/', getItemsByQuery)
 
 module.exports =  router;

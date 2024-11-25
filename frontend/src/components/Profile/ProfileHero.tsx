@@ -1,0 +1,19 @@
+
+function ProfileHero({ name, bio, avatarUrl }: any) {
+    return (
+        <div className="flex flex-row mx-auto p-6 bg-gray-100 mb-16 md:mb-40 md:pb-8 w-3/4 rounded-b-lg">
+            <div className="flex-col">
+            <img
+                src={avatarUrl}
+                alt={`${name}'s avatar`}
+                className="w-24 h-24 rounded-full mb-4"
+            />
+            <h1 className="text-xl font-bold">{name}</h1>
+            </div>
+            <p className="text-gray-600 text-center ml-[2rem]">{bio}</p>
+        </div>
+    );
+}
+
+export default ProfileHero;
+

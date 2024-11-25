@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import SearchItem from "./SearchItem";
-import FeaturedItem from "../FeaturedItem";
-import SearchBox from "./SearchBox";
+import SearchItem from "../../components/search/SearchItem";
+import FeaturedItem from "../../components/FeaturedItem";
+import SearchBox from "../../components/search/SearchBox";
 
 const SearchPage = () => {
     const [searchParams, _] = useSearchParams();
