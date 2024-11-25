@@ -62,7 +62,7 @@ async function fetchConversations(username) {
         return { success : false, message: 'User not found' };
     }
 
-    const conversations = await Conversation.find({ participants: user._id }).populate('messages').exec();
+    const conversations = await Conversation.find({ participants: user.username }).populate('messages').exec();
     return conversations;
 }
 
