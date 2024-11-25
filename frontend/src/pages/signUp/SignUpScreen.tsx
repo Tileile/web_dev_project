@@ -13,20 +13,20 @@ import { useNavigate } from "react-router-dom";
 
 interface User {
     
-    userName: string;
+    username: string;
     password: string;
     phone: string;
     email: string;
     city: string;
     region: string;
-    name: string;
+    fullName: string;
 
 }
 
 
 type State = {
     name: string;
-    userName: string;
+    username: string;
     password: string;
     passwordAgain: string;
     phone: string;
@@ -85,7 +85,7 @@ const reducer = (state: State, action: Action): State => {
 
 const initialState = {
     name: "",
-    userName: "",
+    username: "",
     password: "",
     passwordAgain: "",
     phone: "",
@@ -143,7 +143,7 @@ export default function SignUp() {
         // const repeatValid = state.password === state.passwordAgain && passwordValid && state.passwordAgain !== " ";
         const formValid = !!(  // Eli salis oikein molemmissa, ja kaikissa kentissä jotain
             state.name &&
-            state.userName &&
+            state.username &&
             state.password &&
             state.phone &&
             state.email &&
@@ -159,21 +159,22 @@ export default function SignUp() {
             dispatchEvent({ type: 'SET_VALIDATION', formValid });
             dispatchEvent({ type: 'SET_FIELD', field: 'passWordValid', payload: passwordValid.toString() });
             // dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatValid.toString() });
-        }}, [state.name, state.userName, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
+        }}, [state.name, state.username, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
 
 
     const addUser = async (newUser: User ) => {
+        console.log("moved to addUser", newUser);
         try {
-            const res = await fetch("reitti", {
+            const res = await fetch("/user/sign-up", {
                 method: "POST",
                 body: JSON.stringify(newUser),
                 headers: {
-                    "Content-type": "application-json",
+                    "Content-type": "application/json",
                 },
             });
 
             if (!res.ok) {
-                throw new Error("Failed to create user");
+                throw new Error("Failed to create user, no response from server");
             }
 
             const data = await res.json();
@@ -200,7 +201,7 @@ export default function SignUp() {
         }
 
         const signUpInfo = {
-            userName: state.userName,
+            username: state.username,
             password: state.password,
             email: state.email,
             phone: state.phone,
@@ -208,8 +209,10 @@ export default function SignUp() {
            // postNumber: state.postNumber,
             city: state.city,
             region: state.region,
-            name: state.name
+            fullName: state.name
         };
+
+        console.log(signUpInfo);
 
         addUser(signUpInfo);
 
@@ -262,7 +265,7 @@ export default function SignUp() {
                         <label htmlFor="username" className="text-lg">Username:</label>
                         <input type="text"
                         placeholder="Username"
-                        value={state.userName}
+                        value={state.username}
                         onChange={(e) => handleInputChange('username', e.target.value)}
                         id="username"
                         className="rounded-md pl-1"
