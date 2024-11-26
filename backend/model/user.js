@@ -1,4 +1,3 @@
-const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 
@@ -27,14 +26,15 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model('User', userSchema);
 
-const messageSchema = new mongoose.Schema({
+/* const messageSchema = new mongoose.Schema({
     sender: { type: String, ref: 'User' },
     receiver: { type: String, ref: 'User' },
     message: { type: String, required: true },
+    related_item: {type: String},
     time_created: { type: Date, default: Date.now }
 });
 
-const Message = mongoose.model('Message', messageSchema);
+const Message = mongoose.model('Message', messageSchema); */
 
 // Hashing password
 async function hashPassword(password) {
@@ -115,16 +115,22 @@ async function updateUser(username, email, phone, city, region, fullName) {
     }
 }
 
+module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserInfo, deleteUser, updateUser, User };
 
+// moved to messageModel.js
 
-async function sendMessage(sender, receiver, message) {
+/* async function sendMessage(sender, receiver, related_item, message) {
+    let item = null;
+    if (related_item) {
+        item = await ItemService.getItemById(related_item);
+    }
     const senderName = await User
         .findOne({ username: sender })
         .exec();
     const receiverName = await User
         .findOne({ username: receiver })
         .exec();
-    const messageContent = new Message({ sender: senderName.username, receiver: receiverName.username, message: message });
+    const messageContent = new Message({ sender: senderName.username, receiver: receiverName.username, item_related: item, message: message });
     try {
         await messageContent.save();
         return { success: true, message: 'Message sent successfully' };
@@ -144,5 +150,6 @@ async function fetchMessages(username) {
         .exec();
     return messages;
 }
+ */
 
-module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserInfo, deleteUser, updateUser, sendMessage, fetchMessages, User };
+

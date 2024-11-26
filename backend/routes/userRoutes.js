@@ -12,7 +12,7 @@ router.post('/updateUser', userUpdate);
 router.post('/logout', logoutUser);
 router.post('/getUserID', getUserByName);
 router.post('/sendMessage', sendMessageToUser);
-router.get('/fetchMessages', fetchMessagesByUser);
+router.post('/fetchMessages', fetchMessagesByUser);
 router.get('/getUserInfo', getUserInfo);
 router.get("/whoami", getCurrentUser);
 
