@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { useEffect } from "react";
-import { useReducer } from "react";
+import { useState, useEffect, useReducer } from "react";
 import React from 'react';
 import { useNavigate } from "react-router-dom";
 
@@ -10,6 +8,19 @@ import { useNavigate } from "react-router-dom";
 // 4. Tee se custom-hook sitä input-validointia varten, ja tuo se oleellisiin kenttiin.
 // 5. Kysy chatilta, että onko jotain parannettavaa. 
 // 6. Viimeistele, ja katso että suht ok. SItten vaan puske omaan branchiin.
+
+/*
+const regions : Region[] = [
+    {
+        name: "Uusimaa",
+        cities: ["Helsinki", "Espoo", "Vantaa"]
+    },
+    {
+        name: "Varsinais-Suomi",
+        cities: ["Turku", "Salo", "Rauma"]
+    }
+];
+*/
 
 interface User {
     
@@ -102,11 +113,68 @@ const initialState = {
 };
 
 
+type Region = {
+    _id: string;
+    region: string;
+    cities: string[];
+}
+
+type OptionProps = {
+    data: string[];
+};
+
+
+const Options: React.FC<OptionProps> = ({ data }) => {
+    return (
+        <div>
+            <option value="" disabled>
+                Select 
+            </option>
+            {data.map((item: any) => (
+                <option key={item} value={item}>
+                    {item}
+                </option>
+            ))}
+        </div>
+    );
+};
+
+
+
+
+
 export default function SignUp() {
 
     const navigate = useNavigate();
-
     const [state, dispatchEvent] = useReducer(reducer, initialState);
+    const [locations, setLocations] = useState<Region[]>([]);
+    const [selectedRegion, setSelectedRegion] = useState<string>("");
+    const [selectedCity, setSelectedCity] = useState<string>("");
+
+    useEffect (() => {
+        const fetchLocations = async () => {
+            try {
+                const response = await fetch("/api/locations/")
+                console.log("Response", response);
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log("Parsed data", data);
+                    setLocations(data as Region[]);
+                }
+                else {
+                    console.error("Failed to fetch locations");
+                }
+            } catch (error) {
+                console.error("Failed to fetch locations", error);
+            }
+        };
+
+        fetchLocations();
+    }, []);
+
+    const cities = locations.find((region) => region.region === state.region)?.cities || [];
+
+
 
 
     const [isPasswordFocused, setPasswordFocused] = useState(false);
@@ -115,31 +183,27 @@ export default function SignUp() {
     const [isRepeatValid, setRepeatValid] = useState(false);
     
 
-    const passWordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/  // 8 merkkiä, ja vähintään 1 numero ja kirjain
+    const passWordRegex = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/ 
+    
+    
+    const validatePassword = (password: string, repeatPassword: string) => {
+        const passwordOK = passWordRegex.test(password);
+        const repeatOK = passwordOK && password === repeatPassword;
+        return { passwordOK, repeatOK };
+    };
     
     useEffect(() => {
-        const passwordOK = passWordRegex.test(state.password);
-        if (passwordOK) {
-            setPasswordValid(true);
-        } else {
-            setPasswordValid(false);
-        }
-    }, [state.password])
-
-    useEffect(() => {
-        const repeatOK = passWordRegex.test(state.passwordAgain);
-        if (repeatOK && state.passwordAgain == state.password) {
-            setRepeatValid(true);
-        } else {
-            setRepeatValid(false);
-        }
-    }, [state.passwordAgain])
+        const { passwordOK, repeatOK } = validatePassword(state.password, state.passwordAgain);
+        dispatchEvent({ type: 'SET_FIELD', field: 'passWordValid', payload: passwordOK });
+        dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatOK });
+        console.log("Password valid", passwordOK);
+    }, [state.password, state.passwordAgain]);
+    
 
 
        
 
     useEffect(() => { // TÄmän ideana on seurata, että onko formi validi. Voi sitten aktivoida submit-napin
-        const passwordValid = passWordRegex.test(state.password);
         // const repeatValid = state.password === state.passwordAgain && passwordValid && state.passwordAgain !== " ";
         const formValid = !!(  // Eli salis oikein molemmissa, ja kaikissa kentissä jotain
             state.name &&
@@ -151,13 +215,12 @@ export default function SignUp() {
             state.postNumber &&
             state.city &&
             state.region &&
-            passwordValid
+            state.passWordValid
             // repeatValid
         );
 
-        if (state.passWordValid !== passwordValid ||/* state.psRepeatValid !== repeatValid ||*/ state.formValid !== formValid) {
+        if (state.formValid !== formValid) {
             dispatchEvent({ type: 'SET_VALIDATION', formValid });
-            dispatchEvent({ type: 'SET_FIELD', field: 'passWordValid', payload: passwordValid.toString() });
             // dispatchEvent({ type: 'SET_FIELD', field: 'psRepeatValid', payload: repeatValid.toString() });
         }}, [state.name, state.username, state.password, state.phone, state.email, state.street, state.postNumber, state.city, state.region, state.passwordAgain]);
 
@@ -220,10 +283,6 @@ export default function SignUp() {
 
         dispatchEvent({ type: 'RESET' });
         navigate('/login');
-
-
-        console.log(signUpInfo);
-
     };
 
     const  handleClose = () => {
@@ -237,6 +296,8 @@ export default function SignUp() {
             payload: value
         });
     };
+
+    
 
     return (
         <div className="fixed bg-accent-bg md:bg-white inset-0 flex items-center justify-center overflow-y-auto">
@@ -281,7 +342,7 @@ export default function SignUp() {
                         id="password"
                         onFocus={() => setPasswordFocused(true)}
                         onBlur={() => setPasswordFocused(false)}
-                        className={`rounded-md px-1 border border-3 ${isPasswordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        className={`rounded-md px-1 border border-3 ${state.passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                         />
                         <div
                             className={`absolute top-8 mt-1 w-full bg-gray-50 border border-gray-300 rounded-md shadow-lg p-3 text-sm text-gray-700 transition-all duration-300 ease-in-out transform ${
@@ -297,7 +358,7 @@ export default function SignUp() {
                         value={state.passwordAgain}
                         onChange={(e) => handleInputChange('passwordAgain', e.target.value,)}
                         id="passwordAgain"
-                        className={`rounded-md px-1 border border-3 ${isRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                        className={`rounded-md px-1 border border-3 ${state.psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
                         />
                     </div>
 
@@ -346,25 +407,45 @@ export default function SignUp() {
                     </div>
 
                     <div className="flex flex-col md:flex-row p-1 justify-between">
-                        <label htmlFor="city" className="text-lg">City/Town:</label>
-                        <input type="text"
-                        placeholder=" City"
-                        value={state.city}
-                        onChange={(e) => handleInputChange('city', e.target.value,)} 
-                        id="city"
-                        className="rounded-md px-1"
-                        />
+                        <label htmlFor="region" className="text-lg">Select region</label>
+                        <select id="region-select"
+                        value={state.region}
+                        onChange={(e) => {
+                            handleInputChange('region', e.target.value);
+                            handleInputChange('city', "");
+                        }}
+                        >
+                            <option value="" disabled>
+                                Select Region
+                            </option>
+                            {locations.map((region) => (
+                                <option key={region._id}
+                                 value={region.region}>
+                                    {region.region}
+                                </option>
+                            ))}
+
+                        </select>
                     </div>
 
                     <div className="flex flex-col md:flex-row p-1 justify-between">
-                        <label htmlFor="region" className="text-lg">Region</label>
-                        <input type="text"
-                        placeholder=" Region"
-                        value={state.region}
-                        onChange={(e) => handleInputChange('region', e.target.value,)} 
-                        id="region"
-                        className="rounded-md px-1"
-                        />
+                        <label htmlFor="city" className="text-lg">City/Town:</label>
+                        <select id="city-select"
+                        value={selectedCity}
+                        onChange={(e) => handleInputChange('city', e.target.value)}
+                        disabled={!state.region}
+                        >
+                            <option value="" disabled>
+                                Select City
+                            </option>
+                            {locations
+                            .find(region => region.region === state.region)?.cities
+                            .map((city, index) => (
+                                <option key={index} value={city}>
+                                    {city}
+                                </option>
+                            ))}
+                        </select>
                     </div>
 
                     <button
