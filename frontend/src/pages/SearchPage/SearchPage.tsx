@@ -1,36 +1,64 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import SearchItem from "../../components/search/SearchItem";
 import FeaturedItem from "../../components/FeaturedItem";
 import SearchBox from "../../components/search/SearchBox";
+import { Item } from "../../types";
 
 const SearchPage = () => {
     const [searchParams, _] = useSearchParams();
-    const [sort, setSort] = useState("new");
+    const [sort, setSort] = useState("createdAt-desc");
     const [gridView, setGridView] = useState(false);
 
-    const items = [...Array(100)].map((_, i) => {
-        return {
-            id: i + 1,
-            name: "Example Item " + (i + 1),
-            location: "Example Location",
-            description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. At accusantium quam dolores quasi praesentium ipsum a quia debitis doloremque unde nihil aliquam et voluptatum, quidem eveniet porro temporibus nobis odit!",
-            price: 100,
-            image: "https://picsum.photos/1000?random=" + i,
-            date: new Date()
-        }
-    });
+    const [items, setItems] = useState<Item[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<any>(null);
 
-    let pageitems;
-    if (items.length === 0) {
-        pageitems = <p>No items found</p>;
+    useEffect(() => {
+        setLoading(true);
+        setError(null);
+        (async () => {
+            try {
+                const [sortBy, sortOrder] = sort.split("-");
+
+                const res = await fetch(`/api/search?${searchParams.get("query")}&sortOrder=${sortOrder}&sortBy=${sortBy}`);
+
+                if (res.ok) {
+                    const data = await res.json();
+                    setItems(data.items);
+                } else {
+                    const err = await res.json();
+                    setError(err.message);
+                }
+            } catch (e) {
+                console.error(e);
+                setError("An error occurred while fetching items");
+            } finally {
+                setLoading(false);
+            }
+        })();
+    }, [searchParams, sort]);
+
+    let content;
+
+    if (loading) {
+        content = [...Array(10)].map((_, i) => <SearchItem key={i} item={null} />);
     } else {
-        if (gridView) {
-            pageitems = items.map((item, i) => <FeaturedItem key={i} item={item} />);
+        if (items.length === 0) {
+            // TODO: style this
+            content = <p>No items found</p>;
         } else {
-            pageitems = items.map((item, i) => <SearchItem key={i} item={item} />);
+            if (gridView) {
+                content = items.map((item, i) => <FeaturedItem key={i} item={item} />);
+            } else {
+                content = items.map((item, i) => <SearchItem key={i} item={item} />);
+            }
         }
+    }
+
+    if (error) {
+        content = <p>Error: {error.message}</p>;
     }
 
     return (
@@ -40,12 +68,12 @@ const SearchPage = () => {
                     <button className="bg-white rounded-2xl px-3">Filters</button>
 
                     <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => setSort(e.target.value)}>
-                        <option value="new">Newest</option>
-                        <option value="old">Oldest</option>
+                        <option value="createdAt-desc">Newest</option>
+                        <option value="createdAt-asc">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
-                        <option value="title-a">Title: A to Z</option>
-                        <option value="title-z">Title: Z to A</option>
+                        {/* <option value="title-a">Title: A to Z</option>
+                        <option value="title-z">Title: Z to A</option> */}
                     </select>
 
                     <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => setGridView(false)}>
@@ -60,7 +88,7 @@ const SearchPage = () => {
             </div>
 
             <div className={"container mx-auto bg-light-green rounded-2xl my-5 py-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
-                {pageitems}
+                {content}
             </div>
         </div >
     );
