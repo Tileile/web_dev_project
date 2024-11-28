@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuthContext } from '../../hooks/useAuthContext';
+import { Item } from '../../types';
 
 // Eli title, description, price, category, condition, image, tags
 
 interface Listing {
     seller_name: string;
-    seller_id: number;
+    seller_id: string | undefined;
     title: string;
     description: string;
     price: number;
@@ -45,7 +47,7 @@ type Action =
 
 const initialState: Listing = {
     seller_name: "",
-    seller_id: 1,
+    seller_id: "",
     title: "",
     description: "",
     price: 0,
@@ -90,6 +92,8 @@ const reducer = (state: Listing, action: Action): Listing => {
 export default function MakeAListing() {
 
     const navigate = useNavigate();
+
+    const { data } = useAuthContext();
 
     const [categories, setCategories] = useState<Category[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<string>('');
@@ -156,8 +160,8 @@ export default function MakeAListing() {
             return;
         }
     const listing = {
-        seller_name: "Seller",
-        seller_id: 1,
+        seller_name: data.user?.username || "",
+        seller_id: data.user?._id,
         title: state.title,
         description: state.description,
         price: state.price,
