@@ -10,24 +10,24 @@ const messageSchema = new mongoose.Schema({
 
 const Message = mongoose.model('Message', messageSchema);
 
-const conversationSchema = new mongoose.Schema({
+const chatroomSchema = new mongoose.Schema({
     title: { type: String, required: true },
     participants: [{ type: String, ref: 'User' }],
     related_item : {type: mongoose.Schema.Types.ObjectId, ref: 'Item'},
     messages: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Message' }]
 });
 
-const Conversation = mongoose.model('Conversation', conversationSchema);
+const Chatroom = mongoose.model('Chatroom', chatroomSchema);
 
-async function findOrCreateConversation(title, participants, related_item) {
-    let conversation = await Conversation.findOne({participants: { $all: participants }, related_item: related_item}).exec();
+async function findOrCreateChatroom(title, participants, related_item) {
+    let chatroom = await Chatroom.findOne({participants: { $all: participants }, related_item: related_item}).exec();
 
-    if (!conversation) {
-        conversation = new Conversation({ title: title, participants: participants, related_item: related_item });
-        await conversation.save();
+    if (!chatroom) {
+        chatroom = new Chatroom({ title: title, participants: participants, related_item: related_item });
+        await chatroom.save();
     }
 
-    return conversation;
+    return chatroom;
 }
 
 async function sendMessage(sender, receiver, related_item, message) {
@@ -39,8 +39,8 @@ async function sendMessage(sender, receiver, related_item, message) {
     }
 
     const participants = [senderUser.username, receiverUser.username];
-    const title = "Conversation between " + sender + " and " + receiver;
-    const conversation = await findOrCreateConversation(title, participants, related_item);
+    const title = "Chat between " + sender + " and " + receiver;
+    const chatroom = await findOrCreateChatroom(title, participants, related_item);
 
     const messageContent = new Message({
         message, 
@@ -48,22 +48,26 @@ async function sendMessage(sender, receiver, related_item, message) {
         sender_id: senderUser._id,
     });
 
-    conversation.messages.push(messageContent);
-    await conversation.save();
+    chatroom.messages.push(messageContent);
+    await chatroom.save();
     await messageContent.save();
 
     return { success: true, message: 'Message sent' };
 }
 
-async function fetchConversations(username) {
+async function fetchChatrooms(username) {
     const user = await User.findOne({ username: username });
 
     if (!user) {
         return { success : false, message: 'User not found' };
     }
 
-    const conversations = await Conversation.find({ participants: user.username }).populate('messages').exec();
-    return conversations;
+    const chatrooms = await Chatroom.find({ participants: user.username }).populate('messages').exec();
+    return { success: true, chatrooms: chatrooms };
 }
 
-module.exports = { sendMessage, findOrCreateConversation, fetchConversations, Message, Conversation };
+async function findChatroomById(chatroomId) {
+
+}
+
+module.exports = { sendMessage, findOrCreateChatroom, fetchChatrooms, Message, Chatroom };

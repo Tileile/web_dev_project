@@ -13,6 +13,7 @@ const AuthenticatedNav = () => {
         <div className="flex flex-row shrink-0 m-2">
 
             <div className="flex items-center rounded-full relative">
+                <Link to = "/messages" className="hidden md:flex max-h-[40px] rounded-md px-3 py-1 m-2 text-2xl font-bold bg-orange-600 ">Messages</Link>
                 <img
                     onClick={menuToggle}
                     className="h-[40px] w-[40px]"

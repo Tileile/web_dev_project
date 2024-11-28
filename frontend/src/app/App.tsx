@@ -8,6 +8,7 @@ import Base from '../components/pageBase/Base'
 import MakeAListing from '../pages/createListing/MakeAListing';
 import Listing from '../pages/listing/Listing';
 import Profile from '../pages/profile/Profile';
+import Chat from '../pages/messages/messages';
 import EditListing from '../components/Profile/EditListing';
 import { Navigate } from 'react-router-dom';
 import { useAuthContext } from '../hooks/useAuthContext';
@@ -31,6 +32,7 @@ function App() {
           <Route path='/' element={data.user ? <Outlet /> : <Navigate to="/login" />}>
             <Route path="/make-listing" element={<MakeAListing />} />
             <Route path='/profile' element={<Profile />} />
+            <Route path='/messages' element={<Chat />} />
             <Route path='/profile/item/:id' element={<EditListing />} />
           </Route>
 
