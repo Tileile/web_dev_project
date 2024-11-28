@@ -62,12 +62,34 @@ async function fetchChatrooms(username) {
         return { success : false, message: 'User not found' };
     }
 
-    const chatrooms = await Chatroom.find({ participants: user.username }).populate('messages').exec();
-    return { success: true, chatrooms: chatrooms };
+    const chatrooms = await Chatroom.find({ participants: user.username }, { messages: 0 }).exec();
+
+    console.log(chatrooms);
+
+    return {
+        success: true,
+        chatrooms: chatrooms.map(chatroom => ({
+            id: chatroom._id,
+            title: chatroom.title,
+            participants: chatroom.participants,
+            related_item: chatroom.related_item
+        }))
+    };
 }
 
-async function findChatroomById(chatroomId) {
+async function fetchChatroomMessages(chatroomId) {
+    const chatroom = await Chatroom.findOne({ _id: chatroomId });
+
+    if (!chatroom) {
+        return { success: false, message: 'Chatroom not found' };
+    }
+    try {
+        const messages = await Message.find({ _id: { $in: chatroom.messages } }).exec();
+        return { success: true, messages: messages };
+    } catch (error) {
+        return { success: false, message: error };
+    }
 
 }
 
-module.exports = { sendMessage, findOrCreateChatroom, fetchChatrooms, Message, Chatroom };
+module.exports = { sendMessage, findOrCreateChatroom, fetchChatrooms, fetchChatroomMessages, Message, Chatroom };

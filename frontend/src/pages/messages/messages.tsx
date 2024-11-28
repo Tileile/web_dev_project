@@ -12,6 +12,7 @@ interface ChatRoom {
     _id: string;
     title: string;
     related_item: string;
+    participants: any[];
     messages: ChatMessage[];
 }
 
@@ -20,6 +21,8 @@ const Chat: React.FC = () => {
     const [message, setMessage] = useState<string>('');
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [user, setUsername] = useState<string>('');
+    const [receiver, setReceiver] = useState<any>(null);
+    const [relatedItem, setRelatedItem] = useState<string>('');
     const [chatRooms, setChatRooms] = useState<ChatRoom[]>([]);
     const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
     const [selectedRoomTitle, setSelectedRoomTitle] = useState<string>('');
@@ -88,13 +91,15 @@ const Chat: React.FC = () => {
                 setSelectedRoom(roomId);
                 setSelectedRoomTitle(room.title)
                 setMessages([]); // Clear messages when switching rooms
+                setReceiver(room.participants.find((participant) => participant !== user));
+                setRelatedItem(room.related_item);
             }   
         }
     };
 
     const sendMessage = () => {
         if (socket && message.trim() && user && selectedRoom) {
-            const chatMessage: ChatMessage = { sender: user, receiver: 'heikki12', related_item: selectedRoom, message: message };
+            const chatMessage: ChatMessage = { sender: user, receiver: receiver, related_item: relatedItem, message: message };
             socket.emit('chatMessage', chatMessage);
             setMessage(''); // Clear the input
         }
