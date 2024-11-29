@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import SearchItem from "../../components/search/SearchItem";
 import FeaturedItem from "../../components/FeaturedItem";
 import SearchBox from "../../components/search/SearchBox";
+import SearchPager from "../../components/search/SearchPager";
 import { Item } from "../../types";
 
 const SearchPage = () => {
@@ -90,6 +91,10 @@ const SearchPage = () => {
                         <option value="createdAt-asc">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
+                        <option value="views-asc">Views: Low to High</option>
+                        <option value="views-desc">Views: High to Low</option>
+                        <option value="rating-asc">Rating: Low to High</option>
+                        <option value="rating-desc">Rating: High to Low</option>
                         {/* <option value="title-a">Title: A to Z</option>
                         <option value="title-z">Title: Z to A</option> */}
                     </select>
@@ -109,36 +114,8 @@ const SearchPage = () => {
                 {content}
             </div>
 
-            {totalPages > 1 &&
-                <div className="container mx-auto bg-light-green rounded-2xl my-5 py-5 text-center overflow-x-scroll">
-                    {Array.from({ length: totalPages }, (_, i) => {
-                        const page = i + 1;
-                        const isCurrentPage = page === currentPage;
-                        const isNearCurrentPage = Math.abs(page - currentPage) <= 2;
-                        const isFirstPage = page === 1;
-                        const isLastPage = page === totalPages;
-
-                        if (isCurrentPage || isNearCurrentPage || isFirstPage || isLastPage) {
-                            return (
-                                <button
-                                    key={i}
-                                    className={`bg-white rounded-2xl px-3 mx-1 box-content border-box border-2 ${isCurrentPage ? "font-bold border-dark-green " : "border-transparent"}`}
-                                    onClick={() => setCurrentPage(page)}
-                                >
-                                    {page}
-                                </button>
-                            );
-                        }
-
-                        if (page === currentPage - 3 || page === currentPage + 3) {
-                            return <span key={i} className="mx-1">...</span>;
-                        }
-
-                        return null;
-                    })}
-                </div>
-            }
-        </div >
+            <SearchPager currentPage={currentPage} setCurrentPage={setCurrentPage} totalPages={totalPages} />
+        </div>
     );
 }
 
