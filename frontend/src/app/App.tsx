@@ -29,11 +29,12 @@ function App() {
             <Route path='/profile' element={<Profile />} />
             <Route path='/profile/item/:id' element={<EditListing />} />
           </Route>
-
         </Route>
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/" element={data.user ? <Navigate to="/" /> : <Outlet />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/sign-up" element={<SignUp />} />
+        </Route>
       </Routes>
 
     </BrowserRouter>
