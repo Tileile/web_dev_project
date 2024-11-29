@@ -36,6 +36,7 @@ const SearchPage = () => {
                 setError("An error occurred while fetching items");
             } finally {
                 setLoading(false);
+                setItems([]);
             }
         })();
     }, [searchParams, sort]);
