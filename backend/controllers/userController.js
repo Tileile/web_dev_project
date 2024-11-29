@@ -1,5 +1,6 @@
 require('dotenv').config();
-const { addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo, sendMessage, fetchMessages } = require('../model/user');
+const { addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo } = require('../model/user');
+const { sendMessage, fetchConversations } = require('../model/messageModel');
 const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
 
@@ -119,9 +120,9 @@ const userUpdate = async (req, res) => {
 
 const sendMessageToUser = async (req, res) => {
     const { username: sender } = req.user;
-    const { receiver, message } = req.body;
+    const { receiver, related_item, message } = req.body;
     try {
-        const result = await sendMessage(sender, receiver, message);
+        const result = await sendMessage(sender, receiver, related_item, message);
         if (result.success) {
             res.status(201).send(result.message);
         } else {
@@ -129,12 +130,13 @@ const sendMessageToUser = async (req, res) => {
         }
     } catch (error) {
         res.status(500).send('error: ' + error);
+        console.log(error, " in userController")
     }
 }
 
 const fetchMessagesByUser = async (req, res) => {
     const username = req.body.username;
-    const messages = await fetchMessages(username);
+    const messages = await fetchConversations(username);
     if (!messages) {
         res.status(400).send('no messages found');
     } else {

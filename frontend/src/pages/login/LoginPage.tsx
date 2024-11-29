@@ -2,7 +2,6 @@ import React, { useEffect, useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginForm from '../../components/login/LoginForm';
 import { useLogin } from '../../hooks/useLogin';
-import { useAuthContext } from '../../hooks/useAuthContext';
 
 interface State {
   username: string;
@@ -38,14 +37,6 @@ const reducer = (state: State, action: Action): State => {
 };
 
 const Login = () => {
-  const { data: { loggedIn } } = useAuthContext();
-
-  useEffect(() => {
-    if (loggedIn) {
-      navigate('/');
-    }
-  }, [loggedIn]);
-
   const [state, dispatch] = useReducer(reducer, initialState);
   const navigate = useNavigate();
 
