@@ -226,7 +226,8 @@ function Messages() {
                 </div>
 
                 {/* Messages List (Scrollable) */}
-                <div className="flex-1 overflow-y-auto bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)] flex-col justify-end">
+                <div className="flex-1 overflow-y-auto bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)] flex-col justify-end"
+                ref={messagesEndRef}>
                     {/* Loading Spinner */}
                     {loading && (
                         <div className="flex justify-center">
