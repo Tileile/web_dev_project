@@ -37,7 +37,7 @@ const SearchPage = () => {
             try {
                 const [sortBy, sortOrder] = sort.split("-");
 
-                const res = await fetch(`/api/search?${searchQuery}&sortOrder=${sortOrder}&sortBy=${sortBy}&limit=${itemsPerPage}&page=${currentPage}`);
+                const res = await fetch(`/api/search?query=${searchQuery}&sortOrder=${sortOrder}&sortBy=${sortBy}&limit=${itemsPerPage}&page=${currentPage}`);
 
                 if (res.ok) {
                     const data = await res.json();
