@@ -43,7 +43,11 @@ const SearchPage = () => {
     let content;
 
     if (loading) {
-        content = [...Array(10)].map((_, i) => <SearchItem key={i} item={null} />);
+        if (gridView) {
+            content = [...Array(10)].map((_, i) => <FeaturedItem key={i} item={null} />);
+        } else {
+            content = [...Array(10)].map((_, i) => <SearchItem key={i} item={null} />);
+        }
     } else {
         if (items.length === 0) {
             // TODO: style this
