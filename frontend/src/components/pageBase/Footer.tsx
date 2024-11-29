@@ -1,14 +1,5 @@
-// import { useState } from 'react';
-import React from "react";
-
-interface FooterProps {
-    openSignUp: () => void;
-}
-
-
-export default function Footer({ openSignUp }: FooterProps) {
-    return(
-
+export default function Footer() {
+    return (
         // Huomio, mikäli footerissa alkaa ärsyttämään, että se näkyy aina alhaalla isoilla näytöillä, niin fixed pois tageista
         <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col items-center justify-center md:flex-row md:justify-between w-full 2xl:bottom-0">
 
@@ -29,25 +20,25 @@ export default function Footer({ openSignUp }: FooterProps) {
                     <li className='flex justify-between'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Discord</span>
-                            <img src="asdafs" alt="picture" className='self-end'/>
+                            <img src="asdafs" alt="picture" className='self-end' />
                         </a>
                     </li>
                     <li className='flex'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Facebook</span>
-                            <img src="asdafs" alt="picture"/>
+                            <img src="asdafs" alt="picture" />
                         </a>
                     </li>
                     <li className='flex'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Instagram</span>
-                            <img src="asdafs" alt="picture"/>
+                            <img src="asdafs" alt="picture" />
                         </a>
                     </li>
                     <li className='flex'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Twitter</span>
-                            <img src="asdafs" alt="picture"/>
+                            <img src="asdafs" alt="picture" />
                         </a>
                     </li>
                 </ul>
