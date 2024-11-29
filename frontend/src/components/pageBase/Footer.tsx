@@ -5,11 +5,11 @@ export default function Footer() {
 
             <div className="flex flex-col items-start md:items-start justify-center p-6 mx-20 my-5">
                 <h2 className="text-xl text-white">About us</h2>
-                <p className='text-accent-bg'>We are group 1, and this is our website</p>
+                <p className='text-accent-bg'>SwapSpace is an online marketplace for buying, selling, and trading items between users. We focus on making item trading easy and hassle-free by allowing users to directly make offers with their listed products. Our platform provides a unique alternative to traditional marketplaces by specializing in item-for-item exchanges alongside conventional buying and selling options.</p>
                 <p className='text-accent-bg p-1'>Contact information</p>
                 <ul>
-                    <li className="text-accent-bg p-1/4"> - Phone number: </li>
-                    <li className="text-accent-bg p-1/4"> - Email: </li>
+                    <li className="text-accent-bg p-1/4"> - Phone number: <span><a href="tel:123456789">123456789</a></span></li>
+                    <li className="text-accent-bg p-1/4"> - Email: <span><a href="mailto:support@swapspace.com">support@swapspace.com</a></span></li>
                 </ul>
             </div>
             {/*Buttons*/}
