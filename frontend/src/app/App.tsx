@@ -8,7 +8,6 @@ import Base from '../components/pageBase/Base'
 import MakeAListing from '../pages/createListing/MakeAListing';
 import Listing from '../pages/listing/Listing';
 import Profile from '../pages/profile/Profile';
-import Chat from '../pages/messages/messages';
 import EditListing from '../components/Profile/EditListing';
 import { Navigate } from 'react-router-dom';
 import { useAuthContext } from '../hooks/useAuthContext';
