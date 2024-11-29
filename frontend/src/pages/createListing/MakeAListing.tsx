@@ -26,7 +26,7 @@ type Category = {
 
 type SubCategory = {
     name: string;
-    subcategories2: SubCategory[];
+    subcategories: SubCategory[];
 }
 
 
@@ -312,9 +312,9 @@ export default function MakeAListing() {
                                 onChange={(e) => setSelectedSubCategory2(e.target.value)}
                                 >
                                     <option value="" disabled>Select a subcategory</option>
-                                    {categories.find(category => category.name === selectedCategory)?.subcategories.find(subCategory => subCategory.name === selectedSubCategory)?.subcategories2.map((subCategory2) => (
-                                        <option key={subCategory2.name} value={subCategory2.name}>
-                                            {subCategory2.name}
+                                    {categories.find(category => category.name === selectedCategory)?.subcategories.find(subCategory => subCategory.name === selectedSubCategory)?.subcategories.map((subCategory) => (
+                                        <option key={subCategory.name} value={subCategory.name}>
+                                            {subCategory.name}
                                         </option>
                                     ))}
                                     

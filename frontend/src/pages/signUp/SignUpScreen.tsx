@@ -115,7 +115,7 @@ const initialState = {
 
 type Region = {
     _id: string;
-    region: string;
+    name: string;
     cities: string[];
 }
 
@@ -172,7 +172,7 @@ export default function SignUp() {
         fetchLocations();
     }, []);
 
-    const cities = locations.find((region) => region.region === state.region)?.cities || [];
+    const cities = locations.find((region) => region.name === state.region)?.cities || [];
 
 
 
@@ -420,8 +420,8 @@ export default function SignUp() {
                             </option>
                             {locations.map((region) => (
                                 <option key={region._id}
-                                 value={region.region}>
-                                    {region.region}
+                                 value={region.name}>
+                                    {region.name}
                                 </option>
                             ))}
 
@@ -439,7 +439,7 @@ export default function SignUp() {
                                 Select City
                             </option>
                             {locations
-                            .find(region => region.region === state.region)?.cities
+                            .find(region => region.name === state.region)?.cities
                             .map((city, index) => (
                                 <option key={index} value={city}>
                                     {city}
