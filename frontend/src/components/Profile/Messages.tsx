@@ -109,17 +109,21 @@ function Messages() {
     // Handle new incoming messages
     useEffect(() => {
         if (state.socket) {
-
-            state.socket.on('receiveMessage', (msg: ChatMessage) => {
-                dispatch({ type: 'ADD_MESSAGE', payload: msg });
-            });
-
+            const handleReceiveMessage = (msg: ChatMessage) => {
+                // Only add the message if it belongs to the selected room
+                if (state.selectedRoom && msg.related_item === state.selectedRoom.related_item) {
+                    dispatch({ type: 'ADD_MESSAGE', payload: msg });
+                }
+            };
+    
+            state.socket.on('receiveMessage', handleReceiveMessage);
+    
             return () => {
-                state.socket?.off('message');
-                state.socket?.off('receiveMessage');
+                state.socket?.off('receiveMessage', handleReceiveMessage);
             };
         }
-    }, [state.socket]);
+    }, [state.socket, state.selectedRoom]);
+    
 
     // Fetch messages of a specific chatroom
     const fetchRoomMessages = async (id: string) => {
@@ -133,6 +137,7 @@ function Messages() {
             });
 
             const data = await response.json();
+            console.log(data)
             dispatch({ type: 'SET_MESSAGES', payload: data || [] });
             setLoading(false);
         } catch (error) {
@@ -162,8 +167,6 @@ function Messages() {
         }
     };
     
-
-
     // Send a message to the selected chatroom
     const sendMessage = () => {
         if (state.socket && message.trim() && state.user && state.selectedRoom) {
