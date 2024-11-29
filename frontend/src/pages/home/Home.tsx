@@ -5,7 +5,7 @@ import { Item } from "../../types"
 
 
 const Home: React.FC = () => {
-    const [items, setItems] = useState<Item[]>([])
+    const [items, setItems] = useState<Item[] | null[]>(Array(10).fill(null))
 
     useEffect(() => {
         (async () => {
