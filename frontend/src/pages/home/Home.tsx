@@ -17,14 +17,12 @@ const Home: React.FC = () => {
 
     return (
         <div>
-            <>
-                <SearchBar />
-                <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto'>
-                    {items.map((item, i) =>
-                        <FeaturedItem key={i} item={item} />
-                    )}
-                </div>
-            </>
+            <SearchBar />
+            <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto'>
+                {items.map((item, i) =>
+                    <FeaturedItem key={i} item={item} />
+                )}
+            </div>
         </div>
     )
 }
