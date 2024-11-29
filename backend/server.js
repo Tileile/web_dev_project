@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const { sendMessage } = require('./model/messageModel');
 const cookieParser = require('cookie-parser');
 const userRoutes = require('./routes/userRoutes');
+const messageRouter = require('./routes/messageRouter');
 const itemRouter = require('./routes/itemRouter')
 const searchRouter = require('./routes/searchRouter')
 const categoryRouter = require('./routes/categoryRouter')
@@ -32,6 +33,7 @@ connectDB();
 
 
 app.use('/user', userRoutes);
+app.use('/api/messages', messageRouter);
 app.use('/api/item', itemRouter)
 app.use('/api/search', searchRouter)
 app.use('/api/profile', profileRoutes)
