@@ -8,17 +8,27 @@ import SearchPager from "../../components/search/SearchPager";
 import { Item } from "../../types";
 
 const SearchPage = () => {
-    const [searchParams, _] = useSearchParams();
-    const [sort, setSort] = useState("createdAt-desc");
-    const [gridView, setGridView] = useState(false);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [sort, setSort] = useState(searchParams.get("sort") || "createdAt-desc");
+    const [gridView, setGridView] = useState(searchParams.get("grid") === "1" || false);
 
     const [items, setItems] = useState<Item[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<any>(null);
 
     const itemsPerPage = 20;
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(searchParams.get("page") ? parseInt(searchParams.get("page")!) : 1);
     const [totalPages, setTotalPages] = useState(1);
+
+    // Only update the search query when it changes. This makes it so that the search results dont refresh when the query changes for example on the grid view toggle
+    const [searchQuery, setSearchQuery] = useState(searchParams.get("query"));
+    useEffect(() => {
+        const query = searchParams.get("query");
+        if (query !== searchQuery) {
+            setSearchQuery(query);
+            setCurrentPage(1);
+        }
+    }, [searchParams]);
 
     useEffect(() => {
         setLoading(true);
@@ -27,7 +37,7 @@ const SearchPage = () => {
             try {
                 const [sortBy, sortOrder] = sort.split("-");
 
-                const res = await fetch(`/api/search?${searchParams.get("query")}&sortOrder=${sortOrder}&sortBy=${sortBy}&limit=${itemsPerPage}&page=${currentPage}`);
+                const res = await fetch(`/api/search?${searchQuery}&sortOrder=${sortOrder}&sortBy=${sortBy}&limit=${itemsPerPage}&page=${currentPage}`);
 
                 if (res.ok) {
                     const data = await res.json();
@@ -51,7 +61,7 @@ const SearchPage = () => {
                 setLoading(false);
             }
         })();
-    }, [searchParams, sort, currentPage]);
+    }, [searchQuery, sort, currentPage]);
 
     let content;
 
@@ -80,13 +90,25 @@ const SearchPage = () => {
         content = <p>Error: {error.message}</p>;
     }
 
+    const updateSort = (newSort: string) => {
+        searchParams.set("sort", newSort);
+        setSearchParams(searchParams);
+        setSort(newSort);
+    }
+
+    const updateGridMode = (grid: boolean) => {
+        searchParams.set("grid", grid ? "1" : "0");
+        setSearchParams(searchParams);
+        setGridView(grid);
+    }
+
     return (
         <div>
             <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
                 <div className="flex pt-2 md:pt-0">
                     <button className="bg-white rounded-2xl px-3">Filters</button>
 
-                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => setSort(e.target.value)}>
+                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)}>
                         <option value="createdAt-desc">Newest</option>
                         <option value="createdAt-asc">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
@@ -99,15 +121,15 @@ const SearchPage = () => {
                         <option value="title-z">Title: Z to A</option> */}
                     </select>
 
-                    <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => setGridView(false)}>
+                    <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(false)}>
                         <i className="fa fa-bars"></i>
                     </button>
-                    <button className={"rounded-r-2xl pr-3 pl-2 " + (gridView ? "bg-gray-300" : "bg-white")} onClick={() => setGridView(true)}>
+                    <button className={"rounded-r-2xl pr-3 pl-2 " + (gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(true)}>
                         <i className="fa fa-th"></i>
                     </button>
                 </div>
 
-                <SearchBox query={searchParams.get("query")} />
+                <SearchBox query={searchQuery} />
             </div>
 
             <div className={"container mx-auto bg-light-green rounded-2xl my-5 py-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
