@@ -1,4 +1,4 @@
-import { useState, useEffect, useReducer, useCallback, useMemo } from 'react';
+import { useState, useEffect, useReducer, useCallback, useMemo, useRef } from 'react';
 import { Socket } from 'socket.io-client';
 import { useSocket } from '../../hooks/useSocket';
 
@@ -69,7 +69,7 @@ function Messages() {
     const [loading, setLoading] = useState(false);
     const [showChatRooms, setShowChatRooms] = useState(false); // Mobile-specific state
     const socket = useSocket('http://localhost:4000');
-
+    const messagesEndRef = useRef<HTMLDivElement | null>(null);
     // Initialize user and chat rooms
     useEffect(() => {
         const fetchInitialData = async () => {
@@ -173,6 +173,11 @@ function Messages() {
     ), [state.chatRooms, joinRoom, state.selectedRoom]);
 
 
+    useEffect(() => {
+        if (messagesEndRef.current) {
+            messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight;
+        }
+    }, [state.messages, state.selectedRoom]);
 
     return (
         <div className="flex flex-col md:flex-row h-screen relative z-10 bg-white mb-24">
@@ -221,18 +226,25 @@ function Messages() {
                 </div>
 
                 {/* Messages List (Scrollable) */}
-                <ul className="flex-1 overflow-y-auto space-y-2 bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)]">
+                <div className="flex-1 overflow-y-auto bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)] flex-col justify-end">
+                    {/* Loading Spinner */}
                     {loading && (
                         <div className="flex justify-center">
                             <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
                         </div>
                     )}
-                    {!loading && state.messages.map((msg, i) => (
-                        <li key={i} className="p-2 border-b">
-                            <strong>{msg.sender}</strong>: {msg.message}
-                        </li>
-                    ))}
-                </ul>
+
+                    {/* Messages List */}
+                    {!loading && (
+                        <ul className="space-y-2">
+                            {state.messages.map((msg, i) => (
+                                <li key={i} className="p-2 border-b">
+                                    <strong>{msg.sender}</strong>: {msg.message}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
 
                 {/* Input Section (Fixed at Bottom) */}
                 <div className="mt-4 pt-4 bg-white">
@@ -247,6 +259,7 @@ function Messages() {
                         <button
                             onClick={sendMessage}
                             disabled={!message.trim() || !state.selectedRoom}
+                            aria-label='Input message'
                             className="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:opacity-50"
                         >
                             Send
@@ -255,7 +268,6 @@ function Messages() {
                 </div>
             </div>
         </div>
-
     );
 }
 

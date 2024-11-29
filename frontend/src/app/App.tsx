@@ -23,25 +23,19 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         <Route path="/" element={<Base openSignUp={openSignUp} />}>
           <Route index element={<Home />} />
           <Route path='/search' element={<SearchPage />} />
           <Route path='item/:id' element={<Listing />} />
-
           <Route path='/' element={data.user ? <Outlet /> : <Navigate to="/login" />}>
             <Route path="/make-listing" element={<MakeAListing />} />
             <Route path='/profile' element={<Profile />} />
-            <Route path='/messages' element={<Chat />} />
             <Route path='/profile/item/:id' element={<EditListing />} />
           </Route>
-
         </Route>
-
         <Route path="/login" element={<Login />} />
         <Route path="/sign-up" element={<SignUp />} />
       </Routes>
-
     </BrowserRouter>
   )
 }
