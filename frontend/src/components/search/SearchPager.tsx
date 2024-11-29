@@ -1,6 +1,16 @@
 import React from "react";
+import { useSearchParams } from "react-router-dom";
 
 const SearchPager = ({ currentPage, setCurrentPage, totalPages }: { currentPage: number, setCurrentPage: React.Dispatch<number>, totalPages: number }) => {
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const setPage = (page: number) => {
+        setCurrentPage(page);
+
+        searchParams.set("page", page.toString());
+        setSearchParams(searchParams);
+    }
+
     return (
         <>
             {totalPages > 1 &&
@@ -17,7 +27,7 @@ const SearchPager = ({ currentPage, setCurrentPage, totalPages }: { currentPage:
                                 <button
                                     key={i}
                                     className={`bg-white rounded-2xl px-3 mx-1 box-content border-box border-2 ${isCurrentPage ? "font-bold border-dark-green " : "border-transparent"}`}
-                                    onClick={() => setCurrentPage(page)}
+                                    onClick={() => setPage(page)}
                                     aria-current={isCurrentPage ? "page" : undefined}
                                     aria-label={`Page ${page}`}
                                 >
