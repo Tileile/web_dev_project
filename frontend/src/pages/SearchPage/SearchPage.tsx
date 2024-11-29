@@ -50,8 +50,10 @@ const SearchPage = () => {
         }
     } else {
         if (items.length === 0) {
-            // TODO: style this
-            content = <p>No items found</p>;
+            content =
+                <div className="text-center py-10">
+                    <p>No items found with the current parameters</p>
+                </div>;
         } else {
             if (gridView) {
                 content = items.map((item, i) => <FeaturedItem key={i} item={item} />);
