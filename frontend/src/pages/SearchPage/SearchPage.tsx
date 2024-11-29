@@ -69,8 +69,8 @@ const SearchPage = () => {
 
     return (
         <div>
-            <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-20">
-                <div className="flex">
+            <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
+                <div className="flex pt-2 md:pt-0">
                     <button className="bg-white rounded-2xl px-3">Filters</button>
 
                     <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => setSort(e.target.value)}>
