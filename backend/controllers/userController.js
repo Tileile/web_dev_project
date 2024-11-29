@@ -15,7 +15,7 @@ const registerUser = async (req, res) => {
             res.status(400).send(result.message);
         }
     } catch (error) {
-        res.status(500).send('error');
+        res.status(500).send('error: ' + error);
     }
 
 };
@@ -118,7 +118,9 @@ const userUpdate = async (req, res) => {
     }
 }
 
-const sendMessageToUser = async (req, res) => {
+// moved to messageController.js
+
+/* const sendMessageToUser = async (req, res) => {
     const { username: sender } = req.user;
     const { receiver, related_item, message } = req.body;
     try {
@@ -142,7 +144,7 @@ const fetchMessagesByUser = async (req, res) => {
     } else {
         res.status(200).send(messages);
     }
-}
+} */
 
 const getCurrentUser = async (req, res) => {
     const { username } = req.user;
@@ -161,4 +163,4 @@ const logoutUser = async (req, res) => {
     res.status(204).send();
 };
 
-module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, sendMessageToUser, fetchMessagesByUser, getUserInfo, getCurrentUser, logoutUser };
+module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, getUserInfo, getCurrentUser, logoutUser };
