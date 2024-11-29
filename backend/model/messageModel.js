@@ -68,12 +68,7 @@ async function fetchChatrooms(username) {
 
     return {
         success: true,
-        chatrooms: chatrooms.map(chatroom => ({
-            id: chatroom._id,
-            title: chatroom.title,
-            participants: chatroom.participants,
-            related_item: chatroom.related_item
-        }))
+        chatrooms: chatrooms
     };
 }
 

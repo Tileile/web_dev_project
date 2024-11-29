@@ -89,7 +89,7 @@ function Messages() {
                 const localUser = storedUser ? JSON.parse(storedUser) : null;
                 dispatch({ type: 'SET_USER', payload: localUser?.username || '' });
 
-                const roomRes = await fetch('/user/fetchMessages', {
+                const roomRes = await fetch('api/messages/fetchChatrooms', {
                     method: 'POST',
                     credentials: 'include',
                     headers: { 'Content-Type': 'application/json' },
@@ -125,7 +125,7 @@ function Messages() {
     const fetchRoomMessages = async (id: string) => {
         try {
             setLoading(true);
-            const response = await fetch('/user/fetchChatroomMessages', {
+            const response = await fetch('/api/messages/fetchChatroomMessages', {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
@@ -140,15 +140,29 @@ function Messages() {
         }
     };
 
-    // Join a specific chatroom
     const joinRoom = (roomId: string) => {
+        if (!state.chatRooms.length) {
+            console.error('Chat rooms have not loaded yet.');
+            return;
+        }
+    
         const room = state.chatRooms.find((r) => r._id === roomId);
-        if (room) {
-            state.socket?.emit('joinRoom', roomId);
+        if (!room) {
+            console.error('Invalid Room ID:', roomId);
+            return;
+        }
+    
+        if (state.socket) {
+            console.log
+            state.socket.emit('joinRoom', roomId);
             fetchRoomMessages(roomId);
             dispatch({ type: 'SET_SELECTED_ROOM', payload: room });
+        } else {
+            console.error('Socket is not initialized.');
         }
     };
+    
+
 
     // Send a message to the selected chatroom
     const sendMessage = () => {
@@ -169,7 +183,7 @@ function Messages() {
             <div className="w-1/4 border-r border-gray-300 p-4">
                 <h3>Chat Rooms</h3>
                 <ul>
-                    {state.chatRooms.map((room) => (
+                    {state.chatRooms && state.chatRooms.map((room) => (
                         <li
                             key={room._id}
                             onClick={() => joinRoom(room._id)}
