@@ -8,9 +8,7 @@ const SearchBox = ({ query }: { query: string | null }) => {
     const handleSearch = (e: FormEvent) => {
         e.preventDefault();
 
-        if (searchQuery.trim()) {
-            navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
-        }
+        navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
     };
 
     return (
