@@ -5,6 +5,7 @@ const messageSchema = new mongoose.Schema({
     sender: { type: String, ref: 'User' },
     receiver: { type: String, ref: 'User' },
     message: { type: String, required: true },
+    read: { type: Boolean, default: false },
     time_created: { type: Date, default: Date.now }
 });
 
@@ -57,6 +58,38 @@ async function editChatroom(chatroom, title, related_item) {
         return { success: false, message: error };
     }
 }
+
+async function flagChatroomRead(chatroomId) {
+    let chatroom = await Chatroom.findById(chatroomId);
+    if (!chatroom) {
+        return { success: false, message: 'Chatroom not found' };
+    } else {
+        chatroom.messages.forEach(async (messageId) => {
+            let message = await Message.findById(messageId);
+            if (!message.read) {
+                message.read = true;
+                message.save();
+            }
+        });
+        return { success: true, message: 'Chatroom read' };
+    }
+}
+
+async function flagMessageRead(messageId) {
+    let message = await Message.findById(messageId);
+    if (!message) {
+        return { success: false, message: 'Message not found' };
+    } else {
+        try {
+            message.read = true;
+            message.save();
+            return { success: true, message: 'Message read' };
+        } catch (error) {
+            return { success: false, message: error };
+        }
+    }
+}
+    
 
 async function sendMessage(sender, receiver, related_item, message) {
     const senderUser = await User.findOne({ username: sender });
@@ -114,4 +147,22 @@ async function fetchChatroomMessages(chatroomId) {
 
 }
 
-module.exports = { sendMessage, findChatroom, createChatroom, fetchChatrooms, fetchChatroomMessages, Message, Chatroom };
+async function fetchUnreadCount(username) {
+    let unreadCount = 0;
+    const user = await User.findOne({ username: username });
+
+    if (!user) {
+        return { success: false, message: 'User not found' };
+    }
+
+    const chatrooms = await Chatroom.find({ participants: user.username }).exec();
+    chatrooms.forEach(async (chatroom) => {
+        const unreadMessages = await Message.find({ _id: { $in: chatroom.messages }, read: false, receiver: user.username }).exec();
+        unreadCount += unreadMessages.length;
+    });
+
+    return { success: true, unreadCount: unreadCount };
+}
+
+
+module.exports = { sendMessage, findChatroom, createChatroom, fetchChatrooms, fetchChatroomMessages, flagMessageRead, flagChatroomRead, fetchUnreadCount, Message, Chatroom };

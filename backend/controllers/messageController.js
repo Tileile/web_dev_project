@@ -1,4 +1,4 @@
-const { fetchChatroomMessages, fetchChatrooms, sendMessage, findChatroom, createChatroom } = require('../model/messageModel');
+const { fetchChatroomMessages, fetchChatrooms, sendMessage, findChatroom, createChatroom, fetchUnreadCount } = require('../model/messageModel');
 
 const fetchChatroomsByUser = async (req, res) => {
     const username = req.body.username;
@@ -65,4 +65,15 @@ const startChat = async (req, res) => {
     }
 };
 
-module.exports = { fetchChatroomMsgs, fetchChatroomsByUser, sendMessageToUser, startChat };
+const fetchUnreadMessages = async (req, res) => {
+    const { username } = req.user;
+    const result = await fetchUnreadCount(username);
+    if (result.success) {
+        res.status(200).send(result.count);
+    } else {
+        res.status(400).send(result.message);
+    }
+}
+
+
+module.exports = { fetchChatroomMsgs, fetchChatroomsByUser, sendMessageToUser, startChat, fetchUnreadMessages };
