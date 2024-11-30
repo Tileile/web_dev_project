@@ -63,7 +63,6 @@ export const refreshLogin = async (dispatch: React.Dispatch<LogonAction>) => {
                 dispatch({ type: 'LOGIN', payload: data });
             }
         } else {
-            console.log('Token validation failed. Logging out.');
             localStorage.removeItem('user');
             dispatch({ type: 'LOGOUT' });
         }

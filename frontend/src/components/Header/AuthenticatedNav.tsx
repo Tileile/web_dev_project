@@ -1,27 +1,25 @@
 import { Link } from "react-router-dom";
 import { useLogout } from "../../hooks/useLogout";
-import { useState } from "react";
+import { useReducer } from "react";
 
 const AuthenticatedNav = () => {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isMenuOpen, menuToggle] = useReducer((s) => !s, false);
     const { logout } = useLogout()
-    const menuToggle = () => {
-        setIsMenuOpen(!isMenuOpen);
-    };
 
     return (
-        <div className="flex flex-row shrink-0 m-2">
-
-            <div className="flex items-center rounded-full relative">
+        <>
+            <div className="relative">
                 <img
                     onClick={menuToggle}
-                    className="h-[40px] w-[40px]"
+                    className="h-[40px] w-[40px] cursor-pointer"
                     src="https://avatar.iran.liara.run/public/37"
                     alt=""
                 />
                 <ul
-                    className={`absolute bg-dark-green rounded-b space-y-4 py-4 px-4 opacity-0 transition-all ease-in duration-500
-                    ${isMenuOpen ? 'top-full opacity-100' : 'top-[-400px] opacity-0'} right-0`}
+                    className={`absolute z-[-1] bg-dark-green rounded-b space-y-4 py-4 px-4 transition-all ease-in duration-300 top-full
+                    ${isMenuOpen ? 'translate-y-0' : 'translate-y-[-100%]'} right-0`}
+                    // this onclick makes sure that the menu closes when anything inside of it is clicked
+                    onClick={menuToggle}
                 >
                     <li>
                         <Link to="/profile">
@@ -43,7 +41,7 @@ const AuthenticatedNav = () => {
                 className="flex max-h-[40px] rounded-md px-3 m-2 text-3xl font-black bg-orange-600 md:hidden">
                 +
             </Link>
-        </div>
+        </>
     );
 }
 
