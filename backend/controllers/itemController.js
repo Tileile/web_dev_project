@@ -1,6 +1,4 @@
 const Item = require('../model/itemModel');
-//const { validateLocation } = require('../model/location')
-//const { isCategory } = require('../model/category')
 const ItemService = require('../services/ItemService')
 const path = require('path')
 const {handleErrorResponse } = require('../utils/customError')

@@ -12,7 +12,7 @@ const storage = multer.diskStorage({
   }
 });
 
-// Filter file types to accept only images
+// Filter file types to accept only images in formats jpeg, jpg and png
 const fileFilter = (req, file, cb) => {
   const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
   if (allowedTypes.includes(file.mimetype)) {

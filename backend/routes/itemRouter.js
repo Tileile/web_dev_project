@@ -16,11 +16,11 @@ const { authenticate, checkRefreshToken } = require('../middleware/verifyToken')
 router.get('/:itemId', getItemById)
 
 router.use(authenticate, checkRefreshToken)
-//for creating item listing in db, add verify token middleware
+//for creating item listing in db, upload-middleware saves images to /uploads
 router.post("/", upload.array('images', 5), createItem)
-//for modifying item listing, add verify token middleware
+//for modifying item listing
 router.put('/:itemId', upload.array('images', 5), updateItem)
-// for deleting item listing, add verify token middleware
+// for deleting item listing
 router.delete('/:itemId', deleteItem)
 
 

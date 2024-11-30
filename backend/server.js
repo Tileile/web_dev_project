@@ -29,9 +29,6 @@ app.use('/api/categories', categoryRouter)
 app.use('/api/locations', locationRoutes)
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-//frontend
-//app.use('/api/token/auth', authenticate)
-//app.use('/api/token/auth/refresh', checkRefreshToken)
 const port = process.env.PORT || 4000;
 // Start the server
 app.listen(port, () => {

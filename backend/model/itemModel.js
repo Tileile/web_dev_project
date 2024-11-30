@@ -18,6 +18,7 @@ _id, createdAt and updatedAt will be created by database and will be sent back w
     "images": [
         "no.img"
     ],
+    "views": 32303,
     "tags": [
         "mountain bike",
         "cycling",
@@ -32,12 +33,12 @@ const itemDataSchema = new Schema({
     title: { type: String, required: true },
     description: { type: String, required: true },
     price: { type: Number, required: true },
-    condition: { type: String, required: true },
+    condition: { type: String , required: true},
     region: { type: String, required: true },
     city: { type: String, required: true },
     mainCategory: { type: String, required: true },
-    subCategory1: { type: String, required: true },
-    subCategory2: { type: String, required: true },
+    subCategory1: { type: String },
+    subCategory2: { type: String },
     images: {
         type: [String], // Array of image URLs or paths
         validate: {
@@ -45,11 +46,11 @@ const itemDataSchema = new Schema({
             message: "You can only add up to 5 images.",
         }
     },
+    views: { type: Number , default: 0},
     tags: { type: [String], default: [] }     // Array of tags
 }, { timestamps: true });
 
 // Create the Mongoose model
 const Item = mongoose.model('Item', itemDataSchema);
-//categories: { type: Schema.Types, ref:"Category", required: true },
 
 module.exports = Item;

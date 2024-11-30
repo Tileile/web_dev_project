@@ -14,13 +14,13 @@ const ItemService = {
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
-            // Validate location and categories
+            // Validate location and categories. Separate validations to function and move it to /utils; duplicate code in updateItem 
             const isValidLocation = await validateLocation(city, region);
             const isValidMainCategory = await isCategory(mainCategory);
             const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);
             const isValidSubCategory2 = await isCategory(mainCategory, subCategory1, subCategory2);
 
-            // If any validation fails, throw a CustomError
+            // If any validation fails, throw a CustomError.
             if (!isValidLocation) {
                 throwError("Invalid location. Please provide a valid city and region.", 400, "INVALID_LOCATION");
             }
@@ -44,7 +44,7 @@ const ItemService = {
             }
             return newItem; // Successfully created item
         } catch (err) {
-            deleteImages(imagePaths)
+            deleteImages(imagePaths) //Delete images if creating item listing fails
             if (err instanceof CustomError) {
                 throw err;
             } else {
@@ -69,7 +69,7 @@ const ItemService = {
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
-            // Validate location and categories
+            // Validate location and categories.  Separate these validations to function and move it to /utils; duplicate code in createItem
             const isValidLocation = await validateLocation(city, region);
             const isValidMainCategory = await isCategory(mainCategory);
             const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);
@@ -187,7 +187,7 @@ const ItemService = {
     },
 
     searchItems: async (queryParams) => {
-        const validSortFields = ['price', 'createdAt', 'views', 'rating'];
+        const validSortFields = ['price', 'createdAt', 'views'];
 
         const {
             query,
@@ -258,9 +258,16 @@ const ItemService = {
             if (!mongoose.Types.ObjectId.isValid(itemId)) {
                 throwError("Invalid item ID", 400, "INVALID_OBJECT_ID")
             }
-            const item = await Item.findById(itemId);
+
+            // Update the item
+            const item = await Item.findOneAndUpdate(
+                { _id: itemId },
+                { $inc: { views: 1 } },
+                { new: true } // Return the updated document
+            );
+
             if (!item) {
-                throwError("Item not found", 200, "ITEM_NOT_FOUND")
+                throwError("Failed to get the item. Try again later.", 200, "ITEM_NOT_FOUND");
             }
             return item;
         } catch (err) {
