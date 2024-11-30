@@ -156,7 +156,7 @@ function Messages() {
     }, [socket, message, state.user, state.selectedRoom]);
 
     const chatRoomList = useMemo(() => (
-        state.chatRooms.map((room) => (
+        [...state.chatRooms].reverse().map((room) => (
             <li
                 key={room._id}
                 onClick={() => joinRoom(room._id)}
@@ -164,7 +164,7 @@ function Messages() {
                             ${state.selectedRoom?._id === room._id ? 'bg-blue-100 font-semibold' : 'hover:bg-gray-200'} 
                             flex items-center justify-between`}
             >
-                <span className="truncate">{room.title}</span>
+                <span className="truncate">{room.participants.filter((p) => p !== state.user)}</span>
                 {state.selectedRoom?._id === room._id && (
                     <span className="text-xs text-blue-500">Selected</span>
                 )}
@@ -240,7 +240,7 @@ function Messages() {
                         <ul className="space-y-2">
                             {state.messages.map((msg, i) => (
                                 <li key={i} className="p-2 border-b">
-                                    <strong>{msg.sender}</strong>: {msg.message}
+                                    <span><strong>{msg.sender}</strong>: {msg.message}</span>
                                 </li>
                             ))}
                         </ul>

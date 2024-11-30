@@ -32,15 +32,18 @@ async function findChatroom(participants) {
 async function createChatroom(title, participants, related_item) {
     let chatroomCheck = await findChatroom(participants);
 
-    if (chatroomCheck) {
-        let updatedChatroom = editChatroom(chatroomCheck, title, related_item);
+    if (chatroomCheck && chatroomCheck.success !== false) {
+        let updatedChatroom = await editChatroom(chatroomCheck, title, related_item);
         return updatedChatroom; 
     } else {
         let chatroom = new Chatroom({title: title, participants: participants, related_item: related_item});
-        await chatroom.save();
-        return chatroom;
+        try {
+            await chatroom.save();
+            return chatroom;
+        } catch (error) {
+            return { success: false, message: 'Error creating chatroom' };
+        }
     }
-    
 }
 
 async function editChatroom(chatroom, title, related_item) {
