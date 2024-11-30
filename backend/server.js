@@ -49,7 +49,7 @@ io.on('connection', (socket) => {
   socket.on('joinRoom', (data) => {
       console.log('Room joined:', data);
       socket.join(data.room); 
-      flagChatroomRead(data.room);
+      flagChatroomRead(data);
   });
 
   socket.on('chatMessage', (data) => {

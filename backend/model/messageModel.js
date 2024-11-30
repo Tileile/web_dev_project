@@ -60,17 +60,16 @@ async function editChatroom(chatroom, title, related_item) {
 }
 
 async function flagChatroomRead(chatroomId) {
-    let chatroom = await Chatroom.findById(chatroomId);
+    console.log('flagChatroomRead called');
+    let chatroom = await Chatroom.findOne({ _id: chatroomId });
     if (!chatroom) {
+        console.log('Chatroom not found');
         return { success: false, message: 'Chatroom not found' };
     } else {
-        chatroom.messages.forEach(async (messageId) => {
-            let message = await Message.findById(messageId);
-            if (!message.read) {
-                message.read = true;
-                message.save();
-            }
-        });
+        for (const messageId of chatroom.messages) {
+            flagMessageRead(messageId);
+            console.log('flagging message read');
+        }
         return { success: true, message: 'Chatroom read' };
     }
 }
@@ -156,10 +155,12 @@ async function fetchUnreadCount(username) {
     }
 
     const chatrooms = await Chatroom.find({ participants: user.username }).exec();
-    chatrooms.forEach(async (chatroom) => {
-        const unreadMessages = await Message.find({ _id: { $in: chatroom.messages }, read: false, receiver: user.username }).exec();
+    for (const chatroom of chatrooms) {
+        const unreadMessages = await Message.find({ _id: { $in: chatroom.messages }, read: false }).exec();
+        console.log('unreadMessages:', unreadMessages);
         unreadCount += unreadMessages.length;
-    });
+        console.log('unreadCount:', unreadCount);
+    }
 
     return { success: true, unreadCount: unreadCount };
 }

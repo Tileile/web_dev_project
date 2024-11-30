@@ -67,13 +67,18 @@ const startChat = async (req, res) => {
 
 const fetchUnreadMessages = async (req, res) => {
     const { username } = req.user;
-    const result = await fetchUnreadCount(username);
-    if (result.success) {
-        res.status(200).send(result.count);
-    } else {
-        res.status(400).send(result.message);
+    try {
+        const result = await fetchUnreadCount(username);
+        if (result.success) {
+            res.status(200).send({ unreadCount: result.unreadCount });
+        } else {
+            res.status(400).send({ message: result.message || 'Error fetching unread messages' });
+        }
+    } catch (error) {
+        console.error('Error in fetchUnreadMessages:', error);
+        res.sendStatus(500);
     }
-}
+};
 
 
 module.exports = { fetchChatroomMsgs, fetchChatroomsByUser, sendMessageToUser, startChat, fetchUnreadMessages };
