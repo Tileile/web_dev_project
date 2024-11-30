@@ -1,4 +1,4 @@
-const { fetchChatroomMessages, fetchChatrooms, sendMessage } = require('../model/messageModel');
+const { fetchChatroomMessages, fetchChatrooms, sendMessage, findOrCreateChatroom } = require('../model/messageModel');
 
 const fetchChatroomsByUser = async (req, res) => {
     const username = req.body.username;
@@ -26,6 +26,7 @@ const fetchChatroomMsgs = async (req, res) => {
     }
 }
 
+
 const sendMessageToUser = async (req, res) => {
     const { username: sender } = req.user;
     const { receiver, related_item, message } = req.body;
@@ -42,4 +43,26 @@ const sendMessageToUser = async (req, res) => {
     }
 }
 
-module.exports = { fetchChatroomMsgs, fetchChatroomsByUser, sendMessageToUser };
+const startChat = async (req, res) => {
+    try {
+        const { username: sender } = req.user;
+        const { receiver, related_item, message, title } = req.body;
+
+        const chatroom = await findOrCreateChatroom(title, [sender, receiver], related_item);
+        if (!chatroom) {
+            return res.status(400).send('Error creating chatroom');
+        }
+
+        const result = await sendMessage(sender, receiver, related_item, message);
+        if (!result.success) {
+            return res.status(500).send('Error sending message');
+        }
+
+        res.status(201).send({ chatroomId: chatroom._id });
+    } catch (error) {
+        console.error('Error in startChat:', error);
+        res.status(500).send('Internal server error');
+    }
+};
+
+module.exports = { fetchChatroomMsgs, fetchChatroomsByUser, sendMessageToUser, startChat };

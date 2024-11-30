@@ -39,7 +39,6 @@ async function sendMessage(sender, receiver, related_item, message) {
     }
 
     const participants = [senderUser.username, receiverUser.username];
-    const title = "Chat between " + sender + " and " + receiver;
     const chatroom = await findOrCreateChatroom(title, participants, related_item);
 
     const messageContent = new Message({
