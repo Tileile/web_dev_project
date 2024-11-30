@@ -8,6 +8,7 @@ interface ChatMessage {
     receiver: string;
     related_item: string;
     message: string;
+    time_created: Date;
 }
 
 interface ChatRoom {
@@ -143,7 +144,7 @@ function Messages() {
 
     const sendMessage = useCallback(() => {
         if (socket && message.trim() && state.user && state.selectedRoom) {
-            const chatMessage: ChatMessage = {
+            const chatMessage = {
                 sender: state.user,
                 receiver: state.selectedRoom.participants.find((p) => p !== state.user) || '',
                 related_item: state.selectedRoom.related_item,
@@ -241,9 +242,10 @@ function Messages() {
                             {state.messages.map((msg, i) => (
                                 <li key={i} className="p-2 border-b">
                                     <span><strong>{msg.sender}</strong>: {msg.message}</span>
+                                    <span className="block text-xs text-gray-500">{new Date(msg.time_created).toLocaleString()}</span>
                                 </li>
                             ))}
-                        </ul>
+                        </ul>   
                     )}
                 </div>
 
