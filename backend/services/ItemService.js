@@ -196,7 +196,7 @@ const ItemService = {
             category,
             subCategory1,
             subCategory2,
-            sortOrder = 'asc',
+            sortOrder = 'desc',
             sortBy = 'createdAt',
             limit = 10,
             page = 1,
@@ -211,11 +211,12 @@ const ItemService = {
 
             // Build filters
             const filters = {};
-            if (region) filters.region = region;
-            if (city) filters.city = city;
-            if (category) filters.category = category;
-            if (subCategory1) filters.subCategory1 = subCategory1;
-            if (subCategory2) filters.subCategory2 = subCategory2;
+            (city) ? filters.city = city : (region) ? filters.region = region : {};
+            (subCategory2) ? filters.subCategory2 = subCategory2 : 
+            (subCategory1) ? filters.subCategory1 = subCategory1 :   
+            (category) ? filters.category = category :  {};
+            //if (subCategory1) filters.subCategory1 = subCategory1;
+            //if (subCategory2) filters.subCategory2 = subCategory2;
 
             if (query) {
                 filters.$or = [
