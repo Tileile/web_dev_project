@@ -1,4 +1,4 @@
-const { fetchChatroomMessages, fetchChatrooms, sendMessage, findOrCreateChatroom } = require('../model/messageModel');
+const { fetchChatroomMessages, fetchChatrooms, sendMessage, findChatroom, createChatroom } = require('../model/messageModel');
 
 const fetchChatroomsByUser = async (req, res) => {
     const username = req.body.username;
@@ -48,7 +48,7 @@ const startChat = async (req, res) => {
         const { username: sender } = req.user;
         const { receiver, related_item, message, title } = req.body;
 
-        const chatroom = await findOrCreateChatroom(title, [sender, receiver], related_item);
+        const chatroom = await createChatroom(title, [sender, receiver], related_item);
         if (!chatroom) {
             return res.status(400).send('Error creating chatroom');
         }

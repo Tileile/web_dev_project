@@ -19,15 +19,40 @@ const chatroomSchema = new mongoose.Schema({
 
 const Chatroom = mongoose.model('Chatroom', chatroomSchema);
 
-async function findOrCreateChatroom(title, participants, related_item) {
-    let chatroom = await Chatroom.findOne({participants: { $all: participants }, related_item: related_item}).exec();
+async function findChatroom(participants) {
+    let chatroom = await Chatroom.findOne({ participants: { $all: participants } }).exec();
 
     if (!chatroom) {
-        chatroom = new Chatroom({ title: title, participants: participants, related_item: related_item });
-        await chatroom.save();
+        return { success: false, message: 'Chatroom not found' };
     }
 
     return chatroom;
+}
+
+async function createChatroom(title, participants, related_item) {
+    let chatroomCheck = await findChatroom(participants);
+
+    if (chatroomCheck) {
+        let updatedChatroom = editChatroom(chatroomCheck, title, related_item);
+        return updatedChatroom; 
+    } else {
+        let chatroom = new Chatroom({title: title, participants: participants, related_item: related_item});
+        await chatroom.save();
+        return chatroom;
+    }
+    
+}
+
+async function editChatroom(chatroom, title, related_item) {
+    let newTitle = title;
+    try {
+        chatroom.title = newTitle;
+        chatroom.related_item = related_item;
+        chatroom.save();
+        return chatroom;
+    } catch (error) {
+        return { success: false, message: error };
+    }
 }
 
 async function sendMessage(sender, receiver, related_item, message) {
@@ -39,7 +64,7 @@ async function sendMessage(sender, receiver, related_item, message) {
     }
 
     const participants = [senderUser.username, receiverUser.username];
-    const chatroom = await findOrCreateChatroom(title, participants, related_item);
+    const chatroom = await findChatroom(participants, related_item);
 
     const messageContent = new Message({
         message, 
@@ -86,4 +111,4 @@ async function fetchChatroomMessages(chatroomId) {
 
 }
 
-module.exports = { sendMessage, findOrCreateChatroom, fetchChatrooms, fetchChatroomMessages, Message, Chatroom };
+module.exports = { sendMessage, findChatroom, createChatroom, fetchChatrooms, fetchChatroomMessages, Message, Chatroom };
