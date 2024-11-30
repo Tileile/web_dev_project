@@ -12,10 +12,12 @@ const categoryRouter = require('./routes/categoryRouter')
 const profileRoutes = require('./routes/profileRoutes')
 const locationRoutes = require('./routes/locationRoutes')
 const path = require('path')
+const morgan = require('morgan');
 
 app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
+app.use(morgan('tiny'))
 
 //connects to database
 connectDB();

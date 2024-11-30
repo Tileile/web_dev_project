@@ -78,9 +78,23 @@ const getItemsByUserId = async (req, res) => {
     const items = await ItemService.getItemsByUserId(userId);
     res.status(200).json(items);
   } catch (error) {
-    handleErrorResponse(res, error, "Failed to retrieve items")
+    handleErrorResponse(res, error, "Failed to retrieve items from user")
   }
 };
+
+const deleteAlltemsByUserId = async (req,res) => {
+
+  const user = req.user
+
+  console.log("user",  user, req.user)
+  try {
+    await ItemService.deleteItemsByUserId(user)
+    res.status(204).send();
+  }
+  catch (error) {
+    handleErrorResponse(res, error, "Failed to delete items from user.")
+  }
+}
 
 module.exports = {
   getAllItems,
@@ -88,5 +102,6 @@ module.exports = {
   createItem,
   updateItem,
   deleteItem,
-  getItemsByUserId
+  getItemsByUserId,
+  deleteAlltemsByUserId
 };

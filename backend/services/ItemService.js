@@ -185,9 +185,32 @@ const ItemService = {
             }
         }
     },
+    deleteItemsByUserId: async (user) => {
+        // Validate user ID format
+        if (!mongoose.Types.ObjectId.isValid(user.user_id)) {
+            throwError("Invalid user ID format. Please provide a valid ID.", 400, "INVALID_USER_ID");
+        }
+        // Fetch items associated with the user
+        try {
+            const items = await Item.find({ seller_id: user.user_id });
+            if (!items) {
+                throwError("Item deletion failed.", 400, "ITEM_DELETE_FAILED")
+            }
+            items.forEach( (item) => {
+                ItemService.deleteItem(item._id, user)
+            })
+        } catch (err) {
+            if (err instanceof CustomError) {
+                throw err;
+            } else {
+                console.error("Error during item deletion:", err);
+                throwError("Failed to delete items. Please try again later.", 500, "ITEM_FETCH_ERROR");
+            }
+        }
+    },
 
     searchItems: async (queryParams) => {
-        const validSortFields = ['price', 'createdAt', 'views'];
+        const validSortFields = ['price', 'createdAt', 'views', "title"];
 
         const {
             query,
