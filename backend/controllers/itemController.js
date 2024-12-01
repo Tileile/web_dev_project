@@ -81,7 +81,7 @@ const getItemsByUserId = async (req, res) => {
     handleErrorResponse(res, error, "Failed to retrieve items from user")
   }
 };
-
+// DELETE /api/profile/items/
 const deleteAlltemsByUserId = async (req,res) => {
 
   const user = req.user

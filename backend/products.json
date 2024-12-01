@@ -1,0 +1,106 @@
+[  {
+    "title": "Mountain Bike",
+    "description": "A durable mountain bike for all terrains. Features 29-inch wheels, front suspension, and a lightweight aluminum frame.",
+    "price": 600,
+    "condition": "new",
+    "region": "Uusimaa",
+    "city": "Espoo",
+    "mainCategory": "Sports & Outdoors",
+    "subCategory1": "Outdoor Recreation",
+    "subCategory2": "Cycling",
+    "tags": ["mountain bike", "cycling", "sports"]
+  },{
+    "title": "Winter Jacket",
+    "description": "Waterproof winter jacket with down insulation. Perfect for extreme cold conditions.",
+    "price": 200,
+    "condition": "new",
+    "region": "Lapland",
+    "city": "Rovaniemi",
+    "mainCategory": "Apparel & Accessories",
+    "subCategory1": "Clothing",
+    "subCategory2": "Outerwear",
+    "tags": ["winter jacket", "clothing", "warm"]
+  },  
+  {
+    "title": "iPhone 14 Pro",
+    "description": "Latest iPhone 14 Pro with 128GB storage and a triple-camera system. Color: Space Black.",
+    "price": 1200,
+    "condition": "new",
+    "region": "Pirkanmaa",
+    "city": "Tampere",
+    "mainCategory": "Electronics",
+    "subCategory1": "Communications",
+    "subCategory2": "Telephony",
+    "tags": ["iphone", "smartphone", "mobile"]
+  },  {
+    "title": "Electric Guitar",
+    "description": "Fender Stratocaster electric guitar in pristine condition. Comes with a carrying case and accessories.",
+    "price": 850,
+    "condition": "used",
+    "region": "Varsinais-Suomi",
+    "city": "Turku",
+    "mainCategory": "Arts & Entertainment",
+    "subCategory1": "Hobbies & Creative Arts",
+    "subCategory2": "Musical Instruments",
+    "tags": ["fender", "electric guitar", "music"]
+  },
+  {
+    "title": "Dining Table Set",
+    "description": "Solid oak dining table with six matching chairs. Modern design, suitable for any dining room.",
+    "price": 450,
+    "condition": "used",
+    "region": "Satakunta",
+    "city": "Pori",
+    "mainCategory": "Furniture",
+    "subCategory1": "Tables",
+    "subCategory2": "Kitchen & Dining Room Tables",
+    "tags": ["dining table", "furniture", "oak"]
+  },
+  {
+    "title": "Gaming Laptop",
+    "description": "High-performance gaming laptop with RTX 3080 GPU, 16GB RAM, and 1TB SSD.",
+    "price": 1800,
+    "condition": "new",
+    "region": "Pohjois-Pohjanmaa",
+    "city": "Oulu",
+    "mainCategory": "Electronics",
+    "subCategory1": "Computers",
+    "subCategory2": "Laptops",
+    "tags": ["gaming laptop", "RTX 3080", "laptop"]
+  }, {
+    "title": "Electric Scooter",
+    "description": "Foldable electric scooter with a 20-mile range and a top speed of 25 mph. Great for city commuting.",
+    "price": 400,
+    "condition": "new",
+    "region": "Uusimaa",    
+    "city": "Helsinki",
+    "mainCategory": "Sporting Goods",
+    "subCategory1": "Outdoor Recreation",
+    "subCategory2": "Riding Scooters",
+    "tags": ["electric scooter", "commute", "sports"]
+  },
+  {
+    "title": "4K Ultra HD TV",
+    "description": "Samsung 55-inch 4K Ultra HD smart TV with HDR and a sleek design. Perfect for home entertainment.",
+    "price": 700,
+    "condition": "new",
+    "region": "Uusimaa",
+    "city": "Helsinki",
+    "mainCategory": "Electronics",
+    "subCategory1": "Video",
+    "subCategory2": "Televisions",
+    "tags": ["4K TV", "Samsung", "home entertainment"]
+  },
+  {
+    "title": "Leather Sofa",
+    "description": "Luxurious 3-seater leather sofa in brown color. Comfortable and stylish for any living room.",
+    "price": 1200,
+    "condition": "used",
+    "region": "Pirkanmaa",
+    "city": "Tampere",
+    "mainCategory": "Furniture",
+    "subCategory1": "Sofas",
+    "tags": ["leather sofa", "living room", "furniture"]
+  }
+  
+]

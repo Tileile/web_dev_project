@@ -7,7 +7,7 @@ const {
 } = require("../controllers/itemController")
 const { authenticate, checkRefreshToken } = require('../middleware/verifyToken');
 
-// /api/profile/items/:userId
+// GET /api/profile/items/:userId
 router.get('/items/:userId', getItemsByUserId)
 
 router.use(authenticate, checkRefreshToken)
