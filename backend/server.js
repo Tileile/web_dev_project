@@ -54,19 +54,17 @@ io.on('connection', (socket) => {
   });
 
   socket.on('joinRoom', (data) => {
-    console.log('Room joined:', data);
+    //console.log('Room joined:', data);
     socket.join(data.roomId);
     flagChatroomRead(data.roomId, data.username);
     io.to(data.username).emit('updateNotifications', fetchUnreadCount(data.username));
   });
 
   socket.on('chatMessage', async (data) => {
-    console.log('Message received:', data);
 
     // Save the message to the database
     try {
       const result = await sendMessage(data.sender, data.receiver, data.related_item, data.message);
-      console.log(result);
 
       // Emit the message to the chatroom
       io.emit('receiveMessage', data);
@@ -74,11 +72,14 @@ io.on('connection', (socket) => {
       // Check if the receiver is in the chatroom
       const clients = await io.in(data.roomId).fetchSockets();
       const receiverInRoom = clients.some(clientSocket => clientSocket.username === data.receiver);
-
-      // If the receiver is not in the chatroom, emit the message to the user-specific room
-      if (!receiverInRoom) {
+      if (receiverInRoom) {
+        await flagChatroomRead(data.roomId, data.receiver);
         const unreadCount = await fetchUnreadCount(data.receiver);
-        console.log('sending unread count:', unreadCount);
+        io.to(data.receiver).emit('updateNotifications', unreadCount);
+      }
+      else {
+        // If the receiver is not in the chatroom, emit the message to the user-specific room
+        const unreadCount = await fetchUnreadCount(data.receiver);
         io.to(data.receiver).emit('updateNotifications', unreadCount);
       }
     } catch (error) {

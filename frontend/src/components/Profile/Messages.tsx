@@ -152,6 +152,7 @@ function Messages() {
                 related_item: state.selectedRoom.related_item,
                 message: message.trim(),
                 time_created: new Date(),
+                roomId: state.selectedRoom._id,
             };
 
             socket.emit('chatMessage', chatMessage);
