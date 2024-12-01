@@ -1,6 +1,6 @@
 const Location = require('../model/locationModel');
 
-// GET  /regions
+// GET  /api/regions
 async function getLocations(){
     return await Location.find({}).sort({ createdAt: -1 });
 }

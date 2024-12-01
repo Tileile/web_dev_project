@@ -1,6 +1,6 @@
 const Category = require('../model/categoryModel'); // Import your Category model
 
-// GET  /categories
+// GET  /api/categories
 async function getCategories() {
   return await Category.find({}).sort({ createdAt: -1 });
 }

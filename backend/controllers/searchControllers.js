@@ -1,6 +1,6 @@
 const itemService = require('../services/ItemService');
 const { handleErrorResponse } = require('../utils/customError')
-// GET /search
+// GET /api/search
 // Get items by query, category and location, sort by timestamp or price
 // and limit amount of listings fetched. All options can be omitted, 
 // including query, to search by category and/or location for example

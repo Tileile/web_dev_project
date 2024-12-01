@@ -1,6 +1,4 @@
 const Item = require('../model/itemModel');
-//const { validateLocation } = require('../model/location')
-//const { isCategory } = require('../model/category')
 const ItemService = require('../services/ItemService')
 const path = require('path')
 const {handleErrorResponse } = require('../utils/customError')
@@ -80,9 +78,23 @@ const getItemsByUserId = async (req, res) => {
     const items = await ItemService.getItemsByUserId(userId);
     res.status(200).json(items);
   } catch (error) {
-    handleErrorResponse(res, error, "Failed to retrieve items")
+    handleErrorResponse(res, error, "Failed to retrieve items from user")
   }
 };
+// DELETE /api/profile/items/
+const deleteAlltemsByUserId = async (req,res) => {
+
+  const user = req.user
+
+  console.log("user",  user, req.user)
+  try {
+    await ItemService.deleteItemsByUserId(user)
+    res.status(204).send();
+  }
+  catch (error) {
+    handleErrorResponse(res, error, "Failed to delete items from user.")
+  }
+}
 
 module.exports = {
   getAllItems,
@@ -90,5 +102,6 @@ module.exports = {
   createItem,
   updateItem,
   deleteItem,
-  getItemsByUserId
+  getItemsByUserId,
+  deleteAlltemsByUserId
 };

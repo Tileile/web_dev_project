@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavigateFunction } from 'react-router-dom';
+import LoginFormField from './LoginFormField';
 
 interface LoginFormProps {
   username: string;
@@ -25,29 +26,11 @@ const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <div>
       <form className="px-8" onSubmit={handleSubmit}>
-        <div className="bold mb-8 flex flex-col">
-          <label className="text-black">Username</label>
-          <input
-            className="w-full h-[2rem] rounded-lg items-center"
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Enter your username"
-            required
-          />
-        </div>
-        <div className="bold mb-8 flex flex-col">
-          <label className="text-black">Password</label>
-          <input
-            className="w-full h-[2rem] rounded-lg items-center"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          />
-        </div>
+        <LoginFormField label='Username' placeholder='Enter your username' type='text' value={username} setValue={setUsername} />
+        <LoginFormField label='Password' placeholder='Enter your password' type='password' value={password} setValue={setPassword} />
+
         {error && <div>{error}</div>}
+
         <button
           className={`
           w-3/4 mx-auto text-white 
@@ -62,6 +45,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           {isLoading ? "Loading..." : "Login"}
         </button>
       </form>
+
       <button
         className="
           w-full sm:w-1/2 mx-auto mt-4 

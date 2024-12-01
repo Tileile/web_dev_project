@@ -23,10 +23,12 @@ const io = new Server(server, {
     methods: ['GET', 'POST'],
   },
 });
+const morgan = require('morgan');
 
 app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
+app.use(morgan('tiny'))
 
 //connects to database
 connectDB();

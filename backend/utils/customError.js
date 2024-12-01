@@ -54,6 +54,7 @@ class CustomError extends Error {
   };
   
   module.exports = {
+    CustomError,
     throwError,
     handleErrorResponse,
   };

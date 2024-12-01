@@ -1,7 +1,9 @@
-import SignUp from '../pages/signUp/SignUpScreen'
-import Login from '../pages/login/LoginPage'
-import { useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
+import { Navigate } from 'react-router-dom';
+import { useAuthContext } from '../hooks/useAuthContext';
+
+import Login from '../pages/login/LoginPage'
+import SignUp from '../pages/signUp/SignUpScreen'
 import Home from '../pages/home/Home';
 import SearchPage from '../pages/SearchPage/SearchPage';
 import Base from '../components/pageBase/Base'
@@ -9,20 +11,15 @@ import MakeAListing from '../pages/createListing/MakeAListing';
 import Listing from '../pages/listing/Listing';
 import Profile from '../pages/profile/Profile';
 import EditListing from '../components/Profile/EditListing';
-import { Navigate } from 'react-router-dom';
-import { useAuthContext } from '../hooks/useAuthContext';
 
 function App() {
-  const [_isSignUp, setSignUp] = useState(false);
-  const openSignUp = () => setSignUp(true);
   const { data } = useAuthContext()
-
-
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Base openSignUp={openSignUp} />}>
+
+        <Route path="/" element={<Base />}>
           <Route index element={<Home />} />
           <Route path='/search' element={<SearchPage />} />
           <Route path='item/:id' element={<Listing />} />
@@ -32,8 +29,11 @@ function App() {
             <Route path='/profile/item/:id' element={<EditListing />} />
           </Route>
         </Route>
-        <Route path="/login" element={<Login />} />
-        <Route path="/sign-up" element={<SignUp />} />
+
+        <Route path="/" element={data.user ? <Navigate to="/" /> : <Outlet />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/sign-up" element={<SignUp />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )

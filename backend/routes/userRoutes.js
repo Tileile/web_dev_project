@@ -3,7 +3,7 @@ const router = express.Router();
 const { registerUser, loginUser, getUserByName, userUpdate, userDelete, getUserInfo, getCurrentUser, logoutUser } = require('../controllers/userController');
 const { authenticate, checkRefreshToken } = require('../middleware/verifyToken');
 
-router.post('/register', registerUser);
+router.post('/sign-up', registerUser);
 router.post('/login', loginUser);
 router.use(authenticate, checkRefreshToken)
 router.post('/getUserID',  getUserByName);
