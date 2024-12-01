@@ -2,6 +2,9 @@ import { FormEvent, useEffect, useReducer, useState } from "react"
 import { useParams } from "react-router-dom"
 import TagSelector from "../TagSelector";
 import InputField from "./EditListingForm";
+import { Item } from "../../types";
+
+
 
 
 // {
@@ -34,8 +37,21 @@ interface Payload {
   location: string;
   tags: string[];
   condition: string;
-  category: string;
+  mainCategory: string;
+  subCategory1: string;
+  subCategory2: string;
+  image: string;
   error?: string;
+}
+
+type Category = {
+  name: string;
+  subcategories: SubCategory[];
+}
+
+type SubCategory = {
+  name: string;
+  subcategories: SubCategory[];
 }
 
 type State = {
@@ -46,13 +62,18 @@ type State = {
   location: string;
   tags: string[];
   condition: string;
-  category: string;
+  mainCategory: string;
+  subCategory1: string;
+  subCategory2: string;
+  image: string;
+  imageFile?: File;
   error?: string;
 
 };
 
 type Action =
   | { field: string; type: 'SET_FIELD'; payload: string | number | string[] }
+  | { type: 'SET_IMAGE'; payload: { image: string; file: File} }
   | { type: 'SET_ERROR'; payload: string }
   | { type: 'RESET_ERROR'; payload: string }
   | { type: 'SET_INITIAL_STATE'; payload: Payload };
@@ -62,6 +83,8 @@ const reducer = (state: State, action: Action): State => {
   switch (action.type) {
     case 'SET_FIELD':
       return { ...state, [action.field]: action.payload };
+    case 'SET_IMAGE':
+      return { ...state, image: action.payload.image, imageFile: action.payload.file };
     case 'SET_INITIAL_STATE':
       return { ...state, ...action.payload }
     case 'SET_ERROR':
@@ -79,20 +102,25 @@ const initialState: State = {
   location: '',
   tags: [],
   condition: '',
-  category: '',
+  mainCategory: '',
+  subCategory1: '',
+  subCategory2: '',
+  image: ""
 };
 
 
 function EditListing() {
   const { id } = useParams()
   const [state, dispatch] = useReducer(reducer, initialState);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const allOptions = ['Mountain Bike', 'Cycling', 'Sports', 'Fitness', 'Adventure'];
 
   useEffect(() => {
     const fetchListing = async () => {
       try {
-        const res = await fetch(`/api/items/${id}`, {
+        console.log("Fetching data");
+        const res = await fetch(`/api/item/${id}`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -102,7 +130,9 @@ function EditListing() {
           throw new Error("Failed to fetch job");
         }
         const data = await res.json();
-
+        console.log(data);
+        
+        
         dispatch({
           type: 'SET_INITIAL_STATE',
           payload: {
@@ -110,18 +140,48 @@ function EditListing() {
             price: data.price,
             listingType: data.type,
             description: data.description,
-            location: data.location,
+            location: data.region,
             tags: [...data.tags],
             condition: data.condition,
-            category: data.category,
+            mainCategory: data.mainCategory,
+            subCategory1: data.subCategory1,
+            subCategory2: data.subCategory2,
+            image: data.images[0],
           },
         });
+        
       } catch (error) {
         console.log("Error fetching data", error);
       }
+      
     };
     fetchListing();
   }, [id]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+        try {
+            const response = await fetch("/api/categories");
+            console.log("Response", response);
+
+            if (response.ok) {
+                const data= await response.json();
+                const sanitizedData = data.map((category: any) => ({
+                    name: category.name,
+                    subcategories: category.subcategories,
+                }));
+                setCategories(sanitizedData as Category[]);
+            } else {
+                console.error("Error fetching categories", response);
+            }
+            
+            } catch (error) {
+            console.error('Error fetching categories', error);
+            }
+       };
+
+    fetchCategories();
+}, []);
 
   const submitForm = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -132,7 +192,7 @@ function EditListing() {
       location: state.location,
       price: Number(state.price),
     };
-    const res = await fetch(`profile/item/${id} `, {
+    const res = await fetch(`profile/items/${id} `, {
       method: "UPDATE",
       body: JSON.stringify(listing),
       headers: {
@@ -162,6 +222,13 @@ function EditListing() {
   };
 
   const handleInputChange = (field: string, value: string) => {
+    if (field === 'mainCategory') { // Resettaa subcategoriat, kun ylempää kategoriaa
+      dispatch({ type : 'SET_FIELD', field: 'subCategory1', payload: "" });
+      dispatch({ type : 'SET_FIELD', field: 'subCategory2', payload: "" });
+    }
+    if (field === 'subCategory1') {
+      dispatch({ type : 'SET_FIELD', field: 'subCategory2', payload: "" });
+    }
     dispatch({
       type: 'SET_FIELD',
       field,
@@ -170,12 +237,14 @@ function EditListing() {
   };
 
   const inputFields = [
-    { name: "title", type: "text" },
-    { name: "price", type: "number" },
-    { name: "listingType", type: "text" },
-    { name: "location", type: "text" },
-    { name: "condition", type: "text" },
-    { name: "category", type: "text" },
+    { name: "title", type: "text" , label: "Title" },
+    { name: "price", type: "number", label: "Price" },
+    // { name: "listingType", type: "text" },
+    // { name: "location", type: "text" },
+    { name: "condition", type: "text", label: "Condition" },
+    { name: "mainCategory", type: "select", label: "Main Category" },
+    { name: "subCategory1", type: "select", label: "Subcategory 1" },
+    { name: "subCategory2", type: "select", label: "Subcategory 2" },
   ];
 
   return (
@@ -184,6 +253,7 @@ function EditListing() {
         <InputField
           fields={inputFields}
           state={state}
+          categories={categories}
           handleInputChange={handleInputChange}
           submitForm={submitForm}
         >
@@ -197,6 +267,7 @@ function EditListing() {
               selectedTags={state.tags}
               onTagToggle={handleTagSelection}
             />
+            
           </div>
         </InputField>
       </div>
