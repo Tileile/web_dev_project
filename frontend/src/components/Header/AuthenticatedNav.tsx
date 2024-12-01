@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLogout } from "../../hooks/useLogout";
 import { useState } from "react";
+import { useNotification } from "../../hooks/useMessageNotification";
 
 const AuthenticatedNav = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -8,17 +9,25 @@ const AuthenticatedNav = () => {
     const menuToggle = () => {
         setIsMenuOpen(!isMenuOpen);
     };
+    const { unreadCount } = useNotification();
 
     return (
         <div className="flex flex-row shrink-0 m-2">
 
             <div className="flex items-center rounded-full relative">
-                <img
-                    onClick={menuToggle}
-                    className="h-[40px] w-[40px]"
-                    src="https://avatar.iran.liara.run/public/37"
-                    alt=""
-                />
+                <div className="relative">
+                    <img
+                        onClick={menuToggle}
+                        className="h-[40px] w-[40px]"
+                        src="https://avatar.iran.liara.run/public/37"
+                        alt=""
+                    />
+                    {unreadCount > 0 && (
+                        <span className="absolute bottom-0 right-0 inline-flex items-center justify-center min-w-[16px] min-h-[16px] px-[2px] py-[2px] text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
+                            {unreadCount}
+                        </span>
+                    )}
+                </div>
                 <ul
                     className={`absolute bg-dark-green rounded-b space-y-4 py-4 px-4 opacity-0 transition-all ease-in duration-500
                     ${isMenuOpen ? 'top-full opacity-100' : 'top-[-400px] opacity-0'} right-0`}
@@ -28,6 +37,7 @@ const AuthenticatedNav = () => {
                             Profile
                         </Link>
                     </li>
+
                     <li>
                         <button onClick={logout}>Logout</button>
                     </li>

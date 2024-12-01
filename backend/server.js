@@ -2,7 +2,7 @@ const connectDB = require("./config/db");
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
-const { sendMessage, flagChatroomRead } = require('./model/messageModel');
+const { sendMessage, flagChatroomRead, fetchUnreadCount } = require('./model/messageModel');
 const cookieParser = require('cookie-parser');
 const userRoutes = require('./routes/userRoutes');
 const messageRouter = require('./routes/messageRouter');
@@ -48,8 +48,9 @@ io.on('connection', (socket) => {
 
   socket.on('joinRoom', (data) => {
       console.log('Room joined:', data);
-      socket.join(data.room); 
-      flagChatroomRead(data);
+      socket.join(data.roomId); 
+      flagChatroomRead(data.roomId, data.username);
+      io.emit('updateNotifications', fetchUnreadCount(data.username));
   });
 
   socket.on('chatMessage', (data) => {

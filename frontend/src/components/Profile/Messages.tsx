@@ -1,6 +1,7 @@
-import { useState, useEffect, useReducer, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useReducer, useRef } from 'react';
 import { Socket } from 'socket.io-client';
-import { useSocket } from '../../hooks/useSocket';
+import { useAuthContext } from '../../hooks/useAuthContext';
+import { useNotification } from '../../hooks/useMessageNotification';
 
 // Define Types
 interface ChatMessage {
@@ -69,14 +70,15 @@ function Messages() {
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
     const [showChatRooms, setShowChatRooms] = useState(false); // Mobile-specific state
-    const socket = useSocket('http://localhost:4000');
+    const { socket } = useNotification();
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
+    const { data } = useAuthContext();
+    const localUser = data.user;
+
     // Initialize user and chat rooms
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
-                const storedUser = localStorage.getItem('user');
-                const localUser = storedUser ? JSON.parse(storedUser) : null;
                 dispatch({ type: 'SET_USER', payload: localUser?.username || '' });
 
                 const res = await fetch('/api/messages/fetchChatrooms', {
@@ -113,7 +115,7 @@ function Messages() {
         };
     }, [socket, state.selectedRoom]);
 
-    const fetchRoomMessages = useCallback(async (roomId: string) => {
+    const fetchRoomMessages = async (roomId: string) => {
         try {
             setLoading(true);
             const res = await fetch('/api/messages/fetchChatroomMessages', {
@@ -130,49 +132,47 @@ function Messages() {
             console.error('Error fetching room messages:', error);
             setLoading(false);
         }
-    }, []);
+    };
 
-    const joinRoom = useCallback((roomId: string) => {
+    const joinRoom = (roomId: string) => {
         const room = state.chatRooms.find((r) => r._id === roomId);
         if (room && socket) {
-            socket.emit('joinRoom', roomId);
+            socket.emit('joinRoom', {roomId, username: localUser?.username});
             fetchRoomMessages(roomId);
             dispatch({ type: 'SET_SELECTED_ROOM', payload: room });
             setShowChatRooms(false); // Close chatrooms list on mobile
         }
-    }, [state.chatRooms, socket, fetchRoomMessages]);
+    };
 
-    const sendMessage = useCallback(() => {
+    const sendMessage = () => {
         if (socket && message.trim() && state.user && state.selectedRoom) {
             const chatMessage = {
                 sender: state.user,
                 receiver: state.selectedRoom.participants.find((p) => p !== state.user) || '',
                 related_item: state.selectedRoom.related_item,
                 message: message.trim(),
+                time_created: new Date(),
             };
 
             socket.emit('chatMessage', chatMessage);
             setMessage('');
         }
-    }, [socket, message, state.user, state.selectedRoom]);
+    };
 
-    const chatRoomList = useMemo(() => (
-        [...state.chatRooms].reverse().map((room) => (
-            <li
-                key={room._id}
-                onClick={() => joinRoom(room._id)}
-                className={`cursor-pointer p-3 rounded-lg transition-all duration-200 ease-in-out 
-                            ${state.selectedRoom?._id === room._id ? 'bg-blue-100 font-semibold' : 'hover:bg-gray-200'} 
-                            flex items-center justify-between`}
-            >
-                <span className="truncate">{room.participants.filter((p) => p !== state.user)}</span>
-                {state.selectedRoom?._id === room._id && (
-                    <span className="text-xs text-blue-500">Selected</span>
-                )}
-            </li>
-        ))
-    ), [state.chatRooms, joinRoom, state.selectedRoom]);
-
+    const chatRoomList = [...state.chatRooms].reverse().map((room) => (
+        <li
+            key={room._id}
+            onClick={() => joinRoom(room._id)}
+            className={`cursor-pointer p-3 rounded-lg transition-all duration-200 ease-in-out 
+                        ${state.selectedRoom?._id === room._id ? 'bg-blue-100 font-semibold' : 'hover:bg-gray-200'} 
+                        flex items-center justify-between`}
+        >
+            <span className="truncate">{room.participants.filter((p) => p !== state.user)}</span>
+            {state.selectedRoom?._id === room._id && (
+                <span className="text-xs text-blue-500">Selected</span>
+            )}
+        </li>
+    ));
 
     useEffect(() => {
         if (messagesEndRef.current) {
@@ -275,4 +275,3 @@ function Messages() {
 }
 
 export default Messages;
-

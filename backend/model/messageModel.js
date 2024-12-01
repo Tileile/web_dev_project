@@ -59,7 +59,7 @@ async function editChatroom(chatroom, title, related_item) {
     }
 }
 
-async function flagChatroomRead(chatroomId) {
+async function flagChatroomRead(chatroomId, username) {
     console.log('flagChatroomRead called');
     let chatroom = await Chatroom.findOne({ _id: chatroomId });
     if (!chatroom) {
@@ -67,22 +67,25 @@ async function flagChatroomRead(chatroomId) {
         return { success: false, message: 'Chatroom not found' };
     } else {
         for (const messageId of chatroom.messages) {
-            flagMessageRead(messageId);
+            flagMessageRead(messageId, username);
             console.log('flagging message read');
         }
         return { success: true, message: 'Chatroom read' };
     }
 }
 
-async function flagMessageRead(messageId) {
+async function flagMessageRead(messageId, username) {
     let message = await Message.findById(messageId);
+    console.log('message:', message);
     if (!message) {
         return { success: false, message: 'Message not found' };
     } else {
         try {
+            if(message.sender !== username) {
             message.read = true;
             message.save();
             return { success: true, message: 'Message read' };
+            }
         } catch (error) {
             return { success: false, message: error };
         }
@@ -156,7 +159,11 @@ async function fetchUnreadCount(username) {
 
     const chatrooms = await Chatroom.find({ participants: user.username }).exec();
     for (const chatroom of chatrooms) {
-        const unreadMessages = await Message.find({ _id: { $in: chatroom.messages }, read: false }).exec();
+        const unreadMessages = await Message.find({ 
+            _id: { $in: chatroom.messages }, 
+            read: false, 
+            sender: { $ne: user.username }
+        }).exec();
         console.log('unreadMessages:', unreadMessages);
         unreadCount += unreadMessages.length;
         console.log('unreadCount:', unreadCount);
