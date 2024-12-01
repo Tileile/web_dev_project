@@ -17,7 +17,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
 
   useEffect(() => {
     const fetchUnreadCount = async () => {
-    if (!data.user) return;
+      if (!data.user) return;
       try {
         const res = await fetch('/api/messages/fetchUnreadCount', {
           method: 'POST',
@@ -40,11 +40,16 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     const newSocket = io('http://localhost:4000');
     setSocket(newSocket);
 
-    newSocket.on('updateNotifications', (SocketData) => {
-        setUnreadCount(SocketData);
+    // Register the user with the socket to a user room
+    newSocket.emit('register', data.user.username);
+
+    // Listen for notifications
+    newSocket.on('updateNotifications', (data) => {
+    setUnreadCount(data.unreadCount);
     });
 
     return () => {
+      newSocket.off('updateNotifications');
       newSocket.close();
     };
   }, [data.user]);

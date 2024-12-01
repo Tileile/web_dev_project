@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLogout } from "../../hooks/useLogout";
 import { useState } from "react";
-import { useNotification } from "../../hooks/useMessageNotification";
+import { useNotification } from "../../hooks/useNotification";
 
 const AuthenticatedNav = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,7 +24,7 @@ const AuthenticatedNav = () => {
                     />
                     {unreadCount > 0 && (
                         <span className="absolute bottom-0 right-0 inline-flex items-center justify-center min-w-[16px] min-h-[16px] px-[2px] py-[2px] text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
-                            {unreadCount}
+                            {unreadCount > 999 ? `${(unreadCount / 1000).toFixed(1)}k` : unreadCount}
                         </span>
                     )}
                 </div>

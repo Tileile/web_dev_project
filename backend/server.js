@@ -19,8 +19,8 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-      origin: 'http://localhost:5173',
-      methods: ['GET', 'POST'],
+    origin: 'http://localhost:5173',
+    methods: ['GET', 'POST'],
   },
 });
 
@@ -45,29 +45,47 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // Socket.IO logic
 io.on('connection', (socket) => {
   console.log('New client connected');
-
-  socket.on('joinRoom', (data) => {
-      console.log('Room joined:', data);
-      socket.join(data.roomId); 
-      flagChatroomRead(data.roomId, data.username);
-      io.emit('updateNotifications', fetchUnreadCount(data.username));
+  //register the user to the socket
+  socket.on('register', (username) => {
+    socket.username = username;
+    socket.join(username);
   });
 
-  socket.on('chatMessage', (data) => {
-      console.log('Message received:', data);
+  socket.on('joinRoom', (data) => {
+    console.log('Room joined:', data);
+    socket.join(data.roomId);
+    flagChatroomRead(data.roomId, data.username);
+    io.to(data.username).emit('updateNotifications', fetchUnreadCount(data.username));
+  });
 
-      // Save the message to the database
-      sendMessage(data.sender, data.receiver, data.related_item, data.message)
-          .then((result) => {
-              console.log(result);
-          } 
-      );
-      // Emit the message back to the client
+  socket.on('chatMessage', async (data) => {
+    console.log('Message received:', data);
+
+    // Save the message to the database
+    try {
+      const result = await sendMessage(data.sender, data.receiver, data.related_item, data.message);
+      console.log(result);
+
+      // Emit the message to the chatroom
       io.emit('receiveMessage', data);
+
+      // Check if the receiver is in the chatroom
+      const clients = await io.in(data.roomId).fetchSockets();
+      const receiverInRoom = clients.some(clientSocket => clientSocket.username === data.receiver);
+
+      // If the receiver is not in the chatroom, emit the message to the user-specific room
+      if (!receiverInRoom) {
+        const unreadCount = await fetchUnreadCount(data.receiver);
+        console.log('sending unread count:', unreadCount);
+        io.to(data.receiver).emit('updateNotifications', unreadCount);
+      }
+    } catch (error) {
+      console.error('Error saving message:', error);
+    }
   });
 
   socket.on('disconnect', () => {
-      console.log('Client disconnected');
+    console.log('Client disconnected');
   });
 });
 
