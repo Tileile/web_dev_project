@@ -35,7 +35,7 @@ async function createChatroom(title, participants, related_item) {
 
     if (chatroomCheck && chatroomCheck.success !== false) {
         let updatedChatroom = await editChatroom(chatroomCheck, title, related_item);
-        return updatedChatroom; 
+        return updatedChatroom;
     } else {
         let chatroom = new Chatroom({title: title, participants: participants, related_item: related_item});
         try {
@@ -53,6 +53,7 @@ async function editChatroom(chatroom, title, related_item) {
         chatroom.title = newTitle;
         chatroom.related_item = related_item;
         chatroom.save();
+        io.to(chatroom._id).emit('chatroomTitleChange', newTitle);
         return chatroom;
     } catch (error) {
         return { success: false, message: error };
@@ -65,7 +66,8 @@ async function flagChatroomRead(chatroomId, username) {
         console.log('Chatroom not found');
         return { success: false, message: 'Chatroom not found' };
     } else {
-        for (const messageId of chatroom.messages) {
+        unreadMessages = chatroom.messages.filter(message => message.read === false);
+        for (const messageId of unreadMessages) {
             flagMessageRead(messageId, username);
         }
         return { success: true, message: 'Chatroom read' };
@@ -106,6 +108,10 @@ async function sendMessage(sender, receiver, related_item, message) {
         sender: senderUser.username,
         sender_id: senderUser._id,
     });
+
+    if (!chatroom.messages) {
+        chatroom.messages = [];
+    }
 
     chatroom.messages.push(messageContent);
     await chatroom.save();

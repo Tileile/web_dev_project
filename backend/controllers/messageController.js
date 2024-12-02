@@ -49,6 +49,7 @@ const startChat = async (req, res) => {
         const { receiver, related_item, message, title } = req.body;
 
         const chatroom = await createChatroom(title, [sender, receiver], related_item);
+        
         if (!chatroom) {
             return res.status(400).send('Error creating chatroom');
         }

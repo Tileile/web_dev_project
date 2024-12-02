@@ -108,6 +108,16 @@ function Messages() {
                     dispatch({ type: 'ADD_MESSAGE', payload: msg });
                 }
             });
+
+            socket.on('chatroomTitleChange', (newTitle: string) => {
+                console.log('New title:', newTitle);
+                if (state.selectedRoom) {
+                    dispatch({
+                        type: 'SET_SELECTED_ROOM',
+                        payload: { ...state.selectedRoom, title: newTitle },
+                    })
+                }
+            });
         }
 
         return () => {

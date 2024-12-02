@@ -87,6 +87,20 @@ io.on('connection', (socket) => {
     }
   });
 
+  socket.on('chatroomTitleChange', async (data) => {
+    console.log('Chatroom title change:', data);
+    io.emit('updateChatroomTitle', data.title);
+  
+    // Emit a chat message to the room with the new title
+    const chatMessage = {
+      sender: 'system',
+      message: `The chatroom title has been changed to: ${data.title}`,
+      timestamp: new Date()
+    };
+    io.to(data.roomId).emit('receiveMessage', chatMessage);
+  });
+    
+
   socket.on('disconnect', () => {
     console.log('Client disconnected');
   });
