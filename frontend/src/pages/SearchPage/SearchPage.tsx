@@ -6,6 +6,7 @@ import FeaturedItem from "../../components/FeaturedItem";
 import SearchBox from "../../components/search/SearchBox";
 import SearchPager from "../../components/search/SearchPager";
 import { Item } from "../../types";
+import FilterModal from "../../components/search/FilterModal";
 
 const SearchPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -102,11 +103,14 @@ const SearchPage = () => {
         setGridView(grid);
     }
 
+    const [modalOpen, setModalOpen] = useState(false);
+
     return (
         <div>
+            <FilterModal isOpen={modalOpen} setIsOpen={setModalOpen} />
             <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
                 <div className="flex pt-2 md:pt-0">
-                    <button className="bg-white rounded-2xl px-3">Filters</button>
+                    <button className="bg-white rounded-2xl px-3" onClick={() => setModalOpen(true)}>Filters</button>
 
                     <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)}>
                         <option value="createdAt-desc">Newest</option>
