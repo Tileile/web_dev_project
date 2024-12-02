@@ -1,14 +1,16 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './app/App.tsx'
 import './index.css'
 import { AuthContextProvider } from './context/AuthContext';
+import { NotificationProvider } from './context/MessageNotificationProvider.tsx';
 
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+  //<StrictMode>
     <AuthContextProvider>
-      <App />
+      <NotificationProvider>
+        <App />
+      </NotificationProvider>
     </AuthContextProvider>
-  </StrictMode>,
+  //</StrictMode>,
 )
