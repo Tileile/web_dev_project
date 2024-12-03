@@ -25,7 +25,8 @@ interface State {
     mainCategory: string;
     subCategory1: string;
     subCategory2: string;
-    image: string;
+    images: { id: string; src: string }[];
+    imageFiles?: File[];
     error?: string;
 }
 

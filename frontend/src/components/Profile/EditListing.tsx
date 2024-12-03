@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useReducer, useState } from "react"
 import { useParams } from "react-router-dom"
 import TagSelector from "../TagSelector";
 import InputField from "./EditListingForm";
+import ImageUploader from "../imageUploader";
 import { Item } from "../../types";
 
 
@@ -40,7 +41,8 @@ interface Payload {
   mainCategory: string;
   subCategory1: string;
   subCategory2: string;
-  image: string;
+  images: { id: string; src: string }[];
+  imageFiles?: File[];
   error?: string;
 }
 
@@ -54,6 +56,9 @@ type SubCategory = {
   subcategories: SubCategory[];
 }
 
+type State = Payload;
+
+/*
 type State = {
   title: string;
   listingType: string;
@@ -65,18 +70,19 @@ type State = {
   mainCategory: string;
   subCategory1: string;
   subCategory2: string;
-  image: string;
-  imageFile?: File;
+  images: { id: string; src: string }[];
+  imageFiles?: File[];
   error?: string;
 
 };
-
+*/
 type Action =
   | { field: string; type: 'SET_FIELD'; payload: string | number | string[] }
-  | { type: 'SET_IMAGE'; payload: { image: string; file: File} }
+  | { type: 'SET_IMAGE'; payload: { id: string; src: string; file: File} }
+  | { type: 'REMOVE_IMAGE'; payload: string }
   | { type: 'SET_ERROR'; payload: string }
   | { type: 'RESET_ERROR'; payload: string }
-  | { type: 'SET_INITIAL_STATE'; payload: Payload };
+  | { type: 'SET_INITIAL_STATE'; payload: Omit<Payload, 'imageFiles'> & { images?: { id: string; src: string }[] } };
 
 
 const reducer = (state: State, action: Action): State => {
@@ -84,16 +90,27 @@ const reducer = (state: State, action: Action): State => {
     case 'SET_FIELD':
       return { ...state, [action.field]: action.payload };
     case 'SET_IMAGE':
-      return { ...state, image: action.payload.image, imageFile: action.payload.file };
+      return { ...state,
+        images: [...state.images, { id: action.payload.id, src: action.payload.src }],
+        imageFiles: [...(state.imageFiles || [] ), action.payload.file],
+      };
+    case 'REMOVE_IMAGE':
+      return { ...state,
+        images: state.images.filter((img) => img.id !== action.payload),
+        imageFiles: state.imageFiles?.filter(
+          (_, index) => state.images[index]?.id !== action.payload
+        )};
     case 'SET_INITIAL_STATE':
       return { ...state, ...action.payload }
     case 'SET_ERROR':
       return { ...state, error: action.payload };
     case 'RESET_ERROR':
       return { ...state, error: '' };
+    default:
+      return state;
   }
-}
-
+};
+// Allaoleva varmaan turha
 const initialState: State = {
   title: '',
   price: 0,
@@ -105,7 +122,9 @@ const initialState: State = {
   mainCategory: '',
   subCategory1: '',
   subCategory2: '',
-  image: ""
+  images: [],
+  imageFiles: [],
+  error: undefined,
 };
 
 
@@ -146,7 +165,7 @@ function EditListing() {
             mainCategory: data.mainCategory,
             subCategory1: data.subCategory1,
             subCategory2: data.subCategory2,
-            image: data.images[0],
+            images: [],
           },
         });
         
@@ -236,6 +255,15 @@ function EditListing() {
     });
   };
 
+  const handleImageAdd = (src: string, file: File) => {
+    const id = crypto.randomUUID();
+    dispatch({ type: 'SET_IMAGE', payload: { id, src, file } });
+  }
+
+  const handleImageRemove = (id: string) => {
+    dispatch({ type: 'REMOVE_IMAGE', payload: id });
+  }
+
   const inputFields = [
     { name: "title", type: "text" , label: "Title" },
     { name: "price", type: "number", label: "Price" },
@@ -249,7 +277,9 @@ function EditListing() {
 
   return (
     <div className="h-full items-center justify-center flex flex-col mb-16 mt-16">
-      <div className="w-3/4 flex justify-center">
+      <div className="w-3/4 flex flex-col md:flex-row justify-center items-center">
+
+        <ImageUploader images={state.images} onImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />
         <InputField
           fields={inputFields}
           state={state}
