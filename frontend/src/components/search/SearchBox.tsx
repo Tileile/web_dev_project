@@ -1,14 +1,20 @@
 import { FormEvent, useState } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 const SearchBox = ({ query }: { query: string | null }) => {
-    const [searchQuery, setSearchQuery] = useState(query || '');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchQuery, setSearchQuery] = useState(searchParams.get("query") || query || '');
     const navigate = useNavigate();
 
     const handleSearch = (e: FormEvent) => {
         e.preventDefault();
 
-        navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
+        if (searchParams.has("query")) {
+            searchParams.set("query", searchQuery);
+            setSearchParams(searchParams);
+        } else {
+            navigate(`/search?query=${encodeURIComponent(searchQuery)}`);
+        }
     };
 
     return (

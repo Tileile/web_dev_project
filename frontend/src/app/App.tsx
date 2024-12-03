@@ -23,7 +23,6 @@ function App() {
           <Route index element={<Home />} />
           <Route path='/search' element={<SearchPage />} />
           <Route path='item/:id' element={<Listing />} />
-
           <Route path='/' element={data.user ? <Outlet /> : <Navigate to="/login" />}>
             <Route path="/make-listing" element={<MakeAListing />} />
             <Route path='/profile' element={<Profile />} />
@@ -36,7 +35,6 @@ function App() {
           <Route path="/sign-up" element={<SignUp />} />
         </Route>
       </Routes>
-
     </BrowserRouter>
   )
 }

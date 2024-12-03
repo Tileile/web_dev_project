@@ -1,16 +1,16 @@
-import { useState } from "react";
-import { useEffect } from "react";
-import { useParams } from "react-router-dom"
-import MockItemData from "../../MockItemData.ts"
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { Item } from "../../types.ts";
-
+import { useAuthContext } from "../../hooks/useAuthContext.tsx";
 
 const Listing: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
-
+    const [listing, setListing] = useState<Item>();
+    const [showContactSeller, setShowContactSeller] = useState(false);
+    const [message, setMessage] = useState<string | undefined>();
+    const { data } = useAuthContext();
+    const navigate = useNavigate();
     const { id } = useParams();
-    const [listing, setListing] = useState<Item>()
-
 
     useEffect(() => {
         const fetchListing = async () => {
@@ -25,10 +25,10 @@ const Listing: React.FC = () => {
                 console.error("Failed to fetch listing:", error);
             }
         };
-    
+
         fetchListing();
     }, [id]);
-    
+
     const nextImage = () => {
         setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex + 1) % listing.images.length : prevIndex));
     };
@@ -37,8 +37,48 @@ const Listing: React.FC = () => {
         setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex - 1 + listing.images.length) % listing.images.length : prevIndex));
     };
 
+    const handleContactSeller = async (username: string | undefined) => {
+        if (!username) {
+            navigate('/login');
+            return;
+        }
+        if (!message) {
+            console.error('Message is required');
+            return;
+        }
+        if (!listing) {
+            console.error('Listing not found');
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/messages/startChat', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: listing.title,
+                    related_item: listing._id,
+                    receiver: listing.seller_name,
+                    message,
+                }),
+            });
+
+            const data = await res.json();
+            console.log(data);
+            if (res.ok) {
+                setMessage(undefined);
+                navigate(`/profile`);
+            } else {
+                console.error('Failed to create chatroom');
+            }
+        } catch (error) {
+            console.error('Error creating chatroom:', error);
+        }
+    };
+
     return (
-        <div className="container mx-auto p-5 mt-10 mb-10 justify-center max-w-fit max-h-fit bg-main-bg rounded-2xl">
+        <div className="mx-auto p-5 mt-10 mb-10 justify-center max-w-fit bg-main-bg rounded-2xl">
             {listing && (
                 <div className="relative">
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
@@ -51,9 +91,9 @@ const Listing: React.FC = () => {
                         </button>
 
                         <img
-                            src={`/${listing.images[currentIndex]}`}  
+                            src={`/${listing.images[currentIndex]}`}
                             alt={listing.title}
-                            className=" object-contain object-center cursor-pointer mx-auto"
+                            className="object-contain object-center cursor-pointer mx-auto"
                         />
 
                         <button
@@ -69,8 +109,8 @@ const Listing: React.FC = () => {
                             <div
                                 key={index}
                                 onClick={() => setCurrentIndex(index)}
-                                className={`w-3 h-3 rounded-full ${index === currentIndex ? "bg-blue-500" : "bg-gray-300"}`}>
-                            </div>
+                                className={`w-3 h-3 rounded-full ${index === currentIndex ? "bg-blue-500" : "bg-gray-300"}`}
+                            ></div>
                         ))}
                     </div>
 
@@ -78,20 +118,54 @@ const Listing: React.FC = () => {
                         <div className="max-w-[400px] listings-start break-words">
                             <p>{listing?.description}</p>
                         </div>
-                        <div className="max-w-fit flex flex-col listings-start ">
+                        <div className="max-w-fit flex flex-col listings-start">
                             <p><strong>Price:</strong> {listing.price}</p>
                             <p><strong>Listing Type:</strong> sell</p>
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
-                            <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
-                            <button className="mt-1 p-2 bg-light-green rounded-2xl w-32 text-nowrap">Contact seller</button>
+                            {data.user && (
+                                <>
+                                    <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
+                                    <button
+                                        className="mt-1 p-2 bg-light-green rounded-2xl w-32 text-nowrap"
+                                        onClick={() => setShowContactSeller(true)}
+                                    >
+                                        Contact seller
+                                    </button>
+                                </>
+                            )}
                         </div>
                     </section>
+
+                    <div className={`fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 ${showContactSeller ? 'visible' : 'hidden'}`}>
+                        <div className="bg-white p-6 rounded-lg shadow-lg w-96">
+                            <h2 className="text-xl font-bold mb-4">Contact Seller</h2>
+                            <textarea
+                                className="w-full p-2 border border-gray-300 rounded mb-4"
+                                rows={4}
+                                onChange={(e) => setMessage(e.target.value)}
+                                placeholder="Type your message here..."
+                            ></textarea>
+                            <div className="flex justify-end space-x-2">
+                                <button
+                                    className="px-4 py-2 bg-gray-300 rounded"
+                                    onClick={() => setShowContactSeller(false)}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    className="px-4 py-2 bg-light-green text-white hover:bg-dark-green rounded disabled:opacity-50"
+                                    onClick={() => handleContactSeller(data.user?.username)}
+                                    disabled={!message}
+                                >
+                                    Send
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
-
-
     );
 };
 
-export default Listing
+export default Listing;
