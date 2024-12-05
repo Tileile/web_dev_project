@@ -2,11 +2,9 @@ import { FormEvent, useEffect, useReducer, useState } from "react"
 import { useParams } from "react-router-dom"
 import TagSelector from "../TagSelector";
 import InputField from "./EditListingForm";
-import ImageUploader from "../imageUploader";
+import ImageUploader from "../ImageUploader";
 import { Item } from "../../types";
-
-
-
+import { useAuthContext } from "../../hooks/useAuthContext";
 
 // {
 //   "seller_name": "pekka",
@@ -32,7 +30,6 @@ import { Item } from "../../types";
 
 interface Payload {
   title: string;
-  listingType: string;
   price: number;
   description: string;
   location: string;
@@ -58,24 +55,6 @@ type SubCategory = {
 
 type State = Payload;
 
-/*
-type State = {
-  title: string;
-  listingType: string;
-  price: number;
-  description: string;
-  location: string;
-  tags: string[];
-  condition: string;
-  mainCategory: string;
-  subCategory1: string;
-  subCategory2: string;
-  images: { id: string; src: string }[];
-  imageFiles?: File[];
-  error?: string;
-
-};
-*/
 type Action =
   | { field: string; type: 'SET_FIELD'; payload: string | number | string[] }
   | { type: 'SET_IMAGE'; payload: { id: string; src: string; file: File} }
@@ -114,7 +93,6 @@ const reducer = (state: State, action: Action): State => {
 const initialState: State = {
   title: '',
   price: 0,
-  listingType: '',
   description: '',
   location: '',
   tags: [],
@@ -134,6 +112,7 @@ function EditListing() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const allOptions = ['Mountain Bike', 'Cycling', 'Sports', 'Fitness', 'Adventure'];
+  const { data } = useAuthContext();
 
   useEffect(() => {
     const fetchListing = async () => {
@@ -149,7 +128,16 @@ function EditListing() {
           throw new Error("Failed to fetch job");
         }
         const data = await res.json();
-        console.log(data);
+        console.log("Data", data);
+
+        const baseURL = 'http://localhost:4000'; // HUom, tämä toimii vain kehitysvaiheessa. Jos joku haluaa korjata järkevämmäksi, niin olkaa hyvä.
+        const formattedImages = data.images.map((img: string, index: number) => ({
+          id: `img-${index}`,
+          src: img.startsWith('http') ? img : `${baseURL}/${img}`,
+          file: null,
+      }));
+
+      console.log("Formatted images", formattedImages)
         
         
         dispatch({
@@ -157,7 +145,6 @@ function EditListing() {
           payload: {
             title: data.title,
             price: data.price,
-            listingType: data.type,
             description: data.description,
             location: data.region,
             tags: [...data.tags],
@@ -165,7 +152,7 @@ function EditListing() {
             mainCategory: data.mainCategory,
             subCategory1: data.subCategory1,
             subCategory2: data.subCategory2,
-            images: [],
+            images: formattedImages,
           },
         });
         
@@ -202,31 +189,62 @@ function EditListing() {
     fetchCategories();
 }, []);
 
-  const submitForm = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const listing = {
-      title: state.title,
-      type: state.listingType,
-      description: state.description,
-      location: state.location,
-      price: Number(state.price),
-    };
-    const res = await fetch(`profile/items/${id} `, {
-      method: "UPDATE",
-      body: JSON.stringify(listing),
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: 'Bearer ' + localStorage.getItem('token')
-      },
-    })
-    const json = await res.json();
-    if (!res.ok) {
-      console.log(`Error: ${res.status}`);
-    }
-    if (res.ok) {
-      console.log(json)
+const editListing = async (editedListing: any) => {
+  const formData = new FormData();
+  console.log("Images state", state.imageFiles || state.images);
+  if (state.images.length > 0 && state.imageFiles) {
+      state.imageFiles.forEach((image) => {
+          formData.append('images', image as Blob)
+      });
+  }
+  formData.append('metadata', JSON.stringify({
+      city: data.user?.city,
+      region: data.user?.region,
+      mainCategory: editedListing.mainCategory,
+      subCategory1: editedListing.subCategory1,
+      subCategory2: editedListing.subCategory2,
+      title: editedListing.title,
+      description: editedListing.description,
+      price: editedListing.price,
+      condition: editedListing.condition,
+      tags: editedListing.tags,
+  }))
+  console.log("Formdatan metadata", formData.get('metadata'));
+  console.log("Formdatan imaget", formData.get('images'));
+  try {
+      const response = await fetch(`/api/item/${id}`, {
+        method: "PUT",
+        headers: {Authorization: 'Bearer ' + localStorage.getItem('token')},
+        body: formData,
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        console.log("Listing edited", result);
+      } else {
+        console.error("Failed to edit listing", response);
+      }
+    } catch (error) {
+      console.error("Failed to edit listing", error);
     }
   };
+  
+
+const submitForm = async (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const editedListing = {
+    title: state.title,
+    price: Number(state.price),
+    description: state.description,
+    tags: state.tags,
+    condition: state.condition,
+    mainCategory: state.mainCategory,
+    subCategory1: state.subCategory1,
+    subCategory2: state.subCategory2,
+  };
+
+  editListing(editedListing);
+}
 
   const handleTagSelection = (tag: string) => {
     const updatedTags = state.tags.includes(tag)
@@ -275,11 +293,16 @@ function EditListing() {
     { name: "subCategory2", type: "select", label: "Subcategory 2" },
   ];
 
+  const testImages = [
+    { id: '1', src: 'https://via.placeholder.com/150' },
+    { id: '2', src: 'http://localhost:4000/uploads/1733409110496-editointikuva.png' },
+  ];
+
   return (
     <div className="h-full items-center justify-center flex flex-col mb-16 mt-16">
       <div className="w-3/4 flex flex-col md:flex-row justify-center items-center">
 
-        <ImageUploader images={state.images} onImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />
+        <ImageUploader images={state.images} handleImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />
         <InputField
           fields={inputFields}
           state={state}
