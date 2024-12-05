@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
+const ItemService = require('./services/itemService');
 
 /*
 // id is added when user is added to the database with the header "_id"
@@ -94,10 +95,12 @@ async function fetchUserInfo(username) {
 }
 
 async function deleteUser(username) {
+    const userId = await getUserID(username);
     try {
         await User.deleteOne
             ({ username: username })
             .exec();
+        await ItemService.deleteItemsByUser(userId);
             return { success: true, message: 'User deleted successfully' };
     } catch (error) {
         console.error('Error deleting user', error);
