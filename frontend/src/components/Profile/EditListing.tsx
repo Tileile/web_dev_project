@@ -5,28 +5,9 @@ import InputField from "./EditListingForm";
 import ImageUploader from "../ImageUploader";
 import { Item } from "../../types";
 import { useAuthContext } from "../../hooks/useAuthContext";
+import { useFetchCategories } from "../../hooks/useFetchCategories";
+import { useFetchListing } from "../../hooks/useFetchListing";
 
-// {
-//   "seller_name": "pekka",
-//   "seller_id": "m2fp3m32m",
-//   "title": "Brand New Mountain Bike",
-//   "description": "A high-quality mountain bike suitable for all terrains. 27.5-inch wheels, front suspension, and a lightweight aluminum frame.",
-//   "price": 450.00,
-//   "city": "Espoo",
-//   "region": "Uusimaa",
-//   "condition": "new",
-//   "mainCategory":"Sporting Goods",
-//   "subCategory1": "Athletics",
-//   "subCategory2": "American Football",
-//   "images": [
-//       "no.img"
-//   ],
-//   "tags": [
-//       "mountain bike",
-//       "cycling",
-//       "sports"
-//   ]
-// }
 
 interface Payload {
   title: string;
@@ -41,16 +22,6 @@ interface Payload {
   images: { id: string; src: string }[];
   imageFiles?: File[];
   error?: string;
-}
-
-type Category = {
-  name: string;
-  subcategories: SubCategory[];
-}
-
-type SubCategory = {
-  name: string;
-  subcategories: SubCategory[];
 }
 
 type State = Payload;
@@ -109,86 +80,25 @@ const initialState: State = {
 function EditListing() {
   const { id } = useParams()
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [categories, setCategories] = useState<Category[]>([]);
+ //  const [categories, setCategories] = useState<Category[]>([]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const allOptions = ['Mountain Bike', 'Cycling', 'Sports', 'Fitness', 'Adventure'];
   const { data } = useAuthContext();
+  const { categories, error: categoriesError, isLoading } = useFetchCategories();
+  const { loading: isListingLoading, error: listingError } = useFetchListing(id, dispatch);
 
   useEffect(() => {
-    const fetchListing = async () => {
-      try {
-        console.log("Fetching data");
-        const res = await fetch(`/api/item/${id}`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-        if (!res.ok) {
-          throw new Error("Failed to fetch job");
-        }
-        const data = await res.json();
-        console.log("Data", data);
+    if (categoriesError) {
+      dispatch({ type: 'SET_ERROR', payload: categoriesError });
+    } else if (listingError) {
+      dispatch({ type: 'SET_ERROR', payload: listingError });
+    } else {
+      dispatch({ type: 'RESET_ERROR', payload: '' });
+    }
+  }, [categoriesError, listingError]);
 
-        const baseURL = 'http://localhost:4000'; // HUom, tämä toimii vain kehitysvaiheessa. Jos joku haluaa korjata järkevämmäksi, niin olkaa hyvä.
-        const formattedImages = data.images.map((img: string, index: number) => ({
-          id: `img-${index}`,
-          src: img.startsWith('http') ? img : `${baseURL}/${img}`,
-          file: null,
-      }));
-
-      console.log("Formatted images", formattedImages)
-        
-        
-        dispatch({
-          type: 'SET_INITIAL_STATE',
-          payload: {
-            title: data.title,
-            price: data.price,
-            description: data.description,
-            location: data.region,
-            tags: [...data.tags],
-            condition: data.condition,
-            mainCategory: data.mainCategory,
-            subCategory1: data.subCategory1,
-            subCategory2: data.subCategory2,
-            images: formattedImages,
-          },
-        });
-        
-      } catch (error) {
-        console.log("Error fetching data", error);
-      }
-      
-    };
-    fetchListing();
-  }, [id]);
-
-  useEffect(() => {
-    const fetchCategories = async () => {
-        try {
-            const response = await fetch("/api/categories");
-            console.log("Response", response);
-
-            if (response.ok) {
-                const data= await response.json();
-                const sanitizedData = data.map((category: any) => ({
-                    name: category.name,
-                    subcategories: category.subcategories,
-                }));
-                setCategories(sanitizedData as Category[]);
-            } else {
-                console.error("Error fetching categories", response);
-            }
-            
-            } catch (error) {
-            console.error('Error fetching categories', error);
-            }
-       };
-
-    fetchCategories();
-}, []);
-
+  if (state.error) return <div>Error: {state.error}</div>;
+ 
 const editListing = async (editedListing: any) => {
   const formData = new FormData();
   console.log("Images state", state.imageFiles || state.images);
