@@ -37,6 +37,7 @@ const SearchPage = () => {
             try {
                 const params = searchParams;
                 params.delete("grid");
+                params.set("limit", itemsPerPage.toString());
 
                 const res = await fetch(`/api/search?` + params);
 
