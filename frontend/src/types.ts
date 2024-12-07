@@ -16,7 +16,7 @@ export interface Item {
     tags: string[];
     createdAt: string;
     updatedAt: string;
-
+    condition: string;
 }
 
 export interface User {
