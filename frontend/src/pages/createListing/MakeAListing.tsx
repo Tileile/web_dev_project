@@ -2,6 +2,7 @@ import React, { useState, useEffect, useReducer } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../hooks/useAuthContext';
 import { Item } from '../../types';
+import { useFetchCategories } from '../../hooks/useFetchCategories';
 
 // Eli title, description, price, category, condition, image, tags
 
@@ -19,6 +20,7 @@ interface Listing {
     tags: string[];
 }
 
+/*
 type Category = {
     name: string;
     subcategories: SubCategory[];
@@ -28,7 +30,7 @@ type SubCategory = {
     name: string;
     subcategories: SubCategory[];
 }
-
+*/
 type State = {
     title: string;
     description: string;
@@ -99,18 +101,19 @@ export default function MakeAListing() {
     const navigate = useNavigate();
 
     const [state, dispatchEvent] = useReducer(reducer, initialState);
-
     const { data } = useAuthContext();
-
+    const { categories, error: categoriesErrro, isLoading } = useFetchCategories();
+/*
     const [categories, setCategories] = useState<Category[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<string>('');
     const [selectedSubCategory, setSelectedSubCategory] = useState<string>('');
     const [selectedSubCategory2, setSelectedSubCategory2] = useState<string>('');
-
+*/
     const [isSubmitted, setIsSubmitted] = useState(false);
     
 
     // Hakee kategoriat sivun latauksen yhteydessä
+    /*
     useEffect(() => {
         const fetchCategories = async () => {
             try {
@@ -135,7 +138,7 @@ export default function MakeAListing() {
     
         fetchCategories();
     }, []);
-
+*/
 
     // Allaoleva sitä varten, että submit-nappiin voi tehdä jotain disablea, jos ei ole ok formi
     useEffect(() => {
@@ -143,12 +146,12 @@ export default function MakeAListing() {
         const formValid = !!(
             state.title &&
             state.price &&
-            selectedCategory &&
+            state.mainCategory &&
             state.condition
         );
         if (state.formValid !== formValid) {
             dispatchEvent({ type: 'SET_VALIDATION', formValid });
-        }}, [state.title, state.price, selectedCategory, state.condition, state.formValid]);
+        }}, [state.title, state.price, state.mainCategory, state.condition, state.formValid]);
 
 
     
