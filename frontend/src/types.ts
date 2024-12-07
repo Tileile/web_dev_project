@@ -1,3 +1,5 @@
+import { Socket } from "socket.io-client";
+
 export interface Item {
     _id: number;
     seller_id: string;
@@ -40,4 +42,29 @@ export interface Category {
 export interface Location {
     name: string;
     cities: string[];
+}
+
+// Message types used in messages.tsx
+export interface ChatMessage {
+    sender: string;
+    receiver: string;
+    related_item: string;
+    message: string;
+    time_created: Date;
+}
+
+export interface ChatRoom {
+    _id: string;
+    title: string;
+    related_item: string;
+    participants: string[];
+    messages: ChatMessage[];
+}
+
+export interface State {
+    user: string;
+    messages: ChatMessage[];
+    chatRooms: ChatRoom[];
+    selectedRoom: ChatRoom | null;
+    socket: Socket | null;
 }
