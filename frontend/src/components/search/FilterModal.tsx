@@ -70,15 +70,15 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
                 <select value={searchParams.get("category") || ""} onChange={handleCategoryChange}>
                     <option value="" defaultChecked>All categories</option>
                     {categories.map((category, i) => (
-                        <option key={i} value={category._id}>{category.name}</option>
+                        <option key={i} value={category.name}>{category.name}</option>
                     ))}
                 </select>
                 {searchParams.get("category") && <>
                     <h2>Subcategory</h2>
                     <select value={searchParams.get("subCategory1") || ""} onChange={handleSubcategoryChange}>
-                        <option>All subcategories</option>
-                        {categories.find((c) => c._id == searchParams.get("category"))?.subcategories.map((category, i) => (
-                            <option key={i} value={category._id}>{category.name}</option>
+                        <option value="">All subcategories</option>
+                        {categories.find((c) => c.name == searchParams.get("category"))?.subcategories.map((category, i) => (
+                            <option key={i} value={category.name}>{category.name}</option>
                         ))}
                     </select>
                 </>}
