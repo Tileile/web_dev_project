@@ -114,7 +114,7 @@ const SearchPage = () => {
                 <div className="flex pt-2 md:pt-0">
                     <button className="bg-white rounded-2xl px-3" onClick={() => setModalOpen(true)}>Filters</button>
 
-                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)}>
+                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)} value={searchParams.get("sortBy") + "-" + searchParams.get("sortOrder")}>
                         <option value="createdAt-desc">Newest</option>
                         <option value="createdAt-asc">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
