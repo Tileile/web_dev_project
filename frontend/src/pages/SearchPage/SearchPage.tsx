@@ -121,10 +121,8 @@ const SearchPage = () => {
                         <option value="price-desc">Price: High to Low</option>
                         <option value="views-asc">Views: Low to High</option>
                         <option value="views-desc">Views: High to Low</option>
-                        <option value="rating-asc">Rating: Low to High</option>
-                        <option value="rating-desc">Rating: High to Low</option>
-                        {/* <option value="title-a">Title: A to Z</option>
-                        <option value="title-z">Title: Z to A</option> */}
+                        <option value="title-asc">Title: A to Z</option>
+                        <option value="title-desc">Title: Z to A</option>
                     </select>
 
                     <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(false)}>
