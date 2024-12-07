@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Category } from "../../types";
+import { Category, Location } from "../../types";
 import { useSearchParams } from "react-router-dom";
 
 interface ModalProps {
@@ -11,6 +11,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const modalRef = useRef<HTMLDialogElement>(null);
     const [categories, setCategories] = useState<Category[]>([]);
+    const [locations, setLocations] = useState<Location[]>([]);
 
     useEffect(() => {
         (async () => {
@@ -18,6 +19,18 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
                 const res = await fetch("/api/categories");
                 const data = await res.json();
                 setCategories(data);
+            } catch (e) {
+                console.error(e);
+            }
+        })();
+    }, []);
+
+    useEffect(() => {
+        (async () => {
+            try {
+                const res = await fetch("/api/locations");
+                const data = await res.json();
+                setLocations(data);
             } catch (e) {
                 console.error(e);
             }
@@ -60,6 +73,30 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         setSearchParams(searchParams);
     }
 
+    const handleRegionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = e.target.value;
+        if (value) {
+            searchParams.set("region", value);
+            searchParams.delete("city");
+        } else {
+            searchParams.delete("region");
+            searchParams.delete("city");
+        }
+
+        setSearchParams(searchParams);
+    }
+
+    const handleCityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = e.target.value;
+        if (value) {
+            searchParams.set("city", value);
+        } else {
+            searchParams.delete("city");
+        }
+
+        setSearchParams(searchParams);
+    }
+
     return (
         <dialog ref={modalRef} className="container max-w-screen-md rounded-xl p-5 backdrop:bg-black/50">
             <h1 className="inline-block text-2xl">Search filters</h1>
@@ -79,6 +116,25 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
                         <option value="">All subcategories</option>
                         {categories.find((c) => c.name == searchParams.get("category"))?.subcategories.map((category, i) => (
                             <option key={i} value={category.name}>{category.name}</option>
+                        ))}
+                    </select>
+                </>}
+            </div>
+
+            <div>
+                <h2>Region</h2>
+                <select value={searchParams.get("region") || ""} onChange={handleRegionChange}>
+                    <option value="">All regions</option>
+                    {locations.map((location, i) => (
+                        <option key={i} value={location.name}>{location.name}</option>
+                    ))}
+                </select>
+                {searchParams.get("region") && <>
+                    <h2>City</h2>
+                    <select value={searchParams.get("city") || ""} onChange={handleCityChange}>
+                        <option value="">All cities</option>
+                        {locations.find((c) => c.name == searchParams.get("region"))?.cities.map((location, i) => (
+                            <option key={i} value={location}>{location}</option>
                         ))}
                     </select>
                 </>}

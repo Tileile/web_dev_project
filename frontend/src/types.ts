@@ -36,3 +36,8 @@ export interface Category {
     name: string;
     subcategories: Category[];
 }
+
+export interface Location {
+    name: string;
+    cities: string[];
+}
