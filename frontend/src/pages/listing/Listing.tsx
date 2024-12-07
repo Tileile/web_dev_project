@@ -118,10 +118,11 @@ const Listing: React.FC = () => {
                         <div className="max-w-[400px] listings-start break-words">
                             <p>{listing?.description}</p>
                         </div>
-                        <div className="max-w-fit flex flex-col listings-start">
-                            <p><strong>Price:</strong> {listing.price}</p>
-                            <p><strong>Listing Type:</strong> sell</p>
+                        <div className="max-w-fit flex flex-col listings-start leading-10">
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
+                            <p><strong>Condition:</strong> {listing.condition}</p>
+                            <p><strong>Price:</strong> {listing.price}</p>
+                            <p><strong>Location:</strong> {listing.city}, {listing.region}</p>
                             {data.user && (
                                 <>
                                     <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
