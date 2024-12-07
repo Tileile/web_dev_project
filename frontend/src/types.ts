@@ -1,6 +1,6 @@
 export interface Item {
     _id: number;
-    seller_id: string; 
+    seller_id: string;
     seller_name: string;
     title: string;
     description: string;
@@ -12,7 +12,7 @@ export interface Item {
     subCategory2: string;
     images: string[];
     tags: string[];
-    createdAt: string; 
+    createdAt: string;
     updatedAt: string;
 
 }
@@ -29,4 +29,10 @@ export interface User {
 
 export interface ApiError {
     error: string;
+}
+
+export interface Category {
+    _id: string;
+    name: string;
+    subcategories: Category[];
 }

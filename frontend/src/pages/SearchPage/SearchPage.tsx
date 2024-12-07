@@ -10,7 +10,6 @@ import FilterModal from "../../components/search/FilterModal";
 
 const SearchPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
-    const [sort, setSort] = useState(searchParams.get("sort") || "createdAt-desc");
     const [gridView, setGridView] = useState(searchParams.get("grid") === "1" || false);
 
     const [items, setItems] = useState<Item[]>([]);
@@ -36,9 +35,10 @@ const SearchPage = () => {
         setError(null);
         (async () => {
             try {
-                const [sortBy, sortOrder] = sort.split("-");
+                const params = searchParams;
+                params.delete("grid");
 
-                const res = await fetch(`/api/search?query=${searchQuery}&sortOrder=${sortOrder}&sortBy=${sortBy}&limit=${itemsPerPage}&page=${currentPage}`);
+                const res = await fetch(`/api/search?` + params);
 
                 if (res.ok) {
                     const data = await res.json();
@@ -62,7 +62,7 @@ const SearchPage = () => {
                 setLoading(false);
             }
         })();
-    }, [searchQuery, sort, currentPage]);
+    }, [searchParams]);
 
     let content;
 
@@ -92,9 +92,11 @@ const SearchPage = () => {
     }
 
     const updateSort = (newSort: string) => {
-        searchParams.set("sort", newSort);
+        const [sortBy, sortOrder] = newSort.split("-");
+
+        searchParams.set("sortBy", sortBy);
+        searchParams.set("sortOrder", sortOrder);
         setSearchParams(searchParams);
-        setSort(newSort);
     }
 
     const updateGridMode = (grid: boolean) => {
