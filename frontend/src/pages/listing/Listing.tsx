@@ -91,7 +91,7 @@ const Listing: React.FC = () => {
                             >
                                 {listing.mainCategory}
                             </span>
-                            {listing.subCategory2 &&
+                            {listing.subCategory1 &&
                                 <>
                                     <span className="text-black"> / </span>
                                     <span
