@@ -84,11 +84,20 @@ const Listing: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto p-5 mt-10 mb-10 justify-center max-w-fit bg-main-bg rounded-2xl">
+        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg rounded-2xl">
+            {/* Listing */}
             {listing && (
                 <div className="relative">
+                    {/* Breadcrumbs */}
+
+                    <span>
+                        {listing.mainCategory}
+                        {listing.subCategory1 && ` / ${listing.subCategory1}`}
+                        {listing.subCategory2 && ` / ${listing.subCategory2}`}
+                    </span>
+
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
-                    <section className="relative flex h-full w-full shadow">
+                    <section className="relative flex h-full w-full min-h-[300px] md:min-w-[400px] shadow">
                         <button
                             onClick={prevImage}
                             className="absolute left-0 max-w-max max-h-max top-1/2 transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:left-10 hidden sm:block justify-center"
@@ -99,7 +108,7 @@ const Listing: React.FC = () => {
                         <img
                             src={`/${listing.images[currentIndex]}`}
                             alt={listing.title}
-                            className="object-contain object-center cursor-pointer mx-auto"
+                            className="object-contain object-center cursor-pointer mx-auto max-w-full sm:max-w-[720px]"
                         />
 
                         <button
@@ -110,7 +119,7 @@ const Listing: React.FC = () => {
                         </button>
                     </section>
 
-                    <div className="flex justify-center space-x-2 mt-4">
+                    <div className="flex justify-center space-x-2 mt-4 ">
                         {listing.images.map((_, index) => (
                             <div
                                 key={index}
@@ -120,14 +129,27 @@ const Listing: React.FC = () => {
                         ))}
                     </div>
 
-                    <section className="flex flex-col md:flex-row justify-center w-full gap-4 mt-5">
-                        <div className="max-w-[400px] listings-start break-words">
+                    {/* Tags */}
+                    <section className="flex flex-wrap gap-2 mt-5">
+                        {listing?.tags?.map((tag, index) => (
+                            <span key={index} className="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm">
+                                {tag}
+                            </span>
+                        ))}
+                    </section>
+
+                    <section className="flex flex-col md:flex-row w-full gap-4 mt-5 ">
+                        {/* Description */}
+                        <div className="max-w-[400px] listings-start break-words right-0">
                             <p>{listing?.description}</p>
                         </div>
-                        <div className="max-w-fit flex flex-col listings-start">
-                            <p><strong>Price:</strong> {listing.price}</p>
-                            <p><strong>Listing Type:</strong> sell</p>
+
+                        {/* Seller info */}
+                        <div className="max-w-fit flex flex-col listings-start left-0 leading-10">
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
+                            <p><strong>Condition:</strong> {listing.condition}</p>
+                            <p><strong>Price:</strong> {listing.price}</p>
+                            <p><strong>Location:</strong> {listing.city}, {listing.region}</p>
                             {data.user && (
                                 <>
                                     <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
@@ -142,6 +164,7 @@ const Listing: React.FC = () => {
                         </div>
                     </section>
 
+                    {/* Contact Seller dialog box */}
                     <div className={`fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 ${showContactSeller ? 'visible' : 'hidden'}`}>
                         <div className="bg-white p-6 rounded-lg shadow-lg w-96">
                             <h2 className="text-xl font-bold mb-4">Contact Seller</h2>

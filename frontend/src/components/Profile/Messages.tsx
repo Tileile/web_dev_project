@@ -2,31 +2,8 @@ import { useState, useEffect, useReducer, useRef } from 'react';
 import { Socket } from 'socket.io-client';
 import { useAuthContext } from '../../hooks/useAuthContext';
 import { useNotification } from '../../hooks/useNotification';
+import { ChatMessage, ChatRoom, State } from '../../types';
 
-// Define Types
-interface ChatMessage {
-    sender: string;
-    receiver: string;
-    related_item: string;
-    message: string;
-    time_created: Date;
-}
-
-interface ChatRoom {
-    _id: string;
-    title: string;
-    related_item: string;
-    participants: string[];
-    messages: ChatMessage[];
-}
-
-interface State {
-    user: string;
-    messages: ChatMessage[];
-    chatRooms: ChatRoom[];
-    selectedRoom: ChatRoom | null;
-    socket: Socket | null;
-}
 
 const initialState: State = {
     user: '',
@@ -147,7 +124,7 @@ function Messages() {
     const joinRoom = (roomId: string) => {
         const room = state.chatRooms.find((r) => r._id === roomId);
         if (room && socket) {
-            socket.emit('joinRoom', {roomId, username: localUser?.username});
+            socket.emit('joinRoom', { roomId, username: localUser?.username });
             fetchRoomMessages(roomId);
             dispatch({ type: 'SET_SELECTED_ROOM', payload: room });
             setShowChatRooms(false); // Close chatrooms list on mobile
@@ -193,99 +170,99 @@ function Messages() {
     }, [state.messages, state.selectedRoom]);
 
     return (
-        <div className="flex flex-col md:flex-row h-screen relative z-10 bg-white mb-24">
+        <div className="flex flex-col md:flex-row h-screen max-h-[800px] relative z-10 bg-white mb-24">
             {/* Chatrooms List (Sidebar) */}
             <div
-            className={`absolute md:static md:w-1/4 border-r border-gray-300 p-4 bg-gray-100 h-full transform ${showChatRooms ? 'translate-x-0' : '-translate-x-full'
-                } transition-transform duration-300 md:translate-x-0 z-20`}
-            aria-label="Chatrooms List"
+                className={`absolute md:static md:w-1/4 w-1/2 max-w-[300px] h-full border-r border-gray-300 p-4 bg-gray-100 transform ${showChatRooms ? 'left-0' : '-left-full md:left-0'
+                    } transition-all duration-300 z-20`}
+                aria-label="Chatrooms List"
             >
-            <button
-                className="md:hidden bg-blue-500 text-white p-2 rounded mb-4"
-                onClick={() => setShowChatRooms(false)}
-                aria-label="Close Chatrooms List"
-            >
-                Close
-            </button>
-            <h3 className="text-lg font-bold mb-4">Chat Rooms</h3>
-            <ul className="space-y-2">
-                {chatRoomList}
-            </ul>
+                <button
+                    className="md:hidden bg-blue-500 text-white p-2 rounded mb-4"
+                    onClick={() => setShowChatRooms(false)}
+                    aria-label="Close Chatrooms List"
+                >
+                    Close
+                </button>
+                <h3 className="text-lg font-bold mb-4">Chat Rooms</h3>
+                <ul className="space-y-2">
+                    {chatRoomList}
+                </ul>
             </div>
 
             {/* Messages Section */}
             <div className="flex-1 flex flex-col p-4 md:p-6" aria-label="Messages Section">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">
-                {state.selectedRoom?.title || 'Chat Messages'}
-                </h3>
-                <div className="flex flex-col md:flex-row space-y-2 md:space-x-2 md:space-y-0">
-                {/* Close Room Button */}
-                {state.selectedRoom && (
-                    <button
-                    onClick={() => dispatch({ type: 'SET_SELECTED_ROOM', payload: null })}
-                    className="bg-red-500 text-white p-2 rounded hover:bg-red-600 w-full md:w-auto whitespace-nowrap"
-                    aria-label="Close Room"
-                    >
-                    Close Room
-                    </button>
-                )}
-                {/* Chat Rooms Toggle Button (Mobile) */}
-                <button
-                    className="md:hidden bg-blue-500 text-white p-2 rounded w-full md:w-auto whitespace-nowrap"
-                    onClick={() => setShowChatRooms(true)}
-                    aria-label="Open Chatrooms List"
-                >
-                    Chat Rooms
-                </button>
+                {/* Header */}
+                <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold">
+                        {state.selectedRoom?.title || 'Chat Messages'}
+                    </h3>
+                    <div className="flex flex-col md:flex-row space-y-2 md:space-x-2 md:space-y-0">
+                        {/* Close Room Button */}
+                        {state.selectedRoom && (
+                            <button
+                                onClick={() => dispatch({ type: 'SET_SELECTED_ROOM', payload: null })}
+                                className="bg-red-500 text-white p-2 rounded hover:bg-red-600 w-full md:w-auto whitespace-nowrap"
+                                aria-label="Close Room"
+                            >
+                                Close Room
+                            </button>
+                        )}
+                        {/* Chat Rooms Toggle Button (Mobile) */}
+                        <button
+                            className="md:hidden bg-blue-500 text-white p-2 rounded w-full md:w-auto whitespace-nowrap"
+                            onClick={() => setShowChatRooms(true)}
+                            aria-label="Open Chatrooms List"
+                        >
+                            Chat Rooms
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            {/* Messages List (Scrollable) */}
-            <div className="flex-1 overflow-y-auto bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)] flex-col place-content-end"
-            ref={messagesEndRef} aria-label="Messages List">
-                {/* Loading Spinner */}
-                {loading && (
-                <div className="flex justify-center" aria-label="Loading">
-                    <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+                {/* Messages List (Scrollable) */}
+                <div className="flex-1 overflow-y-auto bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)] flex-col place-content-end"
+                    ref={messagesEndRef} aria-label="Messages List">
+                    {/* Loading Spinner */}
+                    {loading && (
+                        <div className="flex justify-center" aria-label="Loading">
+                            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+                        </div>
+                    )}
+
+                    {/* Messages List */}
+                    {!loading && (
+                        <ul className="space-y-2">
+                            {state.messages.map((msg, i) => (
+                                <li key={i} className="p-2 border-b" aria-label={`Message from ${msg.sender}`}>
+                                    <span><strong>{msg.sender}</strong>: {msg.message}</span>
+                                    <span className="block text-xs text-gray-500">{new Date(msg.time_created).toLocaleString()}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
-                )}
 
-                {/* Messages List */}
-                {!loading && (
-                <ul className="space-y-2">
-                    {state.messages.map((msg, i) => (
-                    <li key={i} className="p-2 border-b" aria-label={`Message from ${msg.sender}`}>
-                        <span><strong>{msg.sender}</strong>: {msg.message}</span>
-                        <span className="block text-xs text-gray-500">{new Date(msg.time_created).toLocaleString()}</span>
-                    </li>
-                    ))}
-                </ul>   
-                )}
-            </div>
-
-            {/* Input Section (Fixed at Bottom) */}
-            <div className="mt-4 pt-4 bg-white" aria-label="Message Input Section">
-                <div className="flex flex-col">
-                <input
-                    type="text"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Type a message"
-                    className="border p-2 w-full rounded"
-                    aria-label="Type a message"
-                />
-                <button
-                    onClick={sendMessage}
-                    disabled={!message.trim() || !state.selectedRoom}
-                    aria-label='Send message'
-                    className="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:opacity-50"
-                >
-                    Send
-                </button>
+                {/* Input Section (Fixed at Bottom) */}
+                <div className="mt-4 pt-4 bg-white" aria-label="Message Input Section">
+                    <div className="flex flex-col">
+                        <input
+                            type="text"
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
+                            placeholder="Type a message"
+                            className="border p-2 w-full rounded"
+                            aria-label="Type a message"
+                        />
+                        <button
+                            onClick={sendMessage}
+                            disabled={!message.trim() || !state.selectedRoom}
+                            aria-label='Send message'
+                            className="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:opacity-50"
+                        >
+                            Send
+                        </button>
+                    </div>
                 </div>
-            </div>
             </div>
         </div>
     );

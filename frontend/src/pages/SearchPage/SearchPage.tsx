@@ -6,10 +6,10 @@ import FeaturedItem from "../../components/FeaturedItem";
 import SearchBox from "../../components/search/SearchBox";
 import SearchPager from "../../components/search/SearchPager";
 import { Item } from "../../types";
+import FilterModal from "../../components/search/FilterModal";
 
 const SearchPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
-    const [sort, setSort] = useState(searchParams.get("sort") || "createdAt-desc");
     const [gridView, setGridView] = useState(searchParams.get("grid") === "1" || false);
 
     const [items, setItems] = useState<Item[]>([]);
@@ -35,9 +35,11 @@ const SearchPage = () => {
         setError(null);
         (async () => {
             try {
-                const [sortBy, sortOrder] = sort.split("-");
+                const params = searchParams;
+                params.delete("grid");
+                params.set("limit", itemsPerPage.toString());
 
-                const res = await fetch(`/api/search?query=${searchQuery}&sortOrder=${sortOrder}&sortBy=${sortBy}&limit=${itemsPerPage}&page=${currentPage}`);
+                const res = await fetch(`/api/search?` + params);
 
                 if (res.ok) {
                     const data = await res.json();
@@ -61,7 +63,7 @@ const SearchPage = () => {
                 setLoading(false);
             }
         })();
-    }, [searchQuery, sort, currentPage]);
+    }, [searchParams]);
 
     let content;
 
@@ -91,9 +93,11 @@ const SearchPage = () => {
     }
 
     const updateSort = (newSort: string) => {
-        searchParams.set("sort", newSort);
+        const [sortBy, sortOrder] = newSort.split("-");
+
+        searchParams.set("sortBy", sortBy);
+        searchParams.set("sortOrder", sortOrder);
         setSearchParams(searchParams);
-        setSort(newSort);
     }
 
     const updateGridMode = (grid: boolean) => {
@@ -102,23 +106,24 @@ const SearchPage = () => {
         setGridView(grid);
     }
 
+    const [modalOpen, setModalOpen] = useState(false);
+
     return (
         <div>
+            <FilterModal isOpen={modalOpen} setIsOpen={setModalOpen} />
             <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
                 <div className="flex pt-2 md:pt-0">
-                    <button className="bg-white rounded-2xl px-3">Filters</button>
+                    <button className="bg-white rounded-2xl px-3" onClick={() => setModalOpen(true)}>Filters</button>
 
-                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)}>
+                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)} value={searchParams.get("sortBy") + "-" + searchParams.get("sortOrder")}>
                         <option value="createdAt-desc">Newest</option>
                         <option value="createdAt-asc">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
                         <option value="views-asc">Views: Low to High</option>
                         <option value="views-desc">Views: High to Low</option>
-                        <option value="rating-asc">Rating: Low to High</option>
-                        <option value="rating-desc">Rating: High to Low</option>
-                        {/* <option value="title-a">Title: A to Z</option>
-                        <option value="title-z">Title: Z to A</option> */}
+                        <option value="title-asc">Title: A to Z</option>
+                        <option value="title-desc">Title: Z to A</option>
                     </select>
 
                     <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(false)}>
