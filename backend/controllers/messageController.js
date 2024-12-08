@@ -45,8 +45,7 @@ const sendMessageToUser = async (req, res) => {
 
 const startChat = async (req, res) => {
     try {
-        const { username: sender } = req.user;
-        const { title, related_item, receiver, message } = req.body.chatMessage;
+        const { sender, title, related_item, receiver, message } = req.body.chatMessage;
 
         let chatroom = await createChatroom(title, [sender, receiver], related_item);
         

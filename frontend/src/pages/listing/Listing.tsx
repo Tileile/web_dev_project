@@ -55,6 +55,7 @@ const Listing: React.FC = () => {
 
         try {
             const chatMessage = {
+                sender: username,
                 title: listing.title,
                 related_item: listing._id,
                 receiver: listing.seller_name,
@@ -67,14 +68,13 @@ const Listing: React.FC = () => {
                 body: JSON.stringify({ chatMessage }),
             });
 
-            socket?.emit('chatMessage', chatMessage);
-
             const data = await res.json();
             console.log(data);
             if (res.ok) {
                 setMessage(undefined);
                 navigate(`/profile`);
-                socket?.emit('chatroomTitleChange', { title: listing.title, roomId: data.roomId  });
+                socket?.emit('chatMessage', {sender: chatMessage.sender, receiver: chatMessage.receiver, related_item: listing._id, message: chatMessage.message, roomId: data.roomId });
+                socket?.emit('chatroomTitleChange', { sender: username, receiver: listing.seller_name, related_item: listing._id, title: listing.title, roomId: data.roomId  });
             } else {
                 console.error('Failed to create chatroom');
             }

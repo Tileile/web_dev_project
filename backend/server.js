@@ -2,7 +2,7 @@ const connectDB = require("./config/db");
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
-const { sendMessage, flagChatroomRead, fetchUnreadCount } = require('./model/messageModel');
+const { sendSystemMessage, sendMessage, flagChatroomRead, fetchUnreadCount } = require('./model/messageModel');
 const cookieParser = require('cookie-parser');
 const userRoutes = require('./routes/userRoutes');
 const messageRouter = require('./routes/messageRouter');
@@ -67,7 +67,10 @@ io.on('connection', (socket) => {
       const result = await sendMessage(data.sender, data.receiver, data.related_item, data.message);
 
       // Emit the message to the chatroom
-      io.emit('receiveMessage', data);
+      io.to(data.roomId).emit('receiveMessage', data);
+
+      // Ensure receiver is in the room
+      socket.join(data.roomId);
 
       // Check if the receiver is in the chatroom
       const clients = await io.in(data.roomId).fetchSockets();
@@ -89,15 +92,21 @@ io.on('connection', (socket) => {
 
   socket.on('chatroomTitleChange', async (data) => {
     console.log('Chatroom title change:', data);
-    io.emit('updateChatroomTitle', data.title);
+    io.to(data.roomId).emit('updateChatroomTitle', data.title);
   
     // Emit a chat message to the room with the new title
     const chatMessage = {
-      sender: 'system',
       message: `The chatroom title has been changed to: ${data.title}`,
-      timestamp: new Date()
+      timestamp: new Date(),
+      related_item: data.related_item
     };
-    io.to(data.roomId).emit('receiveMessage', chatMessage);
+
+    // save the system message to the database
+    const result = await sendSystemMessage([data.sender, data.receiver], data.related_item, chatMessage.message);
+    if (!result.success) {
+      console.error('Error sending system message');
+    }
+    io.to(data.roomId).emit('receiveUpdateMessage', chatMessage);
   });
     
 

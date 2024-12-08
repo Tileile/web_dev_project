@@ -92,6 +92,46 @@ async function flagMessageRead(messageId, username) {
         }
     }
 }
+
+async function sendSystemMessage(participants, related_item, message) {
+    try {
+        const receiver = await User.findOne({ username: participants[1] });
+        const sender = await User.findOne({ username: participants[0] });
+        if (!sender) {
+            console.error('Sender not found');
+            return { success: false, message: 'Sender not found' };
+        }
+        if (!receiver) {
+            console.error('Receiver not found');
+            return { success: false, message: 'Receiver not found' };
+        }
+        const chatroom = await findChatroom(participants);
+        if (!chatroom) {
+            console.error('Chatroom not found');
+            return { success: false, message: 'Chatroom not found' };
+        }
+
+        const messageContent = new Message({
+            message, 
+            sender: 'system',
+        });
+
+        if (!chatroom.messages) {
+            chatroom.messages = [];
+        }
+
+        chatroom.messages.push(messageContent._id);
+        await chatroom.save();
+        await messageContent.save();
+
+        console.log('System message sent: ' + message);
+
+        return { success: true, message: 'System message sent' };
+    } catch (error) {
+        console.error('Error sending system message:', error);
+        return { success: false, message: error };
+    }
+}
     
 
 async function sendMessage(sender, receiver, related_item, message) {
@@ -122,6 +162,8 @@ async function sendMessage(sender, receiver, related_item, message) {
     chatroom.messages.push(messageContent._id);
     await chatroom.save();
     await messageContent.save();
+
+    console.log('Message sent: ' + message);
 
     return { success: true, message: 'Message sent' };
 }
@@ -178,4 +220,4 @@ async function fetchUnreadCount(username) {
 }
 
 
-module.exports = { sendMessage, findChatroom, createChatroom, fetchChatrooms, fetchChatroomMessages, flagMessageRead, flagChatroomRead, fetchUnreadCount, Message, Chatroom };
+module.exports = { sendSystemMessage, sendMessage, findChatroom, createChatroom, fetchChatrooms, fetchChatroomMessages, flagMessageRead, flagChatroomRead, fetchUnreadCount, Message, Chatroom };

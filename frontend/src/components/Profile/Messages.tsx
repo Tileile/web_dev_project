@@ -19,6 +19,7 @@ type Action =
     | { type: 'SET_CHAT_ROOMS'; payload: ChatRoom[] }
     | { type: 'SET_MESSAGES'; payload: ChatMessage[] }
     | { type: 'ADD_MESSAGE'; payload: ChatMessage }
+    | { type: 'UPDATE_SELECTED_ROOM'; payload: ChatRoom }
     | { type: 'SET_SELECTED_ROOM'; payload: ChatRoom | null }
     | { type: 'SET_SOCKET'; payload: Socket };
 
@@ -33,6 +34,8 @@ const reducer = (state: State, action: Action): State => {
             return { ...state, messages: action.payload };
         case 'ADD_MESSAGE':
             return { ...state, messages: [...state.messages, action.payload] };
+        case 'UPDATE_SELECTED_ROOM':
+            return { ...state, selectedRoom: action.payload };
         case 'SET_SELECTED_ROOM':
             return { ...state, selectedRoom: action.payload, messages: [] };
         case 'SET_SOCKET':
@@ -86,19 +89,27 @@ function Messages() {
                 }
             });
 
-            socket.on('chatroomTitleChange', (newTitle: string) => {
-                console.log('New title:', newTitle);
+            socket.on('receiveUpdateMessage', (msg: ChatMessage) => {
+                if (state.selectedRoom) {
+                    dispatch({ type: 'ADD_MESSAGE', payload: msg });
+                }
+            });
+
+            socket.on('updateChatroomTitle', (newTitle: string) => {
+                console.log('Chatroom title updated:', newTitle);
                 if (state.selectedRoom) {
                     dispatch({
-                        type: 'SET_SELECTED_ROOM',
+                        type: 'UPDATE_SELECTED_ROOM',
                         payload: { ...state.selectedRoom, title: newTitle },
-                    })
+                    });
                 }
             });
         }
 
         return () => {
             socket?.off('receiveMessage');
+            socket?.off('receiveUpdateMessage');
+            socket?.off('updateChatroomTitle');
         };
     }, [socket, state.selectedRoom]);
 
