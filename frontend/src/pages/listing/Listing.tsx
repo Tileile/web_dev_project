@@ -79,8 +79,17 @@ const Listing: React.FC = () => {
 
     return (
         <div className="mx-auto p-5 mt-10 mb-10 justify-center max-w-fit bg-main-bg rounded-2xl">
+            {/* Listing */}
             {listing && (
                 <div className="relative">
+                    {/* Breadcrumbs */}
+
+                    <span>
+                        {listing.mainCategory}
+                        {listing.subCategory1 && ` / ${listing.subCategory1}`}
+                        {listing.subCategory2 && ` / ${listing.subCategory2}`}
+                    </span>
+
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
                     <section className="relative flex h-full w-full shadow">
                         <button
@@ -114,10 +123,22 @@ const Listing: React.FC = () => {
                         ))}
                     </div>
 
+                    {/* Tags */}
+                    <section className="flex flex-wrap gap-2 mt-5">
+                        {listing?.tags?.map((tag, index) => (
+                            <span key={index} className="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm">
+                                {tag}
+                            </span>
+                        ))}
+                    </section>
+
                     <section className="flex flex-col md:flex-row justify-center w-full gap-4 mt-5 ">
+                        {/* Description */}
                         <div className="max-w-[400px] listings-start break-words">
                             <p>{listing?.description}</p>
                         </div>
+
+                        {/* Seller info */}
                         <div className="max-w-fit flex flex-col listings-start leading-10">
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
                             <p><strong>Condition:</strong> {listing.condition}</p>
@@ -137,6 +158,7 @@ const Listing: React.FC = () => {
                         </div>
                     </section>
 
+                    {/* Contact Seller dialog box */}
                     <div className={`fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 ${showContactSeller ? 'visible' : 'hidden'}`}>
                         <div className="bg-white p-6 rounded-lg shadow-lg w-96">
                             <h2 className="text-xl font-bold mb-4">Contact Seller</h2>
