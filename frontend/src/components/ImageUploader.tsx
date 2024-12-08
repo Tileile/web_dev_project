@@ -14,10 +14,9 @@ const ImageUploader: React.FC<ImageUploadProps> = ({
 }) => {
 
   useEffect(() => {
-    console.log('Initial images:', images);
+    console.log('Initial images in ImageUploader:', images);
   }, [images]);
 
-  console.log("Image src: ", images[0]?.src);
 
   // Handle file selection and reading
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {

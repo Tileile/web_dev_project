@@ -7,6 +7,7 @@ import { Item } from "../../types";
 import { useAuthContext } from "../../hooks/useAuthContext";
 import { useFetchCategories } from "../../hooks/useFetchCategories";
 import { useFetchListing } from "../../hooks/useFetchListing";
+import { useNavigate } from "react-router-dom";
 
 
 interface Payload {
@@ -85,6 +86,7 @@ function EditListing() {
   const allOptions = ['Mountain Bike', 'Cycling', 'Sports', 'Fitness', 'Adventure'];
   const { data } = useAuthContext();
   const { categories, error: categoriesError, isLoading } = useFetchCategories();
+  const navigate = useNavigate();
   const { loading: isListingLoading, error: listingError } = useFetchListing(id, dispatch);
 
   useEffect(() => {
@@ -99,28 +101,34 @@ function EditListing() {
 
   if (state.error) return <div>Error: {state.error}</div>;
  
-const editListing = async (editedListing: any) => {
+
+const editListing = async () => {
   const formData = new FormData();
-  console.log("Images state", state.imageFiles || state.images);
-  if (state.images.length > 0 && state.imageFiles) {
-      state.imageFiles.forEach((image) => {
-          formData.append('images', image as Blob)
-      });
+
+  if (state.images.length > 0) {
+    state.images.forEach((image) => {
+        formData.append('images', image.src)
+    });
+  }
+
+  if (state.imageFiles && state.imageFiles.length > 0) {
+    state.imageFiles.forEach((image) => {
+        formData.append('images', image as Blob);
+    });
   }
   formData.append('metadata', JSON.stringify({
       city: data.user?.city,
       region: data.user?.region,
-      mainCategory: editedListing.mainCategory,
-      subCategory1: editedListing.subCategory1,
-      subCategory2: editedListing.subCategory2,
-      title: editedListing.title,
-      description: editedListing.description,
-      price: editedListing.price,
-      condition: editedListing.condition,
-      tags: editedListing.tags,
+      mainCategory: state.mainCategory,
+      subCategory1: state.subCategory1,
+      subCategory2: state.subCategory2,
+      title: state.title,
+      description: state.description,
+      price: state.price,
+      condition: state.condition,
+      tags: state.tags,
   }))
-  console.log("Formdatan metadata", formData.get('metadata'));
-  console.log("Formdatan imaget", formData.get('images'));
+
   try {
       const response = await fetch(`/api/item/${id}`, {
         method: "PUT",
@@ -142,19 +150,10 @@ const editListing = async (editedListing: any) => {
 
 const submitForm = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
-  const editedListing = {
-    title: state.title,
-    price: Number(state.price),
-    description: state.description,
-    tags: state.tags,
-    condition: state.condition,
-    mainCategory: state.mainCategory,
-    subCategory1: state.subCategory1,
-    subCategory2: state.subCategory2,
-  };
-
-  editListing(editedListing);
+  await editListing();
+  navigate('/profile');
 }
+
 
   const handleTagSelection = (tag: string) => {
     const updatedTags = state.tags.includes(tag)

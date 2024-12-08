@@ -120,6 +120,7 @@ const InputField: React.FC<InputFieldProps> = ({ fields, state, categories, hand
                     <button
                         className="w-1/2 rounded bg-gray-300"
                         onClick={() => navigate(-1)}
+                        type="button"
                     >
                         cancel
                     </button>

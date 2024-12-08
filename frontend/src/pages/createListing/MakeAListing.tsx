@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../../hooks/useAuthContext';
 import { Item } from '../../types';
 import { useFetchCategories } from '../../hooks/useFetchCategories';
+import ImageUploader from '../../components/ImageUploader';
+import ListingForm from './CreateListingForm';
 
-// Eli title, description, price, category, condition, image, tags
 
 interface Listing {
     seller_name: string;
@@ -16,31 +17,22 @@ interface Listing {
     subCategory1: string;
     subCategory2: string;
     condition: string;
-    image: string;
+    images: { id: string; src: string }[];
+    imageFiles?: File[];
     tags: string[];
 }
 
-/*
-type Category = {
-    name: string;
-    subcategories: SubCategory[];
-}
-
-type SubCategory = {
-    name: string;
-    subcategories: SubCategory[];
-}
-*/
 type State = {
     title: string;
     description: string;
     price: number;
+    location: string;
     mainCategory: string;
     subCategory1: string;
     subCategory2: string;
     condition: string;
-    image: string;
-    imageFile?: File;
+    images: { id: string; src: string }[];
+    imageFiles?: File[];
     tags: string[];
     error?: string;
     formValid: boolean;
@@ -49,8 +41,9 @@ type State = {
 
 
 type Action =
-    | { type: 'SET_FIELD'; field: string | number; payload: string | number }
-    | { type: 'SET_IMAGE'; payload: { image: string; file: File} }
+    | { type: 'SET_FIELD'; field: string | number; payload: string | number | string[] }
+    | { type: 'SET_IMAGE'; payload: { id: string; src: string; file: File} }
+    | { type: 'REMOVE_IMAGE'; payload: string }
     | { type: 'ADD_TAG'; payload: string }
     | { type: 'REMOVE_TAG'; payload: string }
     | { type: 'SET_TAGS'; payload: string[] }
@@ -65,7 +58,16 @@ type Action =
             case 'SET_FIELD':
                 return { ...state, [action.field]: action.payload };
             case 'SET_IMAGE':
-                return { ...state, image: action.payload.image, imageFile: action.payload.file };
+                return { ...state,
+                    images: [...state.images, { id: action.payload.id, src: action.payload.src }],
+                    imageFiles: [...(state.imageFiles || [] ), action.payload.file],
+                    };
+            case 'REMOVE_IMAGE':
+                return { ...state,
+                    images: state.images.filter((img) => img.id !== action.payload),
+                    imageFiles: state.imageFiles?.filter(
+                    (_, index) => state.images[index]?.id !== action.payload
+                    )};
             case 'SET_TAGS':
                 return { ...state, tags: action.payload };
             case 'ADD_TAG':
@@ -84,11 +86,13 @@ const initialState = {
     title: "",
     description: "",
     price: 0,
+    location: "",
     mainCategory: "",
     subCategory1: "",
     subCategory2: "",
     condition: "",
-    image: "",
+    images: [],
+    ImageFiles: [],
     tags: [],
     formValid: false,
     error: ""
@@ -100,46 +104,11 @@ export default function MakeAListing() {
 
     const navigate = useNavigate();
 
-    const [state, dispatchEvent] = useReducer(reducer, initialState);
+    const [state, dispatch] = useReducer(reducer, initialState);
     const { data } = useAuthContext();
     const { categories, error: categoriesErrro, isLoading } = useFetchCategories();
-/*
-    const [categories, setCategories] = useState<Category[]>([]);
-    const [selectedCategory, setSelectedCategory] = useState<string>('');
-    const [selectedSubCategory, setSelectedSubCategory] = useState<string>('');
-    const [selectedSubCategory2, setSelectedSubCategory2] = useState<string>('');
-*/
     const [isSubmitted, setIsSubmitted] = useState(false);
     
-
-    // Hakee kategoriat sivun latauksen yhteydessä
-    /*
-    useEffect(() => {
-        const fetchCategories = async () => {
-            try {
-                const response = await fetch("/api/categories");
-                console.log("Response", response);
-
-                if (response.ok) {
-                    const data= await response.json();
-                    const sanitizedData = data.map((category: any) => ({
-                        name: category.name,
-                        subcategories: category.subcategories,
-                    }));
-                    setCategories(sanitizedData as Category[]);
-                } else {
-                    console.error("Error fetching categories", response);
-                }
-                
-                } catch (error) {
-                console.error('Error fetching categories', error);
-                }
-           };
-    
-        fetchCategories();
-    }, []);
-*/
-
     // Allaoleva sitä varten, että submit-nappiin voi tehdä jotain disablea, jos ei ole ok formi
     useEffect(() => {
 
@@ -147,30 +116,33 @@ export default function MakeAListing() {
             state.title &&
             state.price &&
             state.mainCategory &&
-            state.condition
+            state.condition &&
+            state.description
         );
         if (state.formValid !== formValid) {
-            dispatchEvent({ type: 'SET_VALIDATION', formValid });
+            dispatch({ type: 'SET_VALIDATION', formValid });
         }}, [state.title, state.price, state.mainCategory, state.condition, state.formValid]);
 
 
-    
-
-    const addListing = async (newListing: Listing) => {
+    const addListing = async () => {
         const formData = new FormData();
 
-        formData.append('images', state.imageFile as Blob);
+        if (state.images.length > 0 && state.imageFiles) {
+            state.imageFiles.forEach((image) => {
+                formData.append('images', image as Blob)
+            });
+        }
         formData.append('metadata', JSON.stringify({
             city: data.user?.city,
             region: data.user?.region,
-            mainCategory: newListing.mainCategory,
-            subCategory1: newListing.subCategory1,
-            subCategory2: newListing.subCategory2,
-            title: newListing.title,
-            description: newListing.description,
-            price: newListing.price,
-            condition: newListing.condition,
-            tags: newListing.tags,
+            mainCategory: state.mainCategory,
+            subCategory1: state.subCategory1,
+            subCategory2: state.subCategory2,
+            title: state.title,
+            description: state.description,
+            price: state.price,
+            condition: state.condition,
+            tags: state.tags,
         }));
 
 
@@ -179,79 +151,100 @@ export default function MakeAListing() {
                 method: 'POST',
                 headers: { Authorization: 'Bearer ' + localStorage.getItem('token')},
                 body: formData,
-        });
+            });
 
-        if (response.ok) {
-            const result = await response.json();
-            console.log('Listing created', result);
-        } else {
-            console.error("Failed to create listing", response.statusText);
+            if (response.ok) {
+                const result = await response.json();
+                console.log('Listing created', result);
+            } else {
+                state.error = 'Failed to create listing, backend error';
+                console.error("Failed to create listing", response.statusText);
+            }
+            } catch (error) {
+                console.error('Error creating listing', error);
+            }
         }
-    } catch (error) {
-        console.error('Error creating listing', error);
-    }
-}
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log(state);
 
-        if (!state.title ||  !state.price || !state.mainCategory || !state.condition || !state.image) {
+        if (!state.title ||  !state.price || !state.mainCategory || !state.condition || !state.images) {
             alert("Please fill in at least title, price, category and condition and upload an image"); // Tämä nyt vaan tässä vaiheessa, pitää tehdä joku custom viesti
             return;
         }
-    const listing = {
-        seller_name: data.user?.username || "",
-        seller_id: data.user?._id,
-        region: data.user?.region,
-        city: data.user?.city,
-        title: state.title,
-        description: state.description,
-        price: state.price,
-        mainCategory: state.mainCategory,
-        subCategory1: state.subCategory1,
-        subCategory2: state.subCategory2,
-        condition: state.condition,
-        image: state.image,
-        tags: state.tags,
-    }
-
-    console.log("Listaus, tämän jälkeen addlisting" ,listing);
-
-    addListing(listing);
-        
-    setIsSubmitted(true);// Tätä voi vähän säätää, mutta tässä vaiheessa halutaan vaan varmistaa, että printtaa jotain
+        await addListing();
     
-    setTimeout(() => {
-        alert("Listing created!");
-        navigate('/');
-        }, 2000);
-    };
+        
+        setIsSubmitted(true);// Tätä voi vähän säätää, mutta tässä vaiheessa halutaan vaan varmistaa, että printtaa jotain
+        
+        if (state.error !== 'Failed to create listing, backend error') {
+            setTimeout(() => {
+                alert("Listing created!");
+                navigate('/');
+                }, 2000);
+        } else {
+            setTimeout(() => {
+                alert("Failed to create listing");
+                navigate('/');
+            }, 2000)
+            
+        }
+    }
 
     const handleClose = () => {
         navigate('/');
     };
 
-    const handleCategoryChange = (field: string, value: string) => {
-        dispatchEvent({
-            type: 'SET_FIELD',
-            field,
-            payload: value
-        })
-    };
+   
+   const handleInputChange = (field: string, value: string) => {
+    if (field === "mainCategory") {
+        dispatch({ type: 'SET_FIELD', field: 'subCategory1', payload: '' });
+        dispatch({ type: 'SET_FIELD', field: 'subCategory2', payload: '' });
+    }
+    if (field === "subCategory1") {
+        dispatch({ type: 'SET_FIELD', field: 'subCategory2', payload: '' });
+    }
+    dispatch({ type: 'SET_FIELD', field, payload: value });
+   }
 
-    const handleInputChange = (field: string | number, value: string | number) => {
-        dispatchEvent({
-            type: 'SET_FIELD',
-            field,
-            payload: value
-        });
-    };
+   const handleImageAdd = (src: string, file: File) => {
+    const id = crypto.randomUUID();
+    dispatch({ type: 'SET_IMAGE', payload: { id, src, file } });
+  }
 
+  const handleImageRemove = (id: string) => {
+    dispatch({ type: 'REMOVE_IMAGE', payload: id });
+  }
+
+  const inputFields = [
+    { name: "title", type: "text" , label: "Title" },
+    { name: "price", type: "number", label: "Price" },
+    { name: "condition", type: "text", label: "Condition" },
+    { name: "mainCategory", type: "select", label: "Category" },
+    { name: "subCategory1", type: "select", label: "Subcategory" },
+    { name: "subCategory2", type: "select", label: "Subcategory 2" },
+    ];
     
 
+    return (
+        <div className='h-full items-center justify-center flex flex-col mb-16 mt-16'>
+            <div className='w-3/4 flex flex-col md:flex-row justify-center items-center'>
 
+            <ImageUploader images={state.images} handleImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />
+            <ListingForm 
+                fields={inputFields}
+                state={state}
+                categories={categories}
+                handleInputChange={handleInputChange}
+                submitForm={handleSubmit}
+                >
+            </ListingForm>
 
+            </div>
+        </div>
+    )
+
+    /*
     return (
         <div className='flex flex-col justify-center bg-light-green items-center md:my-[150px] py-9 w-full h-full'>
                 
@@ -451,4 +444,5 @@ export default function MakeAListing() {
         </div>
     </div>
     );
+    */
 }
