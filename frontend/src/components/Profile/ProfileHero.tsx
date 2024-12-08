@@ -6,7 +6,7 @@ function ProfileHero({ name, bio, avatarUrl }: any) {
             <div className="flex-col mx-auto md:mx-0">
             <img
                 src={avatarUrl}
-                alt={`${name}'s avatar`}
+                alt={`${user.username}'s avatar`}
                 className="w-24 h-24 rounded-full mb-4"
             />
             <h1 className="text-xl font-bold">{user.username}</h1>
@@ -17,4 +17,3 @@ function ProfileHero({ name, bio, avatarUrl }: any) {
 }
 
 export default ProfileHero;
-
