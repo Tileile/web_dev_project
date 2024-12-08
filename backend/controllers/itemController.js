@@ -13,7 +13,7 @@ const getAllItems = async (req, res) => {
   }
 };
 
-//POST /api/item/
+// POST /api/item/
 const createItem = async (req, res) => {
   try {
     const user = req.user;
@@ -83,10 +83,7 @@ const getItemsByUserId = async (req, res) => {
 };
 // DELETE /api/profile/items/
 const deleteAlltemsByUserId = async (req,res) => {
-
   const user = req.user
-
-  console.log("user",  user, req.user)
   try {
     await ItemService.deleteItemsByUserId(user)
     res.status(204).send();

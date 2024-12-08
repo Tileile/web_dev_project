@@ -1,6 +1,7 @@
 const Item = require('../model/itemModel');
-const { validateLocation } = require('../utils/location')
-const { isCategory } = require('../utils/category')
+//const { validateLocation } = require('../utils/location')
+//const { isCategory } = require('../utils/category')
+const { validateItemDetails } = require('../utils/validatorFunctions')
 const mongoose = require('mongoose')
 const path = require('path')
 const fs = require('fs')
@@ -10,29 +11,13 @@ const ItemService = {
 
     createItem: async (user, metadata, imagePaths) => {
         try {
-            const { city, region, mainCategory, subCategory1, subCategory2 } = metadata;
+            const { city, region, mainCategory, subCategory1, subCategory2, condition } = metadata;
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
-            // Validate location and categories. Separate validations to function and move it to /utils; duplicate code in updateItem 
-            const isValidLocation = await validateLocation(city, region);
-            const isValidMainCategory = await isCategory(mainCategory);
-            const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);
-            const isValidSubCategory2 = await isCategory(mainCategory, subCategory1, subCategory2);
-
-            // If any validation fails, throw a CustomError.
-            if (!isValidLocation) {
-                throwError("Invalid location. Please provide a valid city and region.", 400, "INVALID_LOCATION");
-            }
-            if (!isValidMainCategory) {
-                throwError("Invalid main category provided. Please select a valid category.", 400, "INVALID_MAIN_CATEGORY");
-            }
-            if (!isValidSubCategory1) {
-                throwError("Invalid first subcategory. Please choose a valid subcategory.", 400, "INVALID_SUBCATEGORY_1");
-            }
-            if (!isValidSubCategory2) {
-                throwError("Invalid second subcategory. Please choose a valid subcategory.", 400, "INVALID_SUBCATEGORY_2");
-            }
+            const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2, condition)
+            // if this doesnt go through, throw error
+            console.log("isvalidated", isValidated)
             const newItem = await Item.create({
                 ...metadata,
                 seller_id: user.user_id,
@@ -65,29 +50,13 @@ const ItemService = {
                 throwError("Invalid item ID format. Please provide a valid ID.", 400, "INVALID_ITEM_ID");
             }
 
-            const { city, region, mainCategory, subCategory1, subCategory2 } = metadata;
+            const { city, region, mainCategory, subCategory1, subCategory2, condition } = metadata;
+            
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
-            // Validate location and categories.  Separate these validations to function and move it to /utils; duplicate code in createItem
-            const isValidLocation = await validateLocation(city, region);
-            const isValidMainCategory = await isCategory(mainCategory);
-            const isValidSubCategory1 = await isCategory(mainCategory, subCategory1);
-            const isValidSubCategory2 = await isCategory(mainCategory, subCategory1, subCategory2);
-
-            // If any validation fails, throw a CustomError
-            if (!isValidLocation) {
-                throwError("Invalid location. Please provide a valid city and region.", 400, "INVALID_LOCATION");
-            }
-            if (!isValidMainCategory) {
-                throwError("Invalid main category provided. Please select a valid category.", 400, "INVALID_MAIN_CATEGORY");
-            }
-            if (!isValidSubCategory1) {
-                throwError("Invalid first subcategory. Please choose a valid subcategory.", 400, "INVALID_SUBCATEGORY_1");
-            }
-            if (!isValidSubCategory2) {
-                throwError("Invalid second subcategory. Please choose a valid subcategory.", 400, "INVALID_SUBCATEGORY_2");
-            }
+            const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2, condition)
+            console.log("isvalidated", isValidated)
             // Fetch the item
             const item = await Item.findById(itemId);
             if (!item) {
