@@ -74,7 +74,7 @@ class CustomError extends Error {
     } catch (err) {
       // If the error is an instance of CustomError, it will be caught and handled.
       // return generic error otherwise
-      handleErrorResponse(res, err);
+      handleErrorResponse(res, err, "Put optional error message here, used if generic/normal error is caught");
     }
   };
   */

@@ -104,12 +104,13 @@ function EditListing() {
 
 const editListing = async () => {
   const formData = new FormData();
-
+  /*
   if (state.images.length > 0) {
     state.images.forEach((image) => {
         formData.append('images', image.src)
     });
   }
+  */
 
   if (state.imageFiles && state.imageFiles.length > 0) {
     state.imageFiles.forEach((image) => {
@@ -220,17 +221,10 @@ const submitForm = async (e: FormEvent<HTMLFormElement>) => {
           submitForm={submitForm}
         >
           <div className="w-full">
-            <button
-            type="button"
-              className="w-full text-left rounded p-0.5 mb-2 bg-white"
-              onClick={() => setDropdownOpen((prev) => !prev)}>Select tags</button>
             <TagSelector
-              dropdownOpen={dropdownOpen}
-              allOptions={allOptions}
               selectedTags={state.tags}
               onTagToggle={handleTagSelection}
             />
-            
           </div>
         </InputField>
       </div>
