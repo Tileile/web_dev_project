@@ -151,6 +151,10 @@ const editListing = async () => {
 
 const submitForm = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
+  if (isListingLoading) {
+    dispatch({ type: 'SET_ERROR', payload: 'Loading...' });
+    return;
+  }
   await editListing();
   navigate('/profile');
 }

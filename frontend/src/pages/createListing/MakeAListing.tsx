@@ -5,6 +5,7 @@ import { Item } from '../../types';
 import { useFetchCategories } from '../../hooks/useFetchCategories';
 import ImageUploader from '../../components/ImageUploader';
 import ListingForm from './CreateListingForm';
+import TagSelector from '../../components/TagSelector';
 
 
 interface Listing {
@@ -207,6 +208,13 @@ export default function MakeAListing() {
     dispatch({ type: 'SET_FIELD', field, payload: value });
    }
 
+   const handleTagSelection = (tag: string) => {
+    const updatedTags = state.tags.includes(tag)
+        ? state.tags.filter((t) => t !== tag)
+        : [...state.tags, tag];
+    dispatch({ type: 'SET_TAGS', payload: updatedTags });
+    }
+
    const handleImageAdd = (src: string, file: File) => {
     const id = crypto.randomUUID();
     dispatch({ type: 'SET_IMAGE', payload: { id, src, file } });
@@ -238,6 +246,12 @@ export default function MakeAListing() {
                 handleInputChange={handleInputChange}
                 submitForm={handleSubmit}
                 >
+                    <div className='w-full'>
+                        <TagSelector
+                            selectedTags={state.tags}
+                            onTagToggle={handleTagSelection}
+                        />
+                    </div>
             </ListingForm>
 
             </div>
