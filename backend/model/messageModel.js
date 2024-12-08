@@ -24,7 +24,8 @@ async function findChatroom(participants) {
     let chatroom = await Chatroom.findOne({ participants: { $all: participants } }).exec();
 
     if (!chatroom) {
-        return { success: false, message: 'Chatroom not found' };
+        console.log('Chatroom not found');
+        return null;
     }
 
     return chatroom;
@@ -37,6 +38,7 @@ async function createChatroom(title, participants, related_item) {
         let updatedChatroom = await editChatroom(chatroomCheck, title, related_item);
         return updatedChatroom;
     } else {
+        console.log('creatring chatroom');
         let chatroom = new Chatroom({title: title, participants: participants, related_item: related_item});
         try {
             await chatroom.save();
@@ -99,9 +101,13 @@ async function sendMessage(sender, receiver, related_item, message) {
     if (!senderUser || !receiverUser) {
         return { success: false, message: 'Sender or receiver not found' };
     }
-
+    
     const participants = [senderUser.username, receiverUser.username];
     const chatroom = await findChatroom(participants, related_item);
+
+    if (!chatroom) {
+        return { success: false, message: 'Chatroom not found' };
+    }
 
     const messageContent = new Message({
         message, 
@@ -113,7 +119,7 @@ async function sendMessage(sender, receiver, related_item, message) {
         chatroom.messages = [];
     }
 
-    chatroom.messages.push(messageContent);
+    chatroom.messages.push(messageContent._id);
     await chatroom.save();
     await messageContent.save();
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { redirect, useNavigate, useParams } from "react-router-dom";
 import { Item } from "../../types.ts";
 import { useAuthContext } from "../../hooks/useAuthContext.tsx";
 import { useNotification } from "../../hooks/useNotification.tsx";
@@ -64,17 +64,17 @@ const Listing: React.FC = () => {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, chatMessage }),
+                body: JSON.stringify({ chatMessage }),
             });
 
             socket?.emit('chatMessage', chatMessage);
-            socket?.emit('chatroomTitleChange', { title: listing.title });
 
             const data = await res.json();
             console.log(data);
             if (res.ok) {
                 setMessage(undefined);
                 navigate(`/profile`);
+                socket?.emit('chatroomTitleChange', { title: listing.title, roomId: data.roomId  });
             } else {
                 console.error('Failed to create chatroom');
             }
