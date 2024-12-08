@@ -165,7 +165,7 @@ const ItemService = {
             if (!items) {
                 throwError("Item deletion failed.", 400, "ITEM_DELETE_FAILED")
             }
-            items.forEach( (item) => {
+            items.forEach((item) => {
                 ItemService.deleteItem(item._id, user)
             })
         } catch (err) {
@@ -204,9 +204,9 @@ const ItemService = {
             // Build filters
             const filters = {};
             (city) ? filters.city = city : (region) ? filters.region = region : {};
-            (subCategory2) ? filters.subCategory2 = subCategory2 : 
-            (subCategory1) ? filters.subCategory1 = subCategory1 :   
-            (category) ? filters.category = category :  {};
+            (subCategory2) ? filters.subCategory2 = subCategory2 : {};
+            (subCategory1) ? filters.subCategory1 = subCategory1 : {};
+            (category) ? filters.mainCategory = category : {};
             //if (subCategory1) filters.subCategory1 = subCategory1;
             //if (subCategory2) filters.subCategory2 = subCategory2;
 
