@@ -87,7 +87,7 @@ const Listing: React.FC = () => {
                         <div>
                             <span
                                 className="cursor-pointer text-blue-500"
-                                onClick={() => navigate(`/search?query=&category=${encodeURIComponent(listing.subCategory1)}`)}
+                                onClick={() => navigate(`/search?query=&category=${encodeURIComponent(listing.mainCategory)}`)}
                             >
                                 {listing.mainCategory}
                             </span>
