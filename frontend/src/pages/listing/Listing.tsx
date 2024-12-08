@@ -102,7 +102,7 @@ const Listing: React.FC = () => {
                         <img
                             src={`/${listing.images[currentIndex]}`}
                             alt={listing.title}
-                            className="object-contain object-center cursor-pointer mx-auto max-w-[720px]"
+                            className="object-contain object-center cursor-pointer mx-auto max-w-full sm:max-w-[720px]"
                         />
 
                         <button
