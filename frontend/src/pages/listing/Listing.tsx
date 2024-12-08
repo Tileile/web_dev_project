@@ -83,12 +83,38 @@ const Listing: React.FC = () => {
             {listing && (
                 <div className="relative">
                     {/* Breadcrumbs */}
-
-                    <span>
-                        {listing.mainCategory}
-                        {listing.subCategory1 && ` / ${listing.subCategory1}`}
-                        {listing.subCategory2 && ` / ${listing.subCategory2}`}
-                    </span>
+                    {listing && (
+                        <div>
+                            <span
+                                className="cursor-pointer text-blue-500"
+                                onClick={() => navigate(`/search?query=&category=${encodeURIComponent(listing.subCategory1)}`)}
+                            >
+                                {listing.mainCategory}
+                            </span>
+                            {listing.subCategory2 &&
+                                <>
+                                    <span className="text-black"> / </span>
+                                    <span
+                                        className="cursor-pointer text-blue-500"
+                                        onClick={() => navigate(`/search?query=&subCategory1=${encodeURIComponent(listing.subCategory1)}`)}
+                                    >
+                                        {listing.subCategory1 && listing.subCategory1}
+                                    </span>
+                                </>
+                            }
+                            {listing.subCategory2 &&
+                                <>
+                                    <span className="text-black"> / </span>
+                                    <span
+                                        className="cursor-pointer text-blue-500"
+                                        onClick={() => navigate(`/search?query=&subCategory2=${encodeURIComponent(listing.subCategory2)}`)}
+                                    >
+                                        {listing.subCategory2}
+                                    </span>
+                                </>
+                            }
+                        </div>
+                    )}
 
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
                     <section className="relative flex h-full w-full min-h-[300px] md:min-w-[400px] shadow">
@@ -186,8 +212,9 @@ const Listing: React.FC = () => {
                         </div>
                     </div>
                 </div>
-            )}
-        </div>
+            )
+            }
+        </div >
     );
 };
 
