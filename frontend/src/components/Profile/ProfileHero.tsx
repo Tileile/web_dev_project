@@ -1,16 +1,17 @@
 
 function ProfileHero({ name, bio, avatarUrl }: any) {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
     return (
-        <div className="flex flex-row mx-auto p-6 bg-gray-100 mb-16 md:mb-40 md:pb-8 w-3/4 rounded-b-lg">
-            <div className="flex-col">
+        <div className="flex md:flex-row flex-col mx-auto p-6 bg-gray-100 mb-16 md:mb-40 md:pb-8 w-3/4 rounded-b-lg">
+            <div className="flex-col mx-auto md:mx-0">
             <img
                 src={avatarUrl}
                 alt={`${name}'s avatar`}
                 className="w-24 h-24 rounded-full mb-4"
             />
-            <h1 className="text-xl font-bold">{name}</h1>
+            <h1 className="text-xl font-bold">{user.username}</h1>
             </div>
-            <p className="text-gray-600 text-center ml-[2rem]">{bio}</p>
+            <p className="text-gray-600 text-center md:ml-[2rem]">{bio}</p>
         </div>
     );
 }
