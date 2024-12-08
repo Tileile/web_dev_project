@@ -43,8 +43,25 @@ export const useFetchListing = (id: string | undefined, dispatch: React.Dispatch
         const formattedImages = data.images.map((img: string, index: number) => ({
           id: `img-${index}`,
           src: img.startsWith("http") ? img : `${baseURL}/${img}`,
-          file: null,
         }));
+
+        const imageFiles: File[] = [];
+        for (let i = 0; i < data.images.length; i++) {
+          const imageSrc = data.images[i];
+          const imagePath = imageSrc.startsWith("http") ? imageSrc : `${baseURL}/${imageSrc}`;
+          try {
+            const imageResponse = await fetch(imagePath);
+            if (imageResponse.ok) {
+              const blob = await imageResponse.blob();
+              const file = new File([blob], `image-${i}.jpg`, { type: blob.type});
+              imageFiles.push(file);
+            } else {
+              console.error(`Failed to fetch image ${imageSrc}`);
+            }
+          } catch (err) {
+            console.error(err);
+        }
+      }
 
         // Dispatch the data to the reducer
         dispatch({
@@ -60,6 +77,7 @@ export const useFetchListing = (id: string | undefined, dispatch: React.Dispatch
             subCategory1: data.subCategory1,
             subCategory2: data.subCategory2,
             images: formattedImages,
+            imageFiles: imageFiles
           },
         });
 

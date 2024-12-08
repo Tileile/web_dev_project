@@ -104,12 +104,13 @@ function EditListing() {
 
 const editListing = async () => {
   const formData = new FormData();
-
+  /*
   if (state.images.length > 0) {
     state.images.forEach((image) => {
         formData.append('images', image.src)
     });
   }
+  */
 
   if (state.imageFiles && state.imageFiles.length > 0) {
     state.imageFiles.forEach((image) => {
