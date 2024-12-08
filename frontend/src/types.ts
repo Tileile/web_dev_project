@@ -9,6 +9,7 @@ export interface Item {
     price?: number;
     region: string;
     city: string;
+    condition: string;
     mainCategory: string;
     subCategory1: string;
     subCategory2: string;
