@@ -78,7 +78,7 @@ const Listing: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto p-5 mt-10 mb-10 justify-center max-w-fit bg-main-bg rounded-2xl">
+        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg rounded-2xl">
             {/* Listing */}
             {listing && (
                 <div className="relative">
@@ -91,7 +91,7 @@ const Listing: React.FC = () => {
                     </span>
 
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
-                    <section className="relative flex h-full w-full shadow">
+                    <section className="relative flex h-full w-full min-h-[300px] md:min-w-[400px] shadow">
                         <button
                             onClick={prevImage}
                             className="absolute left-0 max-w-max max-h-max top-1/2 transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:left-10 hidden sm:block justify-center"
@@ -132,14 +132,14 @@ const Listing: React.FC = () => {
                         ))}
                     </section>
 
-                    <section className="flex flex-col md:flex-row justify-center w-full gap-4 mt-5 ">
+                    <section className="flex flex-col md:flex-row w-full gap-4 mt-5 ">
                         {/* Description */}
-                        <div className="max-w-[400px] listings-start break-words">
+                        <div className="max-w-[400px] listings-start break-words right-0">
                             <p>{listing?.description}</p>
                         </div>
 
                         {/* Seller info */}
-                        <div className="max-w-fit flex flex-col listings-start leading-10">
+                        <div className="max-w-fit flex flex-col listings-start left-0 leading-10">
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
                             <p><strong>Condition:</strong> {listing.condition}</p>
                             <p><strong>Price:</strong> {listing.price}</p>
