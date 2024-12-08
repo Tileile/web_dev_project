@@ -221,6 +221,7 @@ const submitForm = async (e: FormEvent<HTMLFormElement>) => {
         >
           <div className="w-full">
             <button
+            type="button"
               className="w-full text-left rounded p-0.5 mb-2 bg-white"
               onClick={() => setDropdownOpen((prev) => !prev)}>Select tags</button>
             <TagSelector
