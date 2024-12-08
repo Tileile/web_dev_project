@@ -63,7 +63,7 @@ function OwnedListings() {
     return (
 
         <div className="h-full flex flex-col items-center justify-center mb-16 ">
-            <div className='w-3/4 bg-main-bg flex justify-center rounded-t-lg'>
+            <div className='w-full bg-main-bg flex justify-center rounded-t-lg'>
                 {listings.length === 0 && <div className="text-center p-4">No listings found</div>}
                 {listings.length > 0 &&
                     <button
@@ -74,7 +74,7 @@ function OwnedListings() {
                     </button>}
             </div>
             {isVisible && (
-                <div className="relative w-3/4 p-4 bg-main-bg rounded-b-lg">
+                <div className="relative full p-4 bg-main-bg rounded-b-lg">
                     {loading && (
                         <div className="flex justify-center" aria-label="Loading">
                             <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>

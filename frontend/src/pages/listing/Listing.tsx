@@ -93,7 +93,7 @@ const Listing: React.FC = () => {
                         <img
                             src={`/${listing.images[currentIndex]}`}
                             alt={listing.title}
-                            className="object-contain object-center cursor-pointer mx-auto"
+                            className="object-contain object-center cursor-pointer mx-auto max-w-[720px]"
                         />
 
                         <button
@@ -104,7 +104,7 @@ const Listing: React.FC = () => {
                         </button>
                     </section>
 
-                    <div className="flex justify-center space-x-2 mt-4">
+                    <div className="flex justify-center space-x-2 mt-4 ">
                         {listing.images.map((_, index) => (
                             <div
                                 key={index}
@@ -114,7 +114,7 @@ const Listing: React.FC = () => {
                         ))}
                     </div>
 
-                    <section className="flex flex-col md:flex-row justify-center w-full gap-4 mt-5">
+                    <section className="flex flex-col md:flex-row justify-center w-full gap-4 mt-5 ">
                         <div className="max-w-[400px] listings-start break-words">
                             <p>{listing?.description}</p>
                         </div>
