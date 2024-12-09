@@ -11,9 +11,9 @@ const registerUser = async (req, res) => {
         const hashedPassword = await hashPassword(password);
         const result = await addUser(username, hashedPassword, email, phone, city, region, fullName);
         if (result.success) {
-            res.status(201).send(result.message);
+            res.status(201).json({ message: result.message });
         } else {
-            res.status(400).send(result.message);
+            res.status(400).json({ message: result.message });
         }
     } catch (error) {
         res.status(500).send('error: ' + error);
@@ -29,7 +29,7 @@ const loginUser = async (req, res) => {
 
         // Checking if user exists
         if (!user) {
-            res.status(400).send({ error: "User not found" });
+            res.status(400).json({ error: "User not found" });
             return;
         }
 
@@ -90,11 +90,15 @@ const getUserByName = async (req, res) => {
 
 const getUserInfo = async (req, res) => {
     const { username } = req.body;
-    const user = await fetchUserInfo(username);
-    if (!user) {
-        res.status(400).send({ error: 'user not found' });
-    } else {
-        res.status(200).send(user);
+    try {
+        const user = await fetchUserInfo(username);
+        if (!user) {
+            res.status(400).send({ error: 'user not found' });
+        } else {
+            res.status(200).send(user);
+        }
+    } catch (error) {
+        res.status(500).send('error: ' + error);
     }
 }
 
@@ -113,39 +117,11 @@ const userUpdate = async (req, res) => {
     const { email, phone, city, region, fullName } = req.body;
     const result = await updateUser(username, email, phone, city, region, fullName);
     if (result.success) {
-        res.status(200).send(result.message);
+        res.status(200).json(result.message);
     } else {
-        res.status(400).send(result.message);
+        res.status(400).json(result.message);
     }
 }
-
-// moved to messageController.js
-
-/* const sendMessageToUser = async (req, res) => {
-    const { username: sender } = req.user;
-    const { receiver, related_item, message } = req.body;
-    try {
-        const result = await sendMessage(sender, receiver, related_item, message);
-        if (result.success) {
-            res.status(201).send(result.message);
-        } else {
-            res.status(400).send(result.message);
-        }
-    } catch (error) {
-        res.status(500).send('error: ' + error);
-        console.log(error, " in userController")
-    }
-}
-
-const fetchMessagesByUser = async (req, res) => {
-    const username = req.body.username;
-    const messages = await fetchChatrooms(username);
-    if (!messages) {
-        res.status(400).send('no messages found');
-    } else {
-        res.status(200).send(messages);
-    }
-} */
 
 const getCurrentUser = async (req, res) => {
     const { username } = req.user;

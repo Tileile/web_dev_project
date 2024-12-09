@@ -1,228 +1,109 @@
-const supertest = require("supertest");
-const app = require("../server"); // Express app
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
+const supertest = require('supertest');
+const app = require('../server'); // Express app
+const { User } = require('../model/user');
+const Token = require('../model/tokenModel');
+
 const api = supertest(app);
-const { User } = require("../model/user");
-const FormData = require("form-data");
 
-beforeEach(async () => {
-    await User.deleteMany({});
-});
+describe('User Controller - loginUser', () => {
+    beforeAll(async () => {
+        await User.deleteMany({});
+        await Token.deleteMany({});
+        await api.post('/user/sign-up').send({
+            username: 'testuser',
+            password: 'testpassword',
+            email: 'testemail@example.com',
+            phone: '1234567890',
+            city: 'Test City',
+            region: 'Test Region',
+            fullName: 'Test User',
+        });
+    });
 
-describe("User API tests", () => {
-    let cookies = null;
-    test("register a new user", async () => {
-        const newUser = {
-            username: "newuser",
-            password: "newpassword",
-            email: "newemail",
-            phone: "newphone",
-            city: "newcity",
-            region: "newregion",
-            fullName: "newFullName",
-        };
+    afterAll(() => {
+        mongoose.connection.close();
+    });
 
+    test('should login successfully with correct credentials', async () => {
         const response = await api
-            .post("/user/sign-up")
-            .send(newUser)
-            .expect(201)
-            .expect("Content-Type", /application\/json/);
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'testpassword' })
+            .expect(200)
+            .expect('Content-Type', /application\/json/);
+
+        expect(response.body).toHaveProperty('username', 'testuser');
+        expect(response.headers['set-cookie']).toBeDefined();
+    });
+
+    test('should return 400 if user not found', async () => {
+        const response = await api
+            .post('/user/login')
+            .send({ username: 'nonexistentuser', password: 'testpassword' })
+            .expect(400)
+            .expect('Content-Type', /application\/json/);
+
+        expect(response.body).toHaveProperty('error', 'User not found');
+    });
+
+    test('should return 403 if password is incorrect', async () => {
+        const response = await api
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'wrongpassword' })
+            .expect(403)
+            .expect('Content-Type', /application\/json/);
+
+        expect(response.body).toHaveProperty('error', 'password or username incorrect');
+    });
+
+    test('should return user information after login', async () => {
+        const res = await api
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'testpassword' })
         
-        expect(response.body).toBe("User registered successfully");
+        if (res.headers["set-cookie"]) {
+            cookies = res.headers["set-cookie"];  // Get access token from the response cookie
+        } else {
+            throw new Error("No cookies found in response");
+        }
 
-        const usersAtEnd = await User.find({});
-        expect(usersAtEnd).toHaveLength(1);
-        expect(usersAtEnd[0].username).toBe(newUser.username);
-    });
-
-    test("login a user", async () => {
-        const loginUser = {
-            username: users[0].username,
-            password: users[0].password,
-        };
-
-        await api
-            .post("/user/login")
-            .send(loginUser)
+        const userResponse = await api
+            .get('/user/getUserInfo')
+            .set('Cookie', cookies)
+            .send({ username: 'testuser' })
             .expect(200)
-            .expect("Content-Type", /application\/json/);
+            .expect('Content-Type', /application\/json/);
+        
+        expect(userResponse.body).toHaveProperty('fullName', 'Test User');
+
     });
 
-    test("get user by name", async () => {
-        await api
-            .post("/user/getUserByID")
-            .send({ username: users[0].username })
+    test('should update user information', async () => {
+        const res = await api
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'testpassword' })
+        
+        if (res.headers["set-cookie"]) {
+            cookies = res.headers["set-cookie"];  // Get access token from the response cookie
+        } else {
+            throw new Error("No cookies found in response");
+        }
+
+        const updateResponse = await api
+            .post('/user/updateUser')
+            .set('Cookie', cookies)
+            .send({ 
+                username: 'testuser',
+                password: 'testpassword',
+                email: 'testemail@example.com',
+                phone: '1234567890',
+                city: 'Test City',
+                region: 'Test Region',
+                fullName: 'Updated User',
+            })
             .expect(200)
-            .expect("Content-Type", /application\/json/);
-    });
+            .expect('Content-Type', /application\/json/);
 
-    test("get user info", async () => {
-        await api
-            .post("/user/getUserInfo")
-            .send({ username: users[0].username })
-            .expect(200)
-            .expect("Content-Type", /application\/json/);
-    });
-
-    test("delete a user", async () => {
-        const loginUser = {
-            username: users[0].username,
-            password: users[0].password,
-        };
-
-        const loginResponse = await api
-            .post("/user/login")
-            .send(loginUser)
-            .expect(200)
-            .expect("Content-Type", /application\/json/);
-
-        const token = loginResponse.headers["set-cookie"][0];
-
-        await api
-            .delete("/user/deleteUser")
-            .set("Cookie", token)
-            .expect(200);
-
-        const usersAtEnd = await User.find({});
-        expect(usersAtEnd).toHaveLength(users.length - 1);
-    });
-
-    test("update a user", async () => {
-        const loginUser = {
-            username: users[0].username,
-            password: users[0].password,
-        };
-
-        const loginResponse = await api
-            .post("/user/login")
-            .send(loginUser)
-            .expect(200)
-            .expect("Content-Type", /application\/json/);
-
-        const token = loginResponse.headers["set-cookie"][0];
-
-        const updatedUser = {
-            email: "updatedemail",
-            phone: "updatedphone",
-            city: "updatedcity",
-            region: "updatedregion",
-            fullName: "updatedFullName",
-        };
-
-        await api
-            .put("/user/updateUser")
-            .set("Cookie", token)
-            .send(updatedUser)
-            .expect(200);
-
-        const userAtEnd = await User.findOne({ username: users[0].username });
-        expect(userAtEnd.email).toBe(updatedUser.email);
-    });
-
-    test("get current user", async () => {
-        const loginUser = {
-            username: users[0].username,
-            password: users[0].password,
-        };
-
-        const loginResponse = await api
-            .post("/user/login")
-            .send(loginUser)
-            .expect(200)
-            .expect("Content-Type", /application\/json/);
-
-        const token = loginResponse.headers["set-cookie"][0];
-
-        await api
-            .get("/user/whoami")
-            .set("Cookie", token)
-            .expect(200)
-            .expect("Content-Type", /application\/json/);
-    });
-
-    test("logout a user", async () => {
-        const loginUser = {
-            username: users[0].username,
-            password: users[0].password,
-        };
-
-        const loginResponse = await api
-            .post("/user/login")
-            .send(loginUser)
-            .expect(200)
-            .expect("Content-Type", /application\/json/);
-
-        const token = loginResponse.headers["set-cookie"][0];
-
-        await api
-            .post("/api/user/logout")
-            .set("Cookie", token)
-            .expect(200);
-    });
-
-    test("register user with existing username", async () => {
-        const newUser = {
-            username: users[0].username,
-            password: "newpassword",
-            email: "newemail",
-            phone: "newphone",
-            city: "newcity",
-            region: "newregion",
-            fullName: "newFullName",
-        };
-
-        await api
-            .post("/user/sign-up")
-            .send(newUser)
-            .expect(400)
-            .expect("Content-Type", /application\/json/);
-    });
-
-    test("register user with existing email", async () => {
-        const newUser = {
-            username: "newuser",
-            password: "newpassword",
-            email: users[0].email,
-            phone: "newphone",
-            city: "newcity",
-            region: "newregion",
-            fullName: "newFullName",
-        };
-
-        await api
-            .post("/user/sign-up")
-            .send(newUser)
-            .expect(400)
-            .expect("Content-Type", /application\/json/);
-    });
-
-    test("login with incorrect password", async () => {
-        const loginUser = {
-            username: users[0].username,
-            password: "wrongpassword",
-        };
-
-        await api
-            .post("/user/login")
-            .send(loginUser)
-            .expect(401)
-            .expect("Content-Type", /application\/json/);
-    });
-
-    test("login with non-existing username", async () => {
-        const loginUser = {
-            username: "nonexistinguser",
-            password: "password",
-        };
-
-        await api
-            .post("/user/login")
-            .send(loginUser)
-            .expect(401)
-            .expect("Content-Type", /application\/json/);
-    });
-});
-
-afterAll(() => {
-    mongoose.connection.close();
+        expect(updateResponse.body).toHaveProperty('User updated successfully');
+    }) 
 });

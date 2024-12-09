@@ -1,6 +1,8 @@
 const connectDB = require("./config/db");
 const express = require('express');
 const cors = require('cors');
+const swaggerUI = require('swagger-ui-express');
+const swaggerSpec = require('./swaggerConfig');
 const mongoose = require('mongoose');
 const { sendSystemMessage, sendMessage, flagChatroomRead, fetchUnreadCount } = require('./model/messageModel');
 const cookieParser = require('cookie-parser');
@@ -37,6 +39,7 @@ app.use('/api/categories', categoryRouter)
 app.use('/api/locations', locationRoutes)
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 /*
 const port = process.env.PORT || 4000;
 // Start the server
