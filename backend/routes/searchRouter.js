@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const { getItemsByQuery } = require("../controllers/searchControllers");
-
 /**
  * @swagger
  * /api/search:
@@ -18,36 +17,49 @@ const { getItemsByQuery } = require("../controllers/searchControllers");
  *         schema:
  *           type: string
  *         description: Search term (e.g., item title or description).
+ *         example: "Winter Jacket"
+ *       - in: query
+ *         name: condition
+ *         required: false
+ *         schema:
+ *           type: string
+ *         description: Condition of the item (e.g., new, used).
+ *         example: "new"
  *       - in: query
  *         name: city
  *         required: false
  *         schema:
  *           type: string
  *         description: City to filter items by.
+ *         example: "Rovaniemi"
  *       - in: query
  *         name: region
  *         required: false
  *         schema:
  *           type: string
  *         description: Region to filter items by.
+ *         example: "Lapland"
  *       - in: query
- *         name: category
+ *         name: mainCategory
  *         required: false
  *         schema:
  *           type: string
  *         description: Main category to filter items by.
+ *         example: "Apparel & Accessories"
  *       - in: query
  *         name: subCategory1
  *         required: false
  *         schema:
  *           type: string
  *         description: Sub-category 1 to filter items by.
+ *         example: "Clothing"
  *       - in: query
  *         name: subCategory2
  *         required: false
  *         schema:
  *           type: string
  *         description: Sub-category 2 to filter items by.
+ *         example: "Outerwear"
  *       - in: query
  *         name: sortOrder
  *         required: false
@@ -55,7 +67,7 @@ const { getItemsByQuery } = require("../controllers/searchControllers");
  *           type: string
  *           enum: [asc, desc]
  *         default: desc
- *         description: Sort order for results.
+ *         description: Sort order for results (ascending or descending).
  *       - in: query
  *         name: sortBy
  *         required: false
@@ -94,7 +106,7 @@ const { getItemsByQuery } = require("../controllers/searchControllers");
  *                   type: integer
  *                   description: Total number of items matching the query.
  *       400:
- *         description: Invalid query parameters.
+ *         description: Invalid query parameters (e.g., missing or incorrect).
  *       500:
  *         description: Internal server error.
  *     tags:
@@ -105,3 +117,4 @@ const { getItemsByQuery } = require("../controllers/searchControllers");
 router.get('/', getItemsByQuery);
 
 module.exports = router;
+

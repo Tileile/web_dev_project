@@ -13,6 +13,7 @@ const { authenticate, checkRefreshToken } = require('../middleware/verifyToken')
  * /api/profile/items/{userId}:
  *   get:
  *     summary: Get items by user ID
+ *     description: Retrieve a list of items from a user
  *     tags: [Profile]
  *     parameters:
  *       - in: path
@@ -46,13 +47,16 @@ router.use(authenticate, checkRefreshToken)
  * @swagger
  * /api/profile/items/:
  *   delete:
- *     summary: Delete all items by user ID
+ *     summary: Delete all items from user logged in
  *     tags: [Profile]
+ *     security:
+ *     - cookieAuth: []
+ *     description: Authentication required, you need to be logged in.
  *     responses:
  *       204:
  *         description: Items deleted successfully
  *       400:
- *         description: Invalid user ID format
+ *         description: Invalid request
  *       403:
  *         description: Access denied
  *       404:

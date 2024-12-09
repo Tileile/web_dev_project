@@ -7,10 +7,32 @@ const {
   createItem,
   updateItem,
   deleteItem,
+  getItemsByUserId,
+  deleteAlltemsByUserId
 } = require("../controllers/itemController")
 const { authenticate, checkRefreshToken } = require('../middleware/verifyToken');
 
 // /api/item/
+
+/**
+ * @swagger
+ * /api/item:
+ *   get:
+ *     summary: Get all items
+ *     tags: [Items]
+ *     responses:
+ *       200:
+ *         description: List of all items
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Item'
+ *       500:
+ *         description: Failed to fetch all items
+ */
+router.get('/', getAllItems)
 
 /**
  * @swagger
@@ -50,6 +72,9 @@ router.use(authenticate, checkRefreshToken)
  *   post:
  *     summary: Create a new item
  *     tags: [Items]
+ *     description: "Authentication is required to create a new item. Please log in first."
+ *     security:
+ *       - cookieAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -58,8 +83,40 @@ router.use(authenticate, checkRefreshToken)
  *             type: object
  *             properties:
  *               metadata:
- *                 type: string
- *                 description: JSON string containing item metadata
+ *                 type: object
+ *                 properties:
+ *                   title:
+ *                     type: string
+ *                     example: "Bike"
+ *                   description:
+ *                     type: string
+ *                     example: "A high-quality mountain bike suitable for all terrains. 27.5-inch wheels, front suspension, and a lightweight aluminum frame."
+ *                   price:
+ *                     type: number
+ *                     example: 533.00
+ *                   city:
+ *                     type: string
+ *                     example: "Espoo"
+ *                   region:
+ *                     type: string
+ *                     example: "Uusimaa"
+ *                   condition:
+ *                     type: string
+ *                     example: "worn"
+ *                   mainCategory:
+ *                     type: string
+ *                     example: "Sporting Goods"
+ *                   subCategory1:
+ *                     type: string
+ *                     example: "Athletics"
+ *                   subCategory2:
+ *                     type: string
+ *                     example: "American Football"
+ *                   tags:
+ *                     type: array
+ *                     items:
+ *                       type: string
+ *                     example: ["mountain bike", "cycling", "sports"]
  *               images:
  *                 type: array
  *                 items:
@@ -87,6 +144,9 @@ router.post("/", upload.array('images', 5), createItem)
  *   put:
  *     summary: Update an existing item
  *     tags: [Items]
+ *     description: "Authentication is required to update item. Please log in first."
+ *     security:
+ *       - cookieAuth: []
  *     parameters:
  *       - in: path
  *         name: itemId
@@ -102,8 +162,40 @@ router.post("/", upload.array('images', 5), createItem)
  *             type: object
  *             properties:
  *               metadata:
- *                 type: string
- *                 description: JSON string containing item metadata
+ *                 type: object
+ *                 properties:
+ *                   title:
+ *                     type: string
+ *                     example: "Bike"
+ *                   description:
+ *                     type: string
+ *                     example: "A high-quality mountain bike suitable for all terrains. 27.5-inch wheels, front suspension, and a lightweight aluminum frame."
+ *                   price:
+ *                     type: number
+ *                     example: 533.00
+ *                   city:
+ *                     type: string
+ *                     example: "Espoo"
+ *                   region:
+ *                     type: string
+ *                     example: "Uusimaa"
+ *                   condition:
+ *                     type: string
+ *                     example: "worn"
+ *                   mainCategory:
+ *                     type: string
+ *                     example: "Sporting Goods"
+ *                   subCategory1:
+ *                     type: string
+ *                     example: "Athletics"
+ *                   subCategory2:
+ *                     type: string
+ *                     example: "American Football"
+ *                   tags:
+ *                     type: array
+ *                     items:
+ *                       type: string
+ *                     example: ["mountain bike", "cycling", "sports"]
  *               images:
  *                 type: array
  *                 items:
@@ -133,6 +225,9 @@ router.put('/:itemId', upload.array('images', 5), updateItem)
  *   delete:
  *     summary: Delete an item by ID
  *     tags: [Items]
+ *     description: "Authentication is required to delete item. Please log in first."
+ *     security:
+ *       - cookieAuth: []
  *     parameters:
  *       - in: path
  *         name: itemId
@@ -154,24 +249,5 @@ router.put('/:itemId', upload.array('images', 5), updateItem)
  */
 router.delete('/:itemId', deleteItem)
 
-/**
- * @swagger
- * /api/item:
- *   get:
- *     summary: Get all items
- *     tags: [Items]
- *     responses:
- *       200:
- *         description: List of all items
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 $ref: '#/components/schemas/Item'
- *       500:
- *         description: Failed to fetch all items
- */
-router.get('/', getAllItems)
 
 module.exports = router;
