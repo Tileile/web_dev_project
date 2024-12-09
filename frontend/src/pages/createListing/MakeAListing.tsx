@@ -235,7 +235,8 @@ export default function MakeAListing() {
     
 
     return (
-        <div className='h-full items-center justify-center flex flex-col mb-16 mt-16'>
+        <div className='h-full items-center justify-center flex flex-col bg-hint-of-green dark:bg-light-green'>
+            <h1 className='text-3xl font-bold underline border-black my-4'>Create a Listing</h1>
             <div className='w-3/4 flex flex-col md:flex-row justify-center items-center'>
 
             <ImageUploader images={state.images} handleImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />

@@ -4,13 +4,16 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
         'dark-green': '#16423C',
         'light-green': '#6A9C89',
-        'accent-bg': '#C4DAD2',
-        'main-bg': '#E9EFEC'
+        'avg-green': '#88BDA6',
+        'accent-bg': '#afdbcb',
+        'hint-of-green': '#e6f5ed',
+        'main-bg': '#dcdedd'
       }
     },
   },

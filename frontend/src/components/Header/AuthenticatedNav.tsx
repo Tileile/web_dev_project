@@ -23,7 +23,7 @@ const AuthenticatedNav = () => {
                         </span>
                     )}
                 <ul
-                    className={`absolute z-[-1] bg-dark-green rounded-b space-y-4 py-4 px-4 transition-all ease-in duration-300 top-full
+                    className={`absolute z-[-1] bg-avg-green dark:bg-dark-green rounded-b space-y-4 py-4 px-4 transition-all ease-in duration-300 top-full
                     ${isMenuOpen ? 'translate-y-0' : 'translate-y-[-100%]'} right-0`}
                     // this onclick makes sure that the menu closes when anything inside of it is clicked
                     onClick={menuToggle}

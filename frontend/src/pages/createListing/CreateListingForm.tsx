@@ -45,7 +45,7 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
         <>
             <form
                 onSubmit={submitForm}
-                className="flex flex-col w-full max-w-md p-6 space-y-5 items-center bg-main-bg rounded"
+                className="flex flex-col w-full max-w-md p-6 space-y-5 my-2 items-center bg-accent-bg dark:bg-accent-bg rounded"
             >
                 {fields.map((field) => (
                     <div key={field.name} className="w-full flex flex-col">
@@ -113,12 +113,12 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
                 <div className="w-1/2 flex items-center justify-between gap-3">
                     <button
                         type="submit"
-                        className="w-1/2 rounded bg-light-green"
+                        className="w-1/2 rounded bg-light-green hover:bg-dark-green hover:text-white overflow-hidden"
                     >
                         submit
                     </button>
                     <button
-                        className="w-1/2 rounded bg-gray-300"
+                        className="w-1/2 rounded bg-gray-300 hover:bg-gray-500 overflow-hidden"
                         onClick={() => navigate(-1)}
                     >
                         cancel

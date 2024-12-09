@@ -18,7 +18,7 @@ const SearchBox = ({ query }: { query: string | null }) => {
     };
 
     return (
-        <form className='flex flex-1' onSubmit={(e) => handleSearch(e)}>
+        <form className='flex flex-1 border border-black rounded-2xl' onSubmit={(e) => handleSearch(e)}>
             <input
                 className="w-full rounded-l-2xl pl-3"
                 type="text"

@@ -45,7 +45,7 @@ const InputField: React.FC<InputFieldProps> = ({ fields, state, categories, hand
         <>
             <form
                 onSubmit={submitForm}
-                className="flex flex-col w-full max-w-md p-6 space-y-5 items-center bg-main-bg rounded"
+                className="flex flex-col w-full max-w-md p-6 space-y-5 items-center bg-main-bg dark:bg-avg-green rounded"
             >
                 {fields.map((field) => (
                     <div key={field.name} className="w-full flex flex-col">
@@ -113,12 +113,12 @@ const InputField: React.FC<InputFieldProps> = ({ fields, state, categories, hand
                 <div className="w-1/2 flex items-center justify-between gap-3">
                     <button
                         type="submit"
-                        className="w-1/2 rounded bg-light-green"
+                        className="w-1/2 rounded bg-light-green dark:bg-accent-bg overflow-hidden"
                     >
                         submit
                     </button>
                     <button
-                        className="w-1/2 rounded bg-gray-300"
+                        className="w-1/2 rounded bg-gray-300 overflow-hidden"
                         onClick={() => navigate(-1)}
                         type="button"
                     >

@@ -142,13 +142,13 @@ function Messages() {
             key={room._id}
             onClick={() => joinRoom(room._id)}
             className={`cursor-pointer p-3 rounded-lg transition-all duration-200 ease-in-out 
-                        ${state.selectedRoom?._id === room._id ? 'bg-blue-100 font-semibold' : 'hover:bg-gray-200'} 
+                        ${state.selectedRoom?._id === room._id ? 'bg-blue-100 dark:bg-blue-400 font-semibold' : 'hover:bg-gray-200 dark:hover:bg-blue-700'} 
                         flex items-center justify-between`}
             aria-label={`Chat room with ${room.participants.filter((p) => p !== state.user).join(', ')}`}
         >
             <span className="truncate">{room.participants.filter((p) => p !== state.user)}</span>
             {state.selectedRoom?._id === room._id && (
-                <span className="text-xs text-blue-500">Selected</span>
+                <span className="text-xs text-blue-500 dark:text-blue-400">Selected</span>
             )}
         </li>
     ));
@@ -160,10 +160,10 @@ function Messages() {
     }, [state.messages, state.selectedRoom]);
 
     return (
-        <div className="flex flex-col md:flex-row h-screen max-h-[800px] relative z-10 bg-white mb-24">
+        <div className="flex flex-col md:flex-row h-screen max-h-[800px] relative z-10 bg-white dark:bg-accent-bg mb-24">
             {/* Chatrooms List (Sidebar) */}
             <div
-                className={`absolute md:static md:w-1/4 w-1/2 max-w-[300px] h-full border-r border-gray-300 p-4 bg-gray-100 transform ${showChatRooms ? 'left-0' : '-left-full md:left-0'
+                className={`absolute md:static md:w-1/4 w-1/2 max-w-[300px] h-full border-r border-gray-300 p-4 bg-gray-100 dark:bg-gray-500 transform ${showChatRooms ? 'left-0' : '-left-full md:left-0'
                     } transition-all duration-300 z-20`}
                 aria-label="Chatrooms List"
             >
@@ -174,7 +174,7 @@ function Messages() {
                 >
                     Close
                 </button>
-                <h3 className="text-lg font-bold mb-4">Chat Rooms</h3>
+                <h3 className="text-lg dark:text-white font-bold mb-4">Chat Rooms</h3>
                 <ul className="space-y-2">
                     {chatRoomList}
                 </ul>

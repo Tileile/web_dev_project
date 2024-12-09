@@ -23,6 +23,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
   navigate,
   isLoading
 }) => {
+  const theme = useTheme();
   return (
     <div>
       <form className="px-8" onSubmit={handleSubmit}>
@@ -35,7 +36,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           className={`
           w-3/4 mx-auto text-white 
           rounded-lg mt-2 p-2 flex flex-col items-center
-          hover:bg-dark-green bg-light-green shadow-md font-bold
+          hover:bg-dark-green bg-light-green dark:hover:bg-accent-bg dark:bg-hint-of-green shadow-md font-bold
           ${isLoading ? "cursor-not-allowed bg-gray-400" : "hover:bg-dark-green"}
           `}
           type="submit"

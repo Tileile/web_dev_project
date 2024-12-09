@@ -78,7 +78,7 @@ const Listing: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg rounded-2xl">
+        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg dark:bg-gray-400 rounded-2xl">
             {/* Listing */}
             {listing && (
                 <div className="relative">
@@ -86,7 +86,7 @@ const Listing: React.FC = () => {
                     {listing && (
                         <div>
                             <span
-                                className="cursor-pointer text-blue-500"
+                                className="cursor-pointer text-blue-500 dark:text-blue-700"
                                 onClick={() => navigate(`/search?query=&category=${encodeURIComponent(listing.mainCategory)}`)}
                             >
                                 {listing.mainCategory}
@@ -95,7 +95,7 @@ const Listing: React.FC = () => {
                                 <>
                                     <span className="text-black"> / </span>
                                     <span
-                                        className="cursor-pointer text-blue-500"
+                                        className="cursor-pointer text-blue-500 dark:text-blue-700"
                                         onClick={() => navigate(`/search?query=&subCategory1=${encodeURIComponent(listing.subCategory1)}`)}
                                     >
                                         {listing.subCategory1 && listing.subCategory1}
@@ -106,7 +106,7 @@ const Listing: React.FC = () => {
                                 <>
                                     <span className="text-black"> / </span>
                                     <span
-                                        className="cursor-pointer text-blue-500"
+                                        className="cursor-pointer text-blue-500 dark:text-blue-700"
                                         onClick={() => navigate(`/search?query=&subCategory2=${encodeURIComponent(listing.subCategory2)}`)}
                                     >
                                         {listing.subCategory2}
@@ -172,9 +172,9 @@ const Listing: React.FC = () => {
                             <p><strong>Location:</strong> {listing.city}, {listing.region}</p>
                             {data.user && (
                                 <>
-                                    <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
+                                    <button className="mt-10 p-2 bg-hint-of-green hover:bg-accent-bg dark:bg-avg-green dark:hover:bg-dark-green dark:hover:text-white rounded-2xl w-32 text-nowrap">Make an offer</button>
                                     <button
-                                        className="mt-1 p-2 bg-light-green rounded-2xl w-32 text-nowrap"
+                                        className="mt-1 p-2 bg-light-green hover:bg-dark-green hover:text-white rounded-2xl w-32 text-nowrap"
                                         onClick={() => setShowContactSeller(true)}
                                     >
                                         Contact seller
