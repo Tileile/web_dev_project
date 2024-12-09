@@ -19,7 +19,7 @@ type Action =
     | { type: 'SET_CHAT_ROOMS'; payload: ChatRoom[] }
     | { type: 'SET_MESSAGES'; payload: ChatMessage[] }
     | { type: 'ADD_MESSAGE'; payload: ChatMessage }
-    | { type: 'UPDATE_SELECTED_ROOM'; payload: ChatRoom }
+    | { type: 'UPDATE_SELECTED_ROOM'; payload: { roomId: string; newTitle: string } }
     | { type: 'SET_SELECTED_ROOM'; payload: ChatRoom | null }
     | { type: 'SET_SOCKET'; payload: Socket };
 
@@ -34,12 +34,22 @@ const reducer = (state: State, action: Action): State => {
             return { ...state, messages: action.payload };
         case 'ADD_MESSAGE':
             return { ...state, messages: [...state.messages, action.payload] };
-        case 'UPDATE_SELECTED_ROOM':
-            return { ...state, selectedRoom: action.payload };
         case 'SET_SELECTED_ROOM':
             return { ...state, selectedRoom: action.payload, messages: [] };
         case 'SET_SOCKET':
             return { ...state, socket: action.payload };
+        case 'UPDATE_SELECTED_ROOM':
+            return {
+                ...state,
+                chatRooms: state.chatRooms.map(room =>
+                    room._id === action.payload.roomId
+                        ? { ...room, title: action.payload.newTitle }
+                        : room
+                ),
+                selectedRoom: state.selectedRoom?._id === action.payload.roomId
+                    ? { ...state.selectedRoom, title: action.payload.newTitle }
+                    : state.selectedRoom
+            };
         default:
             return state;
     }
@@ -96,12 +106,16 @@ function Messages() {
             });
 
             socket.on('updateChatroomTitle', (newTitle: string) => {
-                console.log('Chatroom title updated:', newTitle);
                 if (state.selectedRoom) {
                     dispatch({
                         type: 'UPDATE_SELECTED_ROOM',
-                        payload: { ...state.selectedRoom, title: newTitle },
+                        payload: {
+                            roomId: state.selectedRoom._id,
+                            newTitle
+                        }
                     });
+                    console.log('state : ', state);
+                    joinRoom(state.selectedRoom._id);
                 }
             });
         }
@@ -139,6 +153,8 @@ function Messages() {
             fetchRoomMessages(roomId);
             dispatch({ type: 'SET_SELECTED_ROOM', payload: room });
             setShowChatRooms(false); // Close chatrooms list on mobile
+            console.log('Selected Room: ', state.selectedRoom);
+            console.log('chatrooms: ', state.chatRooms);
         }
     };
 
