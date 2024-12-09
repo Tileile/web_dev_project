@@ -5,24 +5,88 @@ const { authenticate, checkRefreshToken } = require('../middleware/verifyToken')
 
 /**
  * @swagger
- * /user/sign-up:
- *  post:
- *   summary: Register a new user
- *   respones:
- *   200:
- *   description: User registered successfully
+ * components:
+ *   schemas:
+ *     User:
+ *       type: object
+ *       properties:
+ *         username:
+ *           type: string
+ *         hashedPassword:
+ *           type: string
+ *         email:
+ *           type: string
+ *         phone:
+ *           type: string
+ *         city:
+ *           type: string
+ *         region:
+ *           type: string
+ *         fullName:
+ *           type: string
  */
 
+/**
+ * @swagger
+ * /user/sign-up:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               phone:
+ *                 type: string
+ *               city:
+ *                 type: string
+ *               region:
+ *                 type: string
+ *               fullName:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       400:
+ *         description: Invalid request
+ *       500:
+ *         description: Server error
+ */
 router.post('/sign-up', registerUser);
 
 /**
  * @swagger
  * /user/login:
- * post:
- * summary: Login a user
- * responses:
- * 200:
- * description: User logged in successfully
+ *   post:
+ *     summary: Login a user
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: User logged in successfully
+ *       400:
+ *         description: Invalid username or password
+ *       500:
+ *         description: Server error
  */
 router.post('/login', loginUser);
 
@@ -32,70 +96,138 @@ router.use(authenticate, checkRefreshToken)
 /**
  * @swagger
  * /user/getUserID:
- * post:
- * summary: Get user ID by username
- * responses:
- * 200:
- * description: User ID found
+ *   post:
+ *     summary: Get user ID by username
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: User ID found
+ *       400:
+ *         description: User not found
+ *       500:
+ *         description: Server error
  */
-router.post('/getUserID',  getUserByName);
-
+router.post('/getUserID', getUserByName);
 
 /**
  * @swagger
  * /user/deleteUser:
- * post:
- * summary: Delete a user
- * responses:
- * 200:
- * description: User deleted successfully
+ *   post:
+ *     summary: Delete a user
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: User deleted successfully
+ *       400:
+ *         description: User not found
+ *       500:
+ *         description: Server error
  */
 router.post('/deleteUser', userDelete);
 
 /**
  * @swagger
  * /user/updateUser:
- * post:
- * summary: Update user information
- * responses:
- * 200:
- * description: User information updated
+ *   post:
+ *     summary: Update user information
+ *     tags: [Users]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *               phone:
+ *                 type: string
+ *               city:
+ *                 type: string
+ *               region:
+ *                 type: string
+ *               fullName:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: User information updated
+ *       400:
+ *         description: Invalid request
+ *       500:
+ *         description: Server error
  */
 router.post('/updateUser', userUpdate);
 
 /**
  * @swagger
  * /user/logout:
- * post:
- * summary: Logout a user
- * responses:
- * 200:
- * description: User logged out successfully
+ *   post:
+ *     summary: Logout a user
+ *     tags: [Users]
+ *     responses:
+ *       204:
+ *         description: User logged out successfully
+ *       500:
+ *         description: Server error
  */
 router.post('/logout', logoutUser);
-
 
 /**
  * @swagger
  * /user/getUserInfo:
- * get:
- * summary: Get user information
- * responses:
- * 200:
- * description: User information found
+ *   get:
+ *     summary: Get user information
+ *     tags: [Users]
+ *     responses:
+ *       200:
+ *         description: User information found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/User'
+ *       400:
+ *         description: User not found
+ *       500:
+ *         description: Server error
  */
 router.get('/getUserInfo', getUserInfo);
 
 /**
- *  @swagger
+ * @swagger
  * /user/whoami:
- * get:
- * summary: Get current user information
- * responses:
- * 200:
- * description: Current user information found
+ *   get:
+ *     summary: Get current user information
+ *     tags: [Users]
+ *     responses:
+ *       200:
+ *         description: Current user information found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/User'
+ *       400:
+ *         description: User not found
+ *       500:
+ *         description: Server error
  */
-
-router.get("/whoami", getCurrentUser);
+router.get('/whoami', getCurrentUser);
 
 module.exports = router;

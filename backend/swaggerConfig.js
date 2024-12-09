@@ -121,6 +121,39 @@ const options = {
             }
           },
           required: ['name']
+        },
+        User: {
+            type: 'object',
+            properties: {
+              username: {
+                type: 'string',
+                required: true
+              },
+              hashedPassword: {
+                type: 'string',
+                required: true
+              },
+              email: {
+                type: 'string',
+                required: true
+              },
+              phone: {
+                type: 'string',
+                required: true
+              },
+              city: {
+                type: 'string',
+                required: true
+              },
+              region: {
+                type: 'string',
+                required: true
+              },
+              fullName: {
+                type: 'string',
+                required: true
+              }
+            }
         }
       }
     }

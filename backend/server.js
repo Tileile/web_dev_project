@@ -1,8 +1,6 @@
 const connectDB = require("./config/db");
 const express = require('express');
 const cors = require('cors');
-const swaggerUI = require('swagger-ui-express');
-const swaggerSpec = require('./swaggerConfig');
 const mongoose = require('mongoose');
 const { sendSystemMessage, sendMessage, flagChatroomRead, fetchUnreadCount } = require('./model/messageModel');
 const cookieParser = require('cookie-parser');
