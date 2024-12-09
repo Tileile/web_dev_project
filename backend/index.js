@@ -19,48 +19,75 @@ io.on('connection', (socket) => {
     console.log('New client connected');
     //register the user to the socket
     socket.on('register', (username) => {
-        socket.username = username;
-        socket.join(username);
+      socket.username = username;
+      socket.join(username);
     });
-
+  
     socket.on('joinRoom', (data) => {
-        //console.log('Room joined:', data);
-        socket.join(data.roomId);
-        flagChatroomRead(data.roomId, data.username);
-        io.to(data.username).emit('updateNotifications', fetchUnreadCount(data.username));
+      //console.log('Room joined:', data);
+      socket.join(data.roomId);
+      flagChatroomRead(data.roomId, data.username);
+      io.to(data.username).emit('updateNotifications', fetchUnreadCount(data.username));
     });
-
+    socket.on('leaveRoom', (data) => {
+      console.log('Room left:', data);
+      socket.leave(data);
+    });
+  
     socket.on('chatMessage', async (data) => {
-
-        // Save the message to the database
-        try {
-            const result = await sendMessage(data.sender, data.receiver, data.related_item, data.message);
-
-            // Emit the message to the chatroom
-            io.emit('receiveMessage', data);
-
-            // Check if the receiver is in the chatroom
-            const clients = await io.in(data.roomId).fetchSockets();
-            const receiverInRoom = clients.some(clientSocket => clientSocket.username === data.receiver);
-            if (receiverInRoom) {
-                await flagChatroomRead(data.roomId, data.receiver);
-                const unreadCount = await fetchUnreadCount(data.receiver);
-                io.to(data.receiver).emit('updateNotifications', unreadCount);
-            }
-            else {
-                // If the receiver is not in the chatroom, emit the message to the user-specific room
-                const unreadCount = await fetchUnreadCount(data.receiver);
-                io.to(data.receiver).emit('updateNotifications', unreadCount);
-            }
-        } catch (error) {
-            console.error('Error saving message:', error);
+  
+      // Save the message to the database
+      try {
+        const result = await sendMessage(data.sender, data.receiver, data.related_item, data.message);
+  
+        // Emit the message to the chatroom
+        io.to(data.roomId).emit('receiveMessage', data);
+  
+        // Ensure receiver is in the room
+        socket.join(data.roomId);
+  
+        // Check if the receiver is in the chatroom
+        const clients = await io.in(data.roomId).fetchSockets();
+        const receiverInRoom = clients.some(clientSocket => clientSocket.username === data.receiver);
+        if (receiverInRoom) {
+          await flagChatroomRead(data.roomId, data.receiver);
+          const unreadCount = await fetchUnreadCount(data.receiver);
+          io.to(data.receiver).emit('updateNotifications', unreadCount);
         }
+        else {
+          // If the receiver is not in the chatroom, emit the message to the user-specific room
+          const unreadCount = await fetchUnreadCount(data.receiver);
+          io.to(data.receiver).emit('updateNotifications', unreadCount);
+        }
+      } catch (error) {
+        console.error('Error saving message:', error);
+      }
     });
-
+  
+    socket.on('chatroomTitleChange', async (data) => {
+      console.log('Chatroom title change:', data);
+      io.emit('updateChatroomTitle', data.title);
+    
+      // Emit a chat message to the room with the new title
+      const chatMessage = {
+        message: `The chatroom title has been changed to: ${data.title}`,
+        timestamp: new Date(),
+        related_item: data.related_item
+      };
+  
+      // save the system message to the database
+      const result = await sendSystemMessage([data.sender, data.receiver], data.related_item, chatMessage.message);
+      if (!result.success) {
+        console.error('Error sending system message');
+      }
+      io.to(data.roomId).emit('receiveUpdateMessage', chatMessage);
+    });
+      
+  
     socket.on('disconnect', () => {
-        console.log('Client disconnected');
+      console.log('Client disconnected');
     });
-});
+  });
 
 server.listen(config.PORT, () => {
     logger.info(`Server running on port ${config.PORT}`)
