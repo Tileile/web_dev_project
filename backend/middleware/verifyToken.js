@@ -13,6 +13,7 @@ const authenticate = (req, res, next) => {
     try {
         const decoded = jwt.verify(req.cookies.accessToken, process.env.ACCESS_TOKEN_SECRET);
         req.user = decoded;
+        //console.log("decoded", decoded);
         return next();
     } catch (err) {
         // remove the invalid access token from the cookie so we don't keep checking it
@@ -53,6 +54,7 @@ const checkRefreshToken = async (req, res, next) => {
             const payload = { username: user.username, email: user.email, user_id: user._id };
             const newAccessToken = jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15s' });
             req.user = payload;
+            //console.log("payload", payload);
             res.cookie('accessToken', newAccessToken, {
                 httpOnly: true,      // Cannot be accessed by JavaScript
                 secure: process.env.NODE_ENV === 'production',

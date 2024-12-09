@@ -15,6 +15,7 @@ const { throwError } = require('./customError');
  * @returns {boolean} - Returns true if all validations pass.
  */
 const validateItemDetails = async (city, region, mainCategory, subCategory1, subCategory2, condition) => {
+
   try {
     // Validate location (city and region). Throws an error if invalid.
     if (!(await validateLocation(city, region))) {
@@ -63,7 +64,6 @@ const validateLocation = async (city, region) => {
   try {
     // Query the Location collection for the specified region and city.
     const locationExists = await Location.exists({ name: region, cities: city });
-
     // Check if the region exists and the city is part of that region.
     if (locationExists) {
       return true; // Location is valid.

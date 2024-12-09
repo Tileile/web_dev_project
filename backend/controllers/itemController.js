@@ -20,7 +20,7 @@ const createItem = async (req, res) => {
     const metadata = JSON.parse(req.body.metadata);
     const imagePaths = req.files.map(file => path.normalize(file.path).replace(/\\/g, '/')); // Normalize image paths
 
-    console.log(user, metadata, imagePaths)
+    //console.log("create item", user, metadata, imagePaths)
     // Delegate business logic to a service
     const newItem = await ItemService.createItem(user, metadata, imagePaths);
 
@@ -47,6 +47,10 @@ const getItemById = async (req, res) => {
 const updateItem = async (req, res) => {
   const { itemId } = req.params;
   try {
+    if (!req?.body?.metadata|| !itemId) {
+      res.status(400).json({ message: "Invalid request" });
+    }
+    //console.log("update item", itemId, req.body)
     const metadata = JSON.parse(req.body.metadata);
     const imagePaths = req.files.map(file => path.normalize(file.path).replace(/\\/g, '/')); // Normalize image paths
 
@@ -64,7 +68,7 @@ const deleteItem = async (req, res) => {
   const { itemId } = req.params;
   try {
     await ItemService.deleteItem(itemId, req.user);
-    res.status(200).json({ message: "Item deleted successfully" });
+    res.status(204).json({ message: "Item deleted successfully" });
   } catch (error) {
     handleErrorResponse(res, error, "Failed to delete item")
   }
