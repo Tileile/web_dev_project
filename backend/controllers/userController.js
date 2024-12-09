@@ -1,6 +1,6 @@
 require('dotenv').config();
-const { addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo } = require('../model/user');
-const { sendMessage, fetchChatrooms } = require('../model/messageModel');
+const { hashPassword, addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo } = require('../model/user');
+
 const Token = require('../model/tokenModel');
 const jwt = require('jsonwebtoken');
 
@@ -8,7 +8,8 @@ const jwt = require('jsonwebtoken');
 const registerUser = async (req, res) => {
     const { username, password, email, phone, city, region, fullName } = req.body;
     try {
-        const result = await addUser(username, password, email, phone, city, region, fullName);
+        const hashedPassword = await hashPassword(password);
+        const result = await addUser(username, hashedPassword, email, phone, city, region, fullName);
         if (result.success) {
             res.status(201).send(result.message);
         } else {

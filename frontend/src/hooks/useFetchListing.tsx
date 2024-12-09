@@ -15,9 +15,7 @@ interface Payload {
   error?: string;
 }
 
-const baseURL = 'http://localhost:4000'; // Change this for production.
-
-export const useFetchListing = (id: string | undefined, dispatch: React.Dispatch<Action>) => {
+export const useFetchListing = (id: string | undefined, dispatch: React.Dispatch<any>) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,26 +40,26 @@ export const useFetchListing = (id: string | undefined, dispatch: React.Dispatch
         // Format images
         const formattedImages = data.images.map((img: string, index: number) => ({
           id: `img-${index}`,
-          src: img.startsWith("http") ? img : `${baseURL}/${img}`,
+          src: `/${img}`,
         }));
 
         const imageFiles: File[] = [];
         for (let i = 0; i < data.images.length; i++) {
           const imageSrc = data.images[i];
-          const imagePath = imageSrc.startsWith("http") ? imageSrc : `${baseURL}/${imageSrc}`;
+          const imagePath = `/${imageSrc}`;
           try {
             const imageResponse = await fetch(imagePath);
             if (imageResponse.ok) {
               const blob = await imageResponse.blob();
-              const file = new File([blob], `image-${i}.jpg`, { type: blob.type});
+              const file = new File([blob], `image-${i}.jpg`, { type: blob.type });
               imageFiles.push(file);
             } else {
               console.error(`Failed to fetch image ${imageSrc}`);
             }
           } catch (err) {
             console.error(err);
+          }
         }
-      }
 
         // Dispatch the data to the reducer
         dispatch({
