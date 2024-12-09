@@ -1,7 +1,7 @@
 export default function Footer() {
     return (
         // Huomio, mikäli footerissa alkaa ärsyttämään, että se näkyy aina alhaalla isoilla näytöillä, niin fixed pois tageista
-        <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col items-center justify-center md:flex-row md:justify-between w-full 2xl:bottom-0">
+        <footer className="bg-gradient-to-r from-dark-green to-light-green flex flex-col items-center justify-center md:flex-row md:justify-between w-full">
 
             <div className="flex flex-col items-start md:items-start justify-center p-6 mx-20 my-5">
                 <h2 className="text-xl text-white">About us</h2>

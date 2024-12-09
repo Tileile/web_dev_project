@@ -6,11 +6,14 @@ import Header from "../Header/Header";
 
 function Base() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Header />
       <Outlet />
+
+      {/* this div expands to push the footer down if the page content is not long enough to do that on its own */}
+      <div className="flex-1"></div>
       <Footer />
-    </>
+    </div>
   );
 }
 
