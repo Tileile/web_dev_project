@@ -1,7 +1,7 @@
 const Item = require('../model/itemModel');
 const ItemService = require('../services/ItemService')
 const path = require('path')
-const {handleErrorResponse } = require('../utils/customError')
+const { handleErrorResponse } = require('../utils/customError')
 
 // GET /api/item
 const getAllItems = async (req, res) => {
@@ -17,10 +17,18 @@ const getAllItems = async (req, res) => {
 const createItem = async (req, res) => {
   try {
     const user = req.user;
-    const metadata = JSON.parse(req.body.metadata);
+
+    if (!req?.body?.metadata) {
+      res.status(400).json({ message: "Invalid request" });
+    }
+    let metadata;
+    try {
+      metadata = JSON.parse(req.body.metadata);
+    } catch (err) {
+      return res.status(400).json({ error: "Malformed metadata JSON." });
+    }
     const imagePaths = req.files.map(file => path.normalize(file.path).replace(/\\/g, '/')); // Normalize image paths
 
-    //console.log("create item", user, metadata, imagePaths)
     // Delegate business logic to a service
     const newItem = await ItemService.createItem(user, metadata, imagePaths);
 
@@ -47,11 +55,16 @@ const getItemById = async (req, res) => {
 const updateItem = async (req, res) => {
   const { itemId } = req.params;
   try {
-    if (!req?.body?.metadata|| !itemId) {
+    if (!req?.body?.metadata || !itemId) {
       res.status(400).json({ message: "Invalid request" });
     }
-    //console.log("update item", itemId, req.body)
-    const metadata = JSON.parse(req.body.metadata);
+
+    let metadata;
+    try {
+      metadata = JSON.parse(req.body.metadata);
+    } catch (err) {
+      return res.status(400).json({ error: "Malformed metadata JSON." });
+    }
     const imagePaths = req.files.map(file => path.normalize(file.path).replace(/\\/g, '/')); // Normalize image paths
 
     // Delegate update logic to the service layer
@@ -80,13 +93,16 @@ const getItemsByUserId = async (req, res) => {
 
   try {
     const items = await ItemService.getItemsByUserId(userId);
+    if (items.length === 0) {
+      return res.status(200).json({ message: "Items not found" });
+    }
     res.status(200).json(items);
   } catch (error) {
     handleErrorResponse(res, error, "Failed to retrieve items from user")
   }
 };
 // DELETE /api/profile/items/
-const deleteAlltemsByUserId = async (req,res) => {
+const deleteAlltemsByUserId = async (req, res) => {
   const user = req.user
   try {
     await ItemService.deleteItemsByUserId(user)

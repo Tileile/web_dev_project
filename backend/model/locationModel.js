@@ -3,7 +3,7 @@ const { Schema } = mongoose;
 
 
 const locationSchema = new Schema({
-  region: { type: String, required: true, unique: true }, // Region name
+  name: { type: String, required: true, unique: true }, // Region name
   cities: { type: [String], required: true } // Array of cities
 });
 

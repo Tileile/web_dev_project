@@ -93,13 +93,3 @@ server.listen(config.PORT, () => {
     logger.info(`Server running on port ${config.PORT}`)
 })
 
-//frontend
-//app.use('/api/token/auth', authenticate)
-//app.use('/api/token/auth/refresh', checkRefreshToken)
-/*
-const port = process.env.PORT || 4000;
-// Start the server
-server.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});
-*/

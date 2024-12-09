@@ -11,16 +11,14 @@ const ItemService = {
 
     createItem: async (user, metadata, imagePaths) => {
         try {
-            const { city, region, mainCategory, subCategory1, subCategory2, condition } = metadata;
+            const { city, region, mainCategory, subCategory1, subCategory2} = metadata;
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
-            //console.log("user", user)
-            //console.log("metadata", metadata)
-            const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2, condition)
-            // if this doesnt go through, throw error
-            //console.log("isvalidated", isValidated)
-            //console.log("user", user, "user_id", user.user_id)
+            const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2)
+            if (!isValidated) {
+                throwError("Invalid item details. Please check the provided information.", 400, "INVALID_ITEM_DETAILS");
+            }
             const newItem = await Item.create({
                 ...metadata,
                 seller_id: user.user_id,
@@ -53,13 +51,15 @@ const ItemService = {
                 throwError("Invalid item ID format. Please provide a valid ID.", 400, "INVALID_ITEM_ID");
             }
 
-            const { city, region, mainCategory, subCategory1, subCategory2, condition } = metadata;
+            const { city, region, mainCategory, subCategory1, subCategory2} = metadata;
             
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
-            const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2, condition)
-            //console.log("isvalidated", isValidated)
+            const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2)
+            if (!isValidated) {
+                throwError("Invalid item details. Please check the provided information.", 400, "INVALID_ITEM_DETAILS");
+            }
             // Fetch the item
             const item = await Item.findById(itemId);
             if (!item) {

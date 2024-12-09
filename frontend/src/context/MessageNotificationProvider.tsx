@@ -37,7 +37,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
 
   useEffect(() => {
     if (!data.user?.username) return;
-    const newSocket = io('http://localhost:4000');
+    const newSocket = io('/');
     setSocket(newSocket);
 
     // Register the user with the socket to a user room
@@ -45,7 +45,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
 
     // Listen for notifications
     newSocket.on('updateNotifications', (data) => {
-    setUnreadCount(data.unreadCount);
+      setUnreadCount(data.unreadCount);
     });
 
     return () => {

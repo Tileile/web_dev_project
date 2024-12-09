@@ -29,11 +29,8 @@ const User = mongoose.model('User', userSchema);
 
 // Hashing password
 async function hashPassword(password) {
-    console.log('hashing password');
     const salt = await bcrypt.genSalt(10);
-    console.log('salt: ' + salt)
     const hashedPassword = await bcrypt.hash(password, salt);
-    console.log(hashedPassword);
     return hashedPassword;
 }
 

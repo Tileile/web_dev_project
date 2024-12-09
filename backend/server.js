@@ -15,7 +15,9 @@ const profileRoutes = require('./routes/profileRoutes')
 const locationRoutes = require('./routes/locationRoutes')
 const path = require('path')
 const http = require("http");
-//const { Server } = require("socket.io");
+const swaggerSpec = require('./swaggerConfig');
+const swaggerUi = require("swagger-ui-express");
+
 const config = require('./utils/config')
 const app = express();
 
@@ -24,10 +26,17 @@ const morgan = require('morgan');
 app.use(express.json());
 app.use(cors());
 app.use(cookieParser());
-app.use(morgan('tiny'))
+// Use morgan only if not in test environment
+if (config.NODE_ENV !== "test") {
+  app.use(morgan('tiny'))
+}
+
+// Swagger UI
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 //connects to database
 connectDB();
+
 
 
 app.use('/user', userRoutes);
@@ -39,13 +48,7 @@ app.use('/api/categories', categoryRouter)
 app.use('/api/locations', locationRoutes)
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
-/*
-const port = process.env.PORT || 4000;
-// Start the server
-server.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});*/
+
 
 
 
