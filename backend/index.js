@@ -3,7 +3,7 @@ const http = require('http')
 const config = require('./utils/config')
 const logger = require('./utils/logger')
 const { Server } = require("socket.io");
-const { sendMessage, flagChatroomRead, fetchUnreadCount } = require('./model/messageModel');
+const { sendMessage, flagChatroomRead, fetchUnreadCount, sendSystemMessage } = require('./model/messageModel');
 
 const server = http.createServer(app)
 const io = new Server(server, {
