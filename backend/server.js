@@ -13,7 +13,9 @@ const profileRoutes = require('./routes/profileRoutes')
 const locationRoutes = require('./routes/locationRoutes')
 const path = require('path')
 const http = require("http");
-//const { Server } = require("socket.io");
+const swaggerSpec = require('./swaggerConfig');
+const swaggerUi = require("swagger-ui-express");
+
 const config = require('./utils/config')
 const app = express();
 
@@ -27,8 +29,12 @@ if (config.NODE_ENV !== "test") {
   app.use(morgan('tiny'))
 }
 
+// Swagger UI
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 //connects to database
 connectDB();
+
 
 
 app.use('/user', userRoutes);
