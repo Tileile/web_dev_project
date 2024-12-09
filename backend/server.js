@@ -59,6 +59,10 @@ io.on('connection', (socket) => {
     flagChatroomRead(data.roomId, data.username);
     io.to(data.username).emit('updateNotifications', fetchUnreadCount(data.username));
   });
+  socket.on('leaveRoom', (data) => {
+    console.log('Room left:', data);
+    socket.leave(data);
+  });
 
   socket.on('chatMessage', async (data) => {
 

@@ -34,10 +34,14 @@ const reducer = (state: State, action: Action): State => {
             return { ...state, messages: action.payload };
         case 'ADD_MESSAGE':
             return { ...state, messages: [...state.messages, action.payload] };
-        case 'SET_SELECTED_ROOM':
-            return { ...state, selectedRoom: action.payload, messages: [] };
         case 'SET_SOCKET':
             return { ...state, socket: action.payload };
+        case 'SET_SELECTED_ROOM':
+            if (!action.payload) {
+                state.socket?.emit('leaveRoom', state.selectedRoom?._id);
+                return { ...state, selectedRoom: null, messages: [] };
+            }
+            return { ...state, selectedRoom: action.payload, messages: [] };
         case 'UPDATE_SELECTED_ROOM':
             return {
                 ...state,
@@ -113,9 +117,8 @@ function Messages() {
                             roomId: state.selectedRoom._id,
                             newTitle
                         }
+                        joinRoom(state.selectedRoom._id);
                     });
-                    console.log('state : ', state);
-                    joinRoom(state.selectedRoom._id);
                 }
             });
         }
@@ -153,10 +156,9 @@ function Messages() {
             fetchRoomMessages(roomId);
             dispatch({ type: 'SET_SELECTED_ROOM', payload: room });
             setShowChatRooms(false); // Close chatrooms list on mobile
-            console.log('Selected Room: ', state.selectedRoom);
-            console.log('chatrooms: ', state.chatRooms);
         }
     };
+
 
     const sendMessage = () => {
         if (socket && message.trim() && state.user && state.selectedRoom) {
