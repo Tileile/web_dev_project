@@ -43,9 +43,7 @@ async function comparePassword(inputPw, hashPw) {
 }
 
 // Adding user to the database
-async function addUser(username, password, email, phone, city, region, fullName) {
-    const hashedPassword = await hashPassword(password);
-
+async function addUser(username, hashedPassword, email, phone, city, region, fullName) {
     const user = new User({
         username: username,
         hashedPassword: hashedPassword,
