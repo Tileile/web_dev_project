@@ -117,8 +117,8 @@ function Messages() {
                             roomId: state.selectedRoom._id,
                             newTitle
                         }
-                        joinRoom(state.selectedRoom._id);
                     });
+                    joinRoom(state.selectedRoom._id);
                 }
             });
         }
