@@ -19,6 +19,7 @@ type Action =
     | { type: 'SET_CHAT_ROOMS'; payload: ChatRoom[] }
     | { type: 'SET_MESSAGES'; payload: ChatMessage[] }
     | { type: 'ADD_MESSAGE'; payload: ChatMessage }
+    | { type: 'UPDATE_SELECTED_ROOM'; payload: { roomId: string; newTitle: string } }
     | { type: 'SET_SELECTED_ROOM'; payload: ChatRoom | null }
     | { type: 'SET_SOCKET'; payload: Socket };
 
@@ -33,10 +34,26 @@ const reducer = (state: State, action: Action): State => {
             return { ...state, messages: action.payload };
         case 'ADD_MESSAGE':
             return { ...state, messages: [...state.messages, action.payload] };
-        case 'SET_SELECTED_ROOM':
-            return { ...state, selectedRoom: action.payload, messages: [] };
         case 'SET_SOCKET':
             return { ...state, socket: action.payload };
+        case 'SET_SELECTED_ROOM':
+            if (!action.payload) {
+                state.socket?.emit('leaveRoom', state.selectedRoom?._id);
+                return { ...state, selectedRoom: null, messages: [] };
+            }
+            return { ...state, selectedRoom: action.payload, messages: [] };
+        case 'UPDATE_SELECTED_ROOM':
+            return {
+                ...state,
+                chatRooms: state.chatRooms.map(room =>
+                    room._id === action.payload.roomId
+                        ? { ...room, title: action.payload.newTitle }
+                        : room
+                ),
+                selectedRoom: state.selectedRoom?._id === action.payload.roomId
+                    ? { ...state.selectedRoom, title: action.payload.newTitle }
+                    : state.selectedRoom
+            };
         default:
             return state;
     }
@@ -85,10 +102,31 @@ function Messages() {
                     dispatch({ type: 'ADD_MESSAGE', payload: msg });
                 }
             });
+
+            socket.on('receiveUpdateMessage', (msg: ChatMessage) => {
+                if (state.selectedRoom) {
+                    dispatch({ type: 'ADD_MESSAGE', payload: msg });
+                }
+            });
+
+            socket.on('updateChatroomTitle', (newTitle: string) => {
+                if (state.selectedRoom) {
+                    dispatch({
+                        type: 'UPDATE_SELECTED_ROOM',
+                        payload: {
+                            roomId: state.selectedRoom._id,
+                            newTitle
+                        }
+                    });
+                    joinRoom(state.selectedRoom._id);
+                }
+            });
         }
 
         return () => {
             socket?.off('receiveMessage');
+            socket?.off('receiveUpdateMessage');
+            socket?.off('updateChatroomTitle');
         };
     }, [socket, state.selectedRoom]);
 
@@ -120,6 +158,7 @@ function Messages() {
             setShowChatRooms(false); // Close chatrooms list on mobile
         }
     };
+
 
     const sendMessage = () => {
         if (socket && message.trim() && state.user && state.selectedRoom) {

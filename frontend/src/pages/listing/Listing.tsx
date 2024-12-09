@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { redirect, useNavigate, useParams } from "react-router-dom";
 import { Item } from "../../types.ts";
 import { useAuthContext } from "../../hooks/useAuthContext.tsx";
+import { useNotification } from "../../hooks/useNotification.tsx";
 
 const Listing: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -9,6 +10,7 @@ const Listing: React.FC = () => {
     const [showContactSeller, setShowContactSeller] = useState(false);
     const [message, setMessage] = useState<string | undefined>();
     const { data } = useAuthContext();
+    const { socket } = useNotification();
     const navigate = useNavigate();
     const { id } = useParams();
 
@@ -52,16 +54,18 @@ const Listing: React.FC = () => {
         }
 
         try {
+            const chatMessage = {
+                sender: username,
+                title: listing.title,
+                related_item: listing._id,
+                receiver: listing.seller_name,
+                message,
+            };
             const res = await fetch('/api/messages/startChat', {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    title: listing.title,
-                    related_item: listing._id,
-                    receiver: listing.seller_name,
-                    message,
-                }),
+                body: JSON.stringify({ chatMessage }),
             });
 
             const data = await res.json();
@@ -69,6 +73,8 @@ const Listing: React.FC = () => {
             if (res.ok) {
                 setMessage(undefined);
                 navigate(`/profile`);
+                socket?.emit('chatMessage', {sender: chatMessage.sender, receiver: chatMessage.receiver, related_item: listing._id, message: chatMessage.message, roomId: data.roomId });
+                socket?.emit('chatroomTitleChange', { sender: username, receiver: listing.seller_name, related_item: listing._id, title: listing.title, roomId: data.roomId  });
             } else {
                 console.error('Failed to create chatroom');
             }
