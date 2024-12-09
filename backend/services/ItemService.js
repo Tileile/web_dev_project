@@ -15,9 +15,12 @@ const ItemService = {
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
+            //console.log("user", user)
+            //console.log("metadata", metadata)
             const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2, condition)
             // if this doesnt go through, throw error
-            console.log("isvalidated", isValidated)
+            //console.log("isvalidated", isValidated)
+            //console.log("user", user, "user_id", user.user_id)
             const newItem = await Item.create({
                 ...metadata,
                 seller_id: user.user_id,
@@ -56,11 +59,11 @@ const ItemService = {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
             const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2, condition)
-            console.log("isvalidated", isValidated)
+            //console.log("isvalidated", isValidated)
             // Fetch the item
             const item = await Item.findById(itemId);
             if (!item) {
-                throwError("Item not found. Ensure the item ID is correct.", 200, "ITEM_NOT_FOUND");
+                throwError("Item not found. Ensure the item ID is correct.", 404, "ITEM_NOT_FOUND");
             }
 
             // Verify ownership
@@ -106,7 +109,7 @@ const ItemService = {
         // Fetch the item
         const item = await Item.findById(itemId);
         if (!item) {
-            throwError("Item not found. Ensure the item ID is correct.", 200, "ITEM_NOT_FOUND");
+            throwError("Item not found. Ensure the item ID is correct.", 404, "ITEM_NOT_FOUND");
         }
 
         // Validate ownership
@@ -142,7 +145,7 @@ const ItemService = {
         try {
             const items = await Item.find({ seller_id: userId });
             if (!items) {
-                throwError("No items found.", 200, "ITEMS_NOT_FOUND")
+                throwError("No items found.", 400, "ITEMS_NOT_FOUND")
             }
             return items;
         } catch (err) {
@@ -260,7 +263,7 @@ const ItemService = {
             );
 
             if (!item) {
-                throwError("Failed to get the item. Try again later.", 200, "ITEM_NOT_FOUND");
+                throwError("Failed to get the item. Try again later.", 404, "ITEM_NOT_FOUND");
             }
             return item;
         } catch (err) {
