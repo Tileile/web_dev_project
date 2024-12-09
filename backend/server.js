@@ -92,7 +92,7 @@ io.on('connection', (socket) => {
 
   socket.on('chatroomTitleChange', async (data) => {
     console.log('Chatroom title change:', data);
-    io.to(data.roomId).emit('updateChatroomTitle', data.title);
+    io.emit('updateChatroomTitle', data.title);
   
     // Emit a chat message to the room with the new title
     const chatMessage = {

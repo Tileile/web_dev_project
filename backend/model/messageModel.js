@@ -14,7 +14,7 @@ const Message = mongoose.model('Message', messageSchema);
 const chatroomSchema = new mongoose.Schema({
     title: { type: String, required: true },
     participants: [{ type: String, ref: 'User' }],
-    related_item : {type: mongoose.Schema.Types.ObjectId, ref: 'Item'},
+    related_item: { type: mongoose.Schema.Types.ObjectId, ref: 'Item' },
     messages: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Message' }]
 });
 
@@ -39,7 +39,7 @@ async function createChatroom(title, participants, related_item) {
         return updatedChatroom;
     } else {
         console.log('creatring chatroom');
-        let chatroom = new Chatroom({title: title, participants: participants, related_item: related_item});
+        let chatroom = new Chatroom({ title: title, participants: participants, related_item: related_item });
         try {
             await chatroom.save();
             return chatroom;
@@ -68,10 +68,16 @@ async function flagChatroomRead(chatroomId, username) {
         console.log('Chatroom not found');
         return { success: false, message: 'Chatroom not found' };
     } else {
-        unreadMessages = chatroom.messages.filter(message => message.read === false);
-        for (const messageId of unreadMessages) {
-            flagMessageRead(messageId, username);
-        }
+        await Message.updateMany(
+            {
+                _id: { $in: chatroom.messages },
+                read: false,
+                sender: { $ne: username }
+            },
+            {
+                $set: { read: true }
+            }
+        );
         return { success: true, message: 'Chatroom read' };
     }
 }
@@ -112,7 +118,7 @@ async function sendSystemMessage(participants, related_item, message) {
         }
 
         const messageContent = new Message({
-            message, 
+            message,
             sender: 'system',
         });
 
@@ -132,7 +138,7 @@ async function sendSystemMessage(participants, related_item, message) {
         return { success: false, message: error };
     }
 }
-    
+
 
 async function sendMessage(sender, receiver, related_item, message) {
     const senderUser = await User.findOne({ username: sender });
@@ -141,7 +147,7 @@ async function sendMessage(sender, receiver, related_item, message) {
     if (!senderUser || !receiverUser) {
         return { success: false, message: 'Sender or receiver not found' };
     }
-    
+
     const participants = [senderUser.username, receiverUser.username];
     const chatroom = await findChatroom(participants, related_item);
 
@@ -150,7 +156,7 @@ async function sendMessage(sender, receiver, related_item, message) {
     }
 
     const messageContent = new Message({
-        message, 
+        message,
         sender: senderUser.username,
         sender_id: senderUser._id,
     });
@@ -172,7 +178,7 @@ async function fetchChatrooms(username) {
     const user = await User.findOne({ username: username });
 
     if (!user) {
-        return { success : false, message: 'User not found' };
+        return { success: false, message: 'User not found' };
     }
 
     const chatrooms = await Chatroom.find({ participants: user.username }, { messages: 0 }).exec();
@@ -208,9 +214,9 @@ async function fetchUnreadCount(username) {
 
     const chatrooms = await Chatroom.find({ participants: user.username }).exec();
     for (const chatroom of chatrooms) {
-        const unreadMessages = await Message.find({ 
-            _id: { $in: chatroom.messages }, 
-            read: false, 
+        const unreadMessages = await Message.find({
+            _id: { $in: chatroom.messages },
+            read: false,
             sender: { $ne: user.username }
         }).exec();
         unreadCount += unreadMessages.length;
