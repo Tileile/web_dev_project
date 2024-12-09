@@ -14,35 +14,30 @@ const { throwError } = require('./customError');
  * @param {string} condition - The condition of the item.
  * @returns {boolean} - Returns true if all validations pass.
  */
-const validateItemDetails = async (city, region, mainCategory, subCategory1, subCategory2, condition) => {
-
+const validateItemDetails = async (city, region, mainCategory, subCategory1, subCategory2) => {
+  if (!city || !region || !mainCategory || !subCategory1 || !subCategory2) {
+    return false
+  }
   try {
     // Validate location (city and region). Throws an error if invalid.
     if (!(await validateLocation(city, region))) {
-      throwError("Invalid location. Please provide a valid city and region.", 400, "INVALID_LOCATION");
+      return false;
     }
-
-    // Validate the main category. Throws an error if invalid.
-    if (!(await isCategory(mainCategory))) {
-      throwError("Invalid main category provided. Please select a valid category.", 400, "INVALID_MAIN_CATEGORY");
-    }
-
-    // Validate the first subcategory in the context of the main category.
-    if (!(await isCategory(mainCategory, subCategory1))) {
-      throwError("Invalid first subcategory. Please choose a valid subcategory.", 400, "INVALID_SUBCATEGORY_1");
-    }
+    /*
+        // Validate the main category. Throws an error if invalid.
+        if (!(await isCategory(mainCategory))) {
+          return false;
+        }
+    
+        // Validate the first subcategory in the context of the main category.
+        if (!(await isCategory(mainCategory, subCategory1))) {
+          return false;
+        }*/
 
     // Validate the second subcategory in the context of the main and first subcategories.
     if (!(await isCategory(mainCategory, subCategory1, subCategory2))) {
-      throwError("Invalid second subcategory. Please choose a valid subcategory.", 400, "INVALID_SUBCATEGORY_2");
+      return false;
     }
-
-    // 
-    /*  Validate the item's condition. Throws an error if invalid.
-    if (!isCondition(condition)) {
-      throwError("Invalid item condition provided. Please provide a valid item condition.", 400, "INVALID_ITEM_CONDITION");
-    }
-    */
 
     // All validations passed.
     return true;
