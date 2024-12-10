@@ -35,7 +35,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
           className={`
           w-3/4 mx-auto text-white 
           rounded-lg mt-2 p-2 flex flex-col items-center
-          hover:bg-dark-green bg-light-green dark:hover:bg-accent-bg dark:bg-hint-of-green shadow-md font-bold
+          hover:bg-dark-green bg-light-green dark:hover:bg-hint-of-green dark:bg-accent-bg hover:text-black shadow-md font-bold
           ${isLoading ? "cursor-not-allowed bg-gray-400" : "hover:bg-dark-green"}
           `}
           type="submit"

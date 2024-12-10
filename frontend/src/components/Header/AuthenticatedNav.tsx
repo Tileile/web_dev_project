@@ -4,6 +4,7 @@ import { useReducer } from "react";
 import { useNotification } from "../../hooks/useNotification";
 
 import user_img from '../../assets/user-image.svg';
+import ThemeToggler from "./ThemeToggler";
 
 const AuthenticatedNav = () => {
     const [isMenuOpen, menuToggle] = useReducer((s) => !s, false);
@@ -47,6 +48,9 @@ const AuthenticatedNav = () => {
                     </li>
                     <li>
                         <button onClick={logout}>Logout</button>
+                    </li>
+                    <li>
+                        <ThemeToggler />
                     </li>
                 </ul>
             </div>

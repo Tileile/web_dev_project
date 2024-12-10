@@ -98,7 +98,7 @@ const Listing: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg dark:bg-gray-400 rounded-2xl">
+        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg dark:bg-accent-bg rounded-2xl">
             {/* Listing */}
             {listing && (
                 <div className="relative">
