@@ -14,16 +14,17 @@ function OwnedListings() {
     useEffect(() => {
         const fetchListing = async () => {
             setLoading(true);
-            const items = await fetch(`/api/profile/items/${data.user?._id}`)
-            if (items.ok) {
-                setListings(await items.json() as Item[]);
+            const response = await fetch(`/api/profile/items/${data.user?._id}`)
+            const items = await response.json()
+            if (response.ok) {
+                setListings(items as Item[]);
                 setLoading(false);
-            }else{
-                setError('Error fetching listings');
+            } else {
+                setError(items.message);
                 setLoading(false);
-            }       
+            }
         };
-
+        
         fetchListing();
     }, [data]);
 
@@ -64,7 +65,7 @@ function OwnedListings() {
 
         <div className="h-full flex flex-col items-center justify-center mb-16 ">
             <div className='w-full bg-main-bg flex justify-center rounded-t-lg'>
-                {listings.length === 0 && <div className="text-center p-4">No listings found</div>}
+                {error && <div className="text-center p-4 text-red-500">{error}</div>}
                 {listings.length > 0 &&
                     <button
                         onClick={toggleVisibility}
@@ -80,7 +81,6 @@ function OwnedListings() {
                             <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
                         </div>
                     )}
-                    {error && <div className="text-center p-4 text-red-500">{error}</div>}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {listings.map((item: Item, i) => (
                             <Listing key={i} item={item} />

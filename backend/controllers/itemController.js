@@ -94,7 +94,7 @@ const getItemsByUserId = async (req, res) => {
   try {
     const items = await ItemService.getItemsByUserId(userId);
     if (items.length === 0) {
-      return res.status(200).json({ message: "Items not found" });
+      return res.status(404).json({ message: "Items not found" });
     }
     res.status(200).json(items);
   } catch (error) {
