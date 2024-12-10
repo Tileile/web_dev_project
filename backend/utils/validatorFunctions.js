@@ -15,7 +15,7 @@ const { throwError } = require('./customError');
  * @returns {boolean} - Returns true if all validations pass.
  */
 const validateItemDetails = async (city, region, mainCategory, subCategory1, subCategory2) => {
-  if (!city || !region || !mainCategory || !subCategory1 || !subCategory2) {
+  if (!city || !region || !mainCategory) {
     return false
   }
   try {
@@ -35,8 +35,18 @@ const validateItemDetails = async (city, region, mainCategory, subCategory1, sub
         }*/
 
     // Validate the second subcategory in the context of the main and first subcategories.
-    if (!(await isCategory(mainCategory, subCategory1, subCategory2))) {
-      return false;
+    if (mainCategory && subCategory1 && subCategory2) {
+      if (!(await isCategory(mainCategory, subCategory1, subCategory2))) {
+        return false;
+      }
+    } else if (mainCategory && subCategory1) {
+      if (!(await isCategory(mainCategory, subCategory1))) {
+        return false;
+      }
+    } else {
+      if (!(await isCategory(mainCategory))) {
+        return false;
+      }
     }
 
     // All validations passed.
