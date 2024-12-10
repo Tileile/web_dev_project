@@ -18,8 +18,6 @@ type State = {
     passwordAgain: string;
     phone: string;
     email: string;
-    street: string;
-    postNumber: string;
     city: string;
     region: string;
     formValid: boolean;
@@ -82,8 +80,6 @@ const initialState: State = {
     passwordAgain: "",
     phone: "",
     email: "",
-    street: "",
-    postNumber: "",
     city: "",
     region: "",
     formValid: false,
@@ -138,8 +134,6 @@ const useSignup = () => {
             state.password &&
             state.phone &&
             state.email &&
-            state.street &&
-            state.postNumber &&
             state.city &&
             state.region &&
             state.passWordValid
