@@ -98,7 +98,7 @@ const Listing: React.FC = () => {
     };
 
     return (
-        <div className="mx-auto p-5 mt-10 mb-10 justify-center md:min-w-[400px] max-w-fit bg-main-bg dark:bg-gray-400 rounded-2xl">
+        <div className="mx-auto container p-5 mt-10 mb-10 justify-center bg-main-bg dark:bg-gray-400 rounded-2xl">
             {/* Listing */}
             {listing && (
                 <div className="relative">
@@ -137,7 +137,7 @@ const Listing: React.FC = () => {
                     )}
 
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
-                    <section className="relative flex h-full w-full min-h-[300px] md:min-w-[400px] shadow">
+                    <section className="relative box-border flex h-full w-full shadow">
                         <button
                             onClick={prevImage}
                             className="absolute left-0 max-w-max max-h-max top-1/2 transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:left-10 hidden sm:block justify-center"
@@ -148,7 +148,7 @@ const Listing: React.FC = () => {
                         <img
                             src={`/${listing.images[currentIndex]}`}
                             alt={listing.title}
-                            className="object-contain object-center cursor-pointer mx-auto max-w-full sm:max-w-[720px]"
+                            className="object-contain object-center cursor-pointer mx-auto"
                         />
 
                         <button
@@ -178,14 +178,14 @@ const Listing: React.FC = () => {
                         ))}
                     </section>
 
-                    <section className="flex flex-col md:flex-row w-full gap-4 mt-5 ">
+                    <section className="flex flex-col md:flex-row w-full gap-4 mt-5 box-border px-10 justify-between">
                         {/* Description */}
-                        <div className="max-w-[400px] listings-start break-words right-0">
+                        <div className="flex-[3] listings-start break-words right-0">
                             <p>{listing?.description}</p>
                         </div>
 
                         {/* Seller info */}
-                        <div className="max-w-fit flex flex-col listings-start left-0 leading-10">
+                        <div className="flex-1 flex flex-col listings-start left-0 leading-10">
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
                             <p><strong>Condition:</strong> {listing.condition}</p>
                             <p><strong>Price:</strong> {listing.price}€</p>
