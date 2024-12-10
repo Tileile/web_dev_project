@@ -75,7 +75,7 @@ function OwnedListings() {
                     </button>}
             </div>
             {isVisible && listings.length > 0 && (
-                <div className="relative full p-4 bg-main-bg rounded-b-lg">
+                <div className="relative w-full p-4 bg-main-bg rounded-b-lg">
                     {loading && (
                         <div className="flex justify-center" aria-label="Loading">
                             <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
