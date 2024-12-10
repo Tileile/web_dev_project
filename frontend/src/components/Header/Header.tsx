@@ -2,7 +2,7 @@ import Logo from './Logo';
 import AuthenticatedNav from './AuthenticatedNav';
 import UnauthenticatedNav from './UnauthenticatedNav';
 import { useAuthContext } from '../../hooks/useAuthContext';
-import ThemeToggler from './ThemeToggler';
+
 
 
 
@@ -14,7 +14,7 @@ const Header = () => {
             <div className='relative flex items-center justify-between p-4 bg-dark-green text-white w-full max-h-[60px]'>
                 <Logo />
                 
-                <ThemeToggler />
+                
                 <div className="flex items-center ml-auto space-x-4">
                     {loggedIn ? <AuthenticatedNav /> : <UnauthenticatedNav />}
                 </div>

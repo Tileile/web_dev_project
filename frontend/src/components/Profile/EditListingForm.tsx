@@ -45,7 +45,7 @@ const InputField: React.FC<InputFieldProps> = ({ fields, state, categories, hand
         <>
             <form
                 onSubmit={submitForm}
-                className="flex flex-col w-full max-w-md p-6 space-y-5 items-center bg-main-bg dark:bg-avg-green rounded"
+                className="flex flex-col w-full max-w-md p-6 space-y-5 items-center bg-accent-bg dark:bg-avg-green rounded"
             >
                 {fields.map((field) => (
                     <div key={field.name} className="w-full flex flex-col">
