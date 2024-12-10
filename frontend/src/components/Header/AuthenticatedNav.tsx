@@ -18,7 +18,8 @@ const AuthenticatedNav = () => {
                     onClick={menuToggle}
                     className="h-[40px] w-[40px] cursor-pointer"
                     src={user_img}
-                    alt=""
+                    alt="User menu"
+                    aria-label="User menu"
                 />
                 {unreadCount > 0 && (
                     <span className="absolute bottom-0 right-0 inline-flex items-center justify-center min-w-[16px] min-h-[16px] px-[2px] py-[2px] text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
@@ -28,16 +29,16 @@ const AuthenticatedNav = () => {
                 <ul
                     className={`absolute z-[-1] bg-avg-green dark:bg-dark-green rounded-b space-y-4 py-4 px-4 transition-all ease-in duration-300 top-full
                     ${isMenuOpen ? 'translate-y-0' : 'translate-y-[-100%]'} right-0`}
-                    // this onclick makes sure that the menu closes when anything inside of it is clicked
                     onClick={menuToggle}
+                    aria-label="User menu options"
                 >
                     <li>
-                        <Link to="/profile">
+                        <Link to="/profile" aria-label="Profile">
                             Profile
                         </Link>
                     </li>
                     <li>
-                        <Link to="/profile/messages" className="flex flex-row">
+                        <Link to="/profile/messages" className="flex flex-row" aria-label="Messages">
                             Messages
                             {unreadCount > 0 && (
                                 <span className="ml-4 inline-flex items-center justify-center min-w-[16px] min-h-[16px] px-[5px] py-[1px] text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
@@ -47,26 +48,27 @@ const AuthenticatedNav = () => {
                         </Link>
                     </li>
                     <li className="sm:hidden">
-                        <Link to="/make-listing">
+                        <Link to="/make-listing" aria-label="New Listing">
                             New Listing
                         </Link>
                     </li>
                     <li>
-                        <button onClick={logout}>Logout</button>
+                        <button onClick={logout} aria-label="Logout">Logout</button>
                     </li>
-                    {/* <li>
-                        <ThemeToggler />
-                    </li> */}
                 </ul>
             </div>
             <Link
                 to="/make-listing"
-                className="hidden md:flex max-h-[40px] rounded-md px-3 py-1 m-2 text-2xl font-bold bg-orange-600 ">
+                className="hidden md:flex max-h-[40px] rounded-md px-3 py-1 m-2 text-2xl font-bold bg-orange-600 "
+                aria-label="Make a Listing"
+            >
                 Make a Listing
             </Link>
             <Link
                 to="/make-listing"
-                className="hidden sm:flex max-h-[40px] rounded-md px-3 m-2 text-3xl font-black bg-orange-600 md:hidden">
+                className="hidden sm:flex max-h-[40px] rounded-md px-3 m-2 text-3xl font-black bg-orange-600 md:hidden"
+                aria-label="Make a Listing"
+            >
                 +
             </Link>
         </>
