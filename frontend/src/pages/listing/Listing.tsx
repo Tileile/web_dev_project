@@ -137,7 +137,7 @@ const Listing: React.FC = () => {
                     )}
 
                     <h1 className="text-center w-full font-bold p-6">{listing.title}</h1>
-                    <section className="relative box-border flex h-full w-full shadow">
+                    <section className="relative box-border flex h-full w-full shadow max-h-[60vh]">
                         <button
                             onClick={prevImage}
                             className="absolute left-0 max-w-max max-h-max top-1/2 transform -translate-y-1/2 bg-white text-black px-4 py-2 rounded-full shadow-lg md:left-10 hidden sm:block justify-center"
