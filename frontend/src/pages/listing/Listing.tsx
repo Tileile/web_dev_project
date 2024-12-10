@@ -188,7 +188,7 @@ const Listing: React.FC = () => {
                         <div className="max-w-fit flex flex-col listings-start left-0 leading-10">
                             <p><strong>Seller:</strong> {listing.seller_name}</p>
                             <p><strong>Condition:</strong> {listing.condition}</p>
-                            <p><strong>Price:</strong> {listing.price}</p>
+                            <p><strong>Price:</strong> {listing.price}€</p>
                             <p><strong>Location:</strong> {listing.city}, {listing.region}</p>
                             {data.user && (
                                 <>
