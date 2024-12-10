@@ -73,7 +73,7 @@ function OwnedListings() {
                         {isVisible ? "Hide Listings" : "Show Listings"}
                     </button>}
             </div>
-            {isVisible && (
+            {isVisible && listings.length > 0 && (
                 <div className="relative full p-4 bg-main-bg rounded-b-lg">
                     {loading && (
                         <div className="flex justify-center" aria-label="Loading">
