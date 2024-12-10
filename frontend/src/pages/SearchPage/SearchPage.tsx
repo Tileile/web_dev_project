@@ -112,10 +112,10 @@ const SearchPage = () => {
         <div>
             <FilterModal isOpen={modalOpen} setIsOpen={setModalOpen} />
             <div className="container mx-auto bg-accent-bg dark:bg-avg-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
-                <div className="flex pt-2 md:pt-0">
+                <div className="flex flex-wrap gap-6 pt-2 md:pt-0">
                     <button className="bg-white rounded-2xl px-3" onClick={() => setModalOpen(true)}>Filters</button>
 
-                    <select className="bg-white rounded-2xl px-3 mx-5" onChange={(e) => updateSort(e.target.value)} value={searchParams.get("sortBy") + "-" + searchParams.get("sortOrder")}>
+                    <select className="bg-white rounded-2xl px-3" onChange={(e) => updateSort(e.target.value)} value={searchParams.get("sortBy") + "-" + searchParams.get("sortOrder")}>
                         <option value="createdAt-desc">Newest</option>
                         <option value="createdAt-asc">Oldest</option>
                         <option value="price-asc">Price: Low to High</option>
@@ -126,12 +126,14 @@ const SearchPage = () => {
                         <option value="title-desc">Title: Z to A</option>
                     </select>
 
-                    <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(false)}>
-                        <i className="fa fa-bars"></i>
-                    </button>
-                    <button className={"rounded-r-2xl pr-3 pl-2 " + (gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(true)}>
-                        <i className="fa fa-th"></i>
-                    </button>
+                    <div className="flex">
+                        <button className={"rounded-l-2xl pl-3 pr-2 " + (!gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(false)}>
+                            <i className="fa fa-bars"></i>
+                        </button>
+                        <button className={"rounded-r-2xl pr-3 pl-2 " + (gridView ? "bg-gray-300" : "bg-white")} onClick={() => updateGridMode(true)}>
+                            <i className="fa fa-th"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <SearchBox query={searchQuery} />
