@@ -271,7 +271,7 @@ function Messages() {
                 </div>
 
                 {/* Input Section (Fixed at Bottom) */}
-                <div className="mt-4 pt-4 bg-white" aria-label="Message Input Section">
+                <div className="mt-4 pt-4" aria-label="Message Input Section">
                     <form action="submit">
                         <div className="flex flex-col">
                             <input
