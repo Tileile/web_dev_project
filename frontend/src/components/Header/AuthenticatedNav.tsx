@@ -46,12 +46,17 @@ const AuthenticatedNav = () => {
                             )}
                         </Link>
                     </li>
+                    <li className="sm:hidden">
+                        <Link to="/make-listing">
+                            New Listing
+                        </Link>
+                    </li>
                     <li>
                         <button onClick={logout}>Logout</button>
                     </li>
-                    <li>
+                    {/* <li>
                         <ThemeToggler />
-                    </li>
+                    </li> */}
                 </ul>
             </div>
             <Link
@@ -61,7 +66,7 @@ const AuthenticatedNav = () => {
             </Link>
             <Link
                 to="/make-listing"
-                className="flex max-h-[40px] rounded-md px-3 m-2 text-3xl font-black bg-orange-600 md:hidden">
+                className="hidden sm:flex max-h-[40px] rounded-md px-3 m-2 text-3xl font-black bg-orange-600 md:hidden">
                 +
             </Link>
         </>
