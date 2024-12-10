@@ -20,25 +20,25 @@ export default function Footer() {
                     <li className='flex justify-between'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Discord</span>
-                            <img src="asdafs" alt="picture" className='self-end' />
+                            <i className="my-auto fab fa-discord"></i>
                         </a>
                     </li>
                     <li className='flex'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Facebook</span>
-                            <img src="asdafs" alt="picture" />
+                            <i className="my-auto fab fa-facebook"></i>
                         </a>
                     </li>
                     <li className='flex'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Instagram</span>
-                            <img src="asdafs" alt="picture" />
+                            <i className="my-auto fab fa-instagram"></i>
                         </a>
                     </li>
                     <li className='flex'>
                         <a href="linkki" target="_blank" className='flex justify-between w-full'>
                             <span className='pr-5'>Twitter</span>
-                            <img src="asdafs" alt="picture" />
+                            <i className="my-auto fab fa-twitter"></i>
                         </a>
                     </li>
                 </ul>
