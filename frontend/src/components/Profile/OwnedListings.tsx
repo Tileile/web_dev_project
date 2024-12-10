@@ -41,7 +41,7 @@ function OwnedListings() {
             }
         };
         return (
-            <div className="p-4 bg-white rounded shadow-md flex flex-col justify-between">
+            <div className="p-4 bg-white dark:bg-grey-100 rounded shadow-md flex flex-col justify-between">
                 <div>
                     <h2 className="text-xl font-bold mb-2">{item.title}</h2>
                     <p className="text-gray-700">{item.description}</p>
@@ -49,9 +49,9 @@ function OwnedListings() {
                 </div>
                 <div className="flex justify-between mt-4">
                     <Link to={`/profile/item/${item._id}`}>
-                        <button className="px-4 py-2 bg-blue-500 text-white rounded">Edit</button>
+                        <button className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded">Edit</button>
                     </Link>
-                    <button onClick={handleDelete} className="px-4 py-2 bg-red-500 text-white rounded">Delete</button>
+                    <button onClick={handleDelete} className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded">Delete</button>
                 </div>
             </div>
         );
@@ -64,7 +64,7 @@ function OwnedListings() {
     return (
 
         <div className="h-full flex flex-col items-center justify-center mb-16 ">
-            <div className='w-full bg-main-bg flex justify-center rounded-t-lg'>
+            <div className='w-full bg-hint-of-green dark:bg-light-green flex justify-center rounded-t-lg'>
                 {error && <div className="text-center p-4 text-red-500">{error}</div>}
                 {listings.length > 0 &&
                     <button

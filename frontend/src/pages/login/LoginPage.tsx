@@ -60,7 +60,7 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
+    <div className="flex items-center justify-center min-h-screen dark:bg-dark-green">
       <div className="bg-accent-bg p-6 rounded-lg shadow-lg">
         <h2 className="text-center mb-8 bold text-black text-xl">Login</h2>
         <LoginForm

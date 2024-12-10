@@ -111,7 +111,7 @@ const SearchPage = () => {
     return (
         <div>
             <FilterModal isOpen={modalOpen} setIsOpen={setModalOpen} />
-            <div className="container mx-auto bg-light-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
+            <div className="container mx-auto bg-accent-bg dark:bg-avg-green rounded-2xl p-5 mt-10 flex justify-between md:gap-x-10 lg:gap-x-20 flex-col-reverse md:flex-row">
                 <div className="flex pt-2 md:pt-0">
                     <button className="bg-white rounded-2xl px-3" onClick={() => setModalOpen(true)}>Filters</button>
 
@@ -137,7 +137,7 @@ const SearchPage = () => {
                 <SearchBox query={searchQuery} />
             </div>
 
-            <div className={"container mx-auto bg-light-green rounded-2xl my-5 py-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
+            <div className={"container mx-auto bg-accent-bg dark:bg-avg-green rounded-2xl my-5 py-2.5 " + (gridView ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2.5" : "")}>
                 {content}
             </div>
 

@@ -151,6 +151,10 @@ const editListing = async () => {
 
 const submitForm = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
+  if (isListingLoading) {
+    dispatch({ type: 'SET_ERROR', payload: 'Loading...' });
+    return;
+  }
   await editListing();
   navigate('/profile');
 }
@@ -210,6 +214,7 @@ const submitForm = async (e: FormEvent<HTMLFormElement>) => {
 
   return (
     <div className="h-full items-center justify-center flex flex-col mb-16 mt-16">
+      <h1 className='text-3xl font-bold underline mb-4'>Edit Listing</h1>
       <div className="w-3/4 flex flex-col md:flex-row justify-center items-center">
 
         <ImageUploader images={state.images} handleImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />

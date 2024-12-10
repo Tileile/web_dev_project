@@ -18,7 +18,7 @@ const Home: React.FC = () => {
     return (
         <div>
             <SearchBar />
-            <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto'>
+            <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto bg-hint-of-green dark:bg-light-green mb-2 rounded-b-2xl'>
                 {items.map((item, i) =>
                     <FeaturedItem key={i} item={item} />
                 )}

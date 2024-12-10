@@ -6,7 +6,7 @@ import Header from "../Header/Header";
 
 function Base() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-hint-of-green dark:bg-light-green">
       <Header />
       <Outlet />
 

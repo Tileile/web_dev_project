@@ -5,6 +5,7 @@ import { Item } from '../../types';
 import { useFetchCategories } from '../../hooks/useFetchCategories';
 import ImageUploader from '../../components/ImageUploader';
 import ListingForm from './CreateListingForm';
+import TagSelector from '../../components/TagSelector';
 
 
 interface Listing {
@@ -207,6 +208,13 @@ export default function MakeAListing() {
     dispatch({ type: 'SET_FIELD', field, payload: value });
    }
 
+   const handleTagSelection = (tag: string) => {
+    const updatedTags = state.tags.includes(tag)
+        ? state.tags.filter((t) => t !== tag)
+        : [...state.tags, tag];
+    dispatch({ type: 'SET_TAGS', payload: updatedTags });
+    }
+
    const handleImageAdd = (src: string, file: File) => {
     const id = crypto.randomUUID();
     dispatch({ type: 'SET_IMAGE', payload: { id, src, file } });
@@ -227,7 +235,8 @@ export default function MakeAListing() {
     
 
     return (
-        <div className='h-full items-center justify-center flex flex-col mb-16 mt-16'>
+        <div className='h-full items-center justify-center flex flex-col bg-hint-of-green dark:bg-light-green'>
+            <h1 className='text-3xl font-bold underline border-black my-4'>Create a Listing</h1>
             <div className='w-3/4 flex flex-col md:flex-row justify-center items-center'>
 
             <ImageUploader images={state.images} handleImageAdd={handleImageAdd} onImageRemove={handleImageRemove} />
@@ -238,6 +247,12 @@ export default function MakeAListing() {
                 handleInputChange={handleInputChange}
                 submitForm={handleSubmit}
                 >
+                    <div className='w-full'>
+                        <TagSelector
+                            selectedTags={state.tags}
+                            onTagToggle={handleTagSelection}
+                        />
+                    </div>
             </ListingForm>
 
             </div>

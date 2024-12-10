@@ -4,7 +4,7 @@ import { Item } from '../../types';
 const SearchItem = ({ item }: { item: Item | null }) => {
     if (item) {
         return (
-            <Link to={`/item/${item._id}`} className='flex flex-wrap py-5 mx-5 my-2.5 bg-main-bg rounded-2xl'>
+            <Link to={`/item/${item._id}`} className='flex flex-wrap py-5 mx-5 my-2.5 bg-main-bg dark:bg-accent-bg rounded-2xl'>
                 <div className="searchitem-info flex-1 px-5">
                     <div className='mb-1'>
                         <h3 className='inline text-2xl'>{item.title}</h3>
