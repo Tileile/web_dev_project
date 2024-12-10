@@ -48,17 +48,12 @@ const startChat = async (req, res) => {
         const { sender, title, related_item, receiver, message } = req.body.chatMessage;
 
         let chatroom = await createChatroom(title, [sender, receiver], related_item);
-        
+
         if (!chatroom) {
             return res.status(400).send('Error creating chatroom');
         }
 
-        const result = await sendMessage(sender, receiver, related_item, message);
-        if (!result.success) {
-            return res.status(500).send('Error sending message');
-        }
-
-        res.status(201).send({ chatroomId: chatroom._id });
+        res.status(201).send({ roomId: chatroom._id });
     } catch (error) {
         console.error('Error in startChat:', error);
         res.status(500).send('Internal server error');

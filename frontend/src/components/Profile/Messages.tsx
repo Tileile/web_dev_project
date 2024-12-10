@@ -19,7 +19,7 @@ type Action =
     | { type: 'SET_CHAT_ROOMS'; payload: ChatRoom[] }
     | { type: 'SET_MESSAGES'; payload: ChatMessage[] }
     | { type: 'ADD_MESSAGE'; payload: ChatMessage }
-    | { type: 'UPDATE_SELECTED_ROOM'; payload: { roomId: string; newTitle: string } }
+    | { type: 'UPDATE_SELECTED_ROOM'; payload: { roomId: string; newTitle: string; related_item: string } }
     | { type: 'SET_SELECTED_ROOM'; payload: ChatRoom | null }
     | { type: 'SET_SOCKET'; payload: Socket };
 
@@ -47,11 +47,11 @@ const reducer = (state: State, action: Action): State => {
                 ...state,
                 chatRooms: state.chatRooms.map(room =>
                     room._id === action.payload.roomId
-                        ? { ...room, title: action.payload.newTitle }
+                        ? { ...room, title: action.payload.newTitle, related_item: action.payload.related_item }
                         : room
                 ),
                 selectedRoom: state.selectedRoom?._id === action.payload.roomId
-                    ? { ...state.selectedRoom, title: action.payload.newTitle }
+                    ? { ...state.selectedRoom, title: action.payload.newTitle, related_item: action.payload.related_item }
                     : state.selectedRoom
             };
         default:
@@ -64,7 +64,7 @@ function Messages() {
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
     const [showChatRooms, setShowChatRooms] = useState(false); // Mobile-specific state
-    const { socket } = useNotification();
+    const { socket, roomchange } = useNotification();
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
     const { data } = useAuthContext();
     const localUser = data.user;
@@ -72,25 +72,25 @@ function Messages() {
     // Initialize user and chat rooms
     useEffect(() => {
         const fetchInitialData = async () => {
-            try {
-                dispatch({ type: 'SET_USER', payload: localUser?.username || '' });
+                try {
+                    dispatch({ type: 'SET_USER', payload: localUser?.username || '' });
+                    
+                    const res = await fetch('/api/messages/fetchChatrooms', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username: localUser?.username }),
+                    });
 
-                const res = await fetch('/api/messages/fetchChatrooms', {
-                    method: 'POST',
-                    credentials: 'include',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username: localUser?.username }),
-                });
-
-                const data = await res.json();
-                dispatch({ type: 'SET_CHAT_ROOMS', payload: data.chatrooms || [] });
-            } catch (error) {
-                console.error('Error fetching initial data:', error);
-            }
+                    const data = await res.json();
+                    dispatch({ type: 'SET_CHAT_ROOMS', payload: data.chatrooms || [] });
+                } catch (error) {
+                    console.error('Error fetching initial data:', error);
+                }
         };
 
         fetchInitialData();
-    }, []);
+    }, [roomchange]);
 
     // Handle socket connection
     useEffect(() => {
@@ -109,17 +109,16 @@ function Messages() {
                 }
             });
 
-            socket.on('updateChatroomTitle', (newTitle: string) => {
-                if (state.selectedRoom) {
-                    dispatch({
-                        type: 'UPDATE_SELECTED_ROOM',
-                        payload: {
-                            roomId: state.selectedRoom._id,
-                            newTitle
-                        }
-                    });
-                    joinRoom(state.selectedRoom._id);
-                }
+            socket.on('updateChatroomTitle', (newTitle: string, related_item: string) => {
+                dispatch({
+                    type: 'UPDATE_SELECTED_ROOM',
+                    payload: {
+                        roomId: state.selectedRoom?._id || '',
+                        newTitle,
+                        related_item,
+                    }
+                });
+
             });
         }
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { redirect, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Item } from "../../types.ts";
 import { useAuthContext } from "../../hooks/useAuthContext.tsx";
 import { useNotification } from "../../hooks/useNotification.tsx";
@@ -69,12 +69,26 @@ const Listing: React.FC = () => {
             });
 
             const data = await res.json();
-            console.log(data);
             if (res.ok) {
+                socket?.emit('chatroomTitleChange', {
+                    sender: username,
+                    receiver: listing.seller_name,
+                    related_item: listing._id,
+                    time_created: new Date(),
+                    title: listing.title,
+                    roomId: data.roomId
+                });
+                socket?.emit('chatMessage', {
+                    sender: username,
+                    receiver: listing.seller_name,
+                    related_item: listing._id,
+                    message: message,
+                    time_created: new Date(),
+                    roomId: data.roomId
+                });
+
                 setMessage(undefined);
                 navigate(`/profile`);
-                socket?.emit('chatMessage', {sender: chatMessage.sender, receiver: chatMessage.receiver, related_item: listing._id, message: chatMessage.message, roomId: data.roomId });
-                socket?.emit('chatroomTitleChange', { sender: username, receiver: listing.seller_name, related_item: listing._id, title: listing.title, roomId: data.roomId  });
             } else {
                 console.error('Failed to create chatroom');
             }

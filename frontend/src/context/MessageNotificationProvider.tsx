@@ -6,12 +6,14 @@ interface NotificationContextType {
   unreadCount: number;
   setUnreadCount: React.Dispatch<React.SetStateAction<number>>;
   socket: Socket | null;
+  roomchange: boolean;
 }
 
 export const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
 
 export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [unreadCount, setUnreadCount] = useState<number>(0);
+  const [roomchange, setRoomchange] = useState<boolean>(false);
   const [socket, setSocket] = useState<Socket | null>(null);
   const { data } = useAuthContext();
 
@@ -25,7 +27,6 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
         });
 
         const data = await res.json();
-        console.log('data:', data);
         setUnreadCount(data.unreadCount || 0);
       } catch (error) {
         console.error('Error fetching unread count:', error);
@@ -47,6 +48,13 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     newSocket.on('updateNotifications', (data) => {
       setUnreadCount(data.unreadCount);
     });
+    newSocket.on('roomChange', () => {
+      if (roomchange) {
+        setRoomchange(false);
+      } else {
+        setRoomchange(true);
+      }
+    });
 
     return () => {
       newSocket.off('updateNotifications');
@@ -55,7 +63,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
   }, [data.user]);
 
   return (
-    <NotificationContext.Provider value={{ unreadCount, setUnreadCount, socket }}>
+    <NotificationContext.Provider value={{ unreadCount, setUnreadCount, socket, roomchange }}>
       {children}
     </NotificationContext.Provider>
   );

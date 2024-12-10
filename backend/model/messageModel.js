@@ -55,7 +55,6 @@ async function editChatroom(chatroom, title, related_item) {
         chatroom.title = newTitle;
         chatroom.related_item = related_item;
         chatroom.save();
-        io.to(chatroom._id).emit('chatroomTitleChange', newTitle);
         return chatroom;
     } catch (error) {
         return { success: false, message: error };
