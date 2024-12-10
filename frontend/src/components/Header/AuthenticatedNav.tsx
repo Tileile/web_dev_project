@@ -35,7 +35,16 @@ const AuthenticatedNav = () => {
                             Profile
                         </Link>
                     </li>
-
+                    <li>
+                        <Link to="/profile/messages" className="flex flex-row">
+                            Messages
+                            {unreadCount > 0 && (
+                                <span className="ml-4 inline-flex items-center justify-center min-w-[16px] min-h-[16px] px-[5px] py-[1px] text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
+                                    {unreadCount > 999 ? `${(unreadCount / 1000).toFixed(1)}k` : unreadCount}
+                                </span>
+                            )}
+                        </Link>
+                    </li>
                     <li>
                         <button onClick={logout}>Logout</button>
                     </li>

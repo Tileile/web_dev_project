@@ -10,6 +10,7 @@ import Base from '../components/pageBase/Base'
 import MakeAListing from '../pages/createListing/MakeAListing';
 import Listing from '../pages/listing/Listing';
 import Profile from '../pages/profile/Profile';
+import Messages from '../components/Profile/Messages';
 import EditListing from '../components/Profile/EditListing';
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
           <Route path='/' element={data.user ? <Outlet /> : <Navigate to="/login" />}>
             <Route path="/make-listing" element={<MakeAListing />} />
             <Route path='/profile' element={<Profile />} />
+            <Route path='/profile/messages' element={<Messages />} />
             <Route path='/profile/item/:id' element={<EditListing />} />
           </Route>
         </Route>

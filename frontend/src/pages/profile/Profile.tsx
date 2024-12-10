@@ -8,9 +8,6 @@ function Profile() {
       <div className="bg-white shadow-md rounded-lg p-6">
         <ProfileHero />
       </div>
-      <div className="mt-6 w-full">
-        <Messages />
-      </div>
       <div className="mt-6">
         <OwnedListings />
       </div>
