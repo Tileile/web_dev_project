@@ -46,6 +46,7 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
             <form
                 onSubmit={submitForm}
                 className="flex flex-col w-full max-w-md p-6 space-y-5 my-2 items-center bg-accent-bg dark:bg-accent-bg rounded"
+                aria-label="Create Listing Form"
             >
                 {fields.map((field) => (
                     <div key={field.name} className="w-full flex flex-col">
@@ -61,6 +62,7 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
                                 className="p-0.5 rounded w-full"
                                 value={state[field.name as keyof State]?.toString() || ""}
                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
+                                aria-label={field.label || field.name}
                             >
                                 <option value="">Select {field.label || field.name}</option>
                                 {field.name === "mainCategory" &&
@@ -98,6 +100,7 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
                                 placeholder={state[field.name as keyof State]?.toString() || ""}
                                 value={state[field.name as keyof State]?.toString() || ""}
                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
+                                aria-label={field.label || field.name}
                             />
                         )}
                     </div>
@@ -109,11 +112,13 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
                     placeholder="Description"
                     value={state.description}
                     onChange={(e) => handleInputChange('description', e.target.value)}
+                    aria-label="Description"
                 />
                 <div className="w-1/2 flex items-center justify-between gap-3">
                     <button
                         type="submit"
                         className="w-1/2 rounded bg-light-green hover:bg-dark-green hover:text-white overflow-hidden"
+                        aria-label="Submit"
                     >
                         submit
                     </button>
@@ -121,6 +126,7 @@ const ListingForm: React.FC<InputFieldProps> = ({ fields, state, categories, han
                         className="w-1/2 rounded bg-gray-300 hover:bg-gray-500 overflow-hidden"
                         onClick={() => navigate(-1)}
                         type="button"
+                        aria-label="Cancel"
                     >
                         cancel
                     </button>

@@ -20,7 +20,7 @@ export default function SignUp() {
         <div className="bg-accent-bg dark:bg-dark-green md:bg-white dark:md:bg-dark-green inset-0 flex items-center justify-center overflow-y-auto min-h-screen">
 
 
-            <div className="bg-hint-of-green dark:bg-light-green md:bg-accent-bg flex flex-col justify-around rounded-md md:shadow-lg p-6 w-full max-w-md max-h-lg overflow-y-auto min-h-screen">
+            <div className="bg-hint-of-green dark:bg-light-green md:bg-accent-bg flex flex-col rounded-md md:shadow-lg p-6 w-full max-w-md max-h-lg overflow-y-auto">
                 <h2 className="text-2xl font-bold mb-2 text-center">
                     {state.isSubmitted ? "Thank you for signing up!" : "Sign up"}
                 </h2>
@@ -36,6 +36,7 @@ export default function SignUp() {
                             onChange={(e) => handleInputChange('name', e.target.value,)}
                             id="name"
                             className="rounded-md  pl-1"
+                            aria-label="Full Name"
                         />
                     </div>
 
@@ -47,6 +48,7 @@ export default function SignUp() {
                             onChange={(e) => handleInputChange('username', e.target.value)}
                             id="username"
                             className="rounded-md pl-1"
+                            aria-label="Username"
                         />
                     </div>
 
@@ -60,6 +62,7 @@ export default function SignUp() {
                             onFocus={() => setPasswordFocused(true)}
                             onBlur={() => setPasswordFocused(false)}
                             className={`rounded-md px-1 border border-3 ${state.passWordValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                            aria-label="Password"
                         />
                         <div
                             className={`absolute top-8 mt-1 w-full bg-gray-50 border border-gray-300 rounded-md shadow-lg p-3 text-sm text-gray-700 transition-all duration-300 ease-in-out transform ${isPasswordFocused ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`}>
@@ -75,6 +78,7 @@ export default function SignUp() {
                             onChange={(e) => handleInputChange('passwordAgain', e.target.value,)}
                             id="passwordAgain"
                             className={`rounded-md px-1 border border-3 ${state.psRepeatValid ? "border-green-500" : "border-red-500"} focus:outline-none focus:ring-0`}
+                            aria-label="Repeat Password"
                         />
                     </div>
 
@@ -86,6 +90,7 @@ export default function SignUp() {
                             onChange={(e) => handleInputChange('phone', e.target.value,)}
                             id="phone"
                             className="rounded-md px-1"
+                            aria-label="Phone"
                         />
                     </div>
 
@@ -97,6 +102,7 @@ export default function SignUp() {
                             onChange={(e) => handleInputChange('email', e.target.value,)}
                             id="email"
                             className="rounded-md px-1"
+                            aria-label="Email"
                         />
                     </div>
 
@@ -108,6 +114,7 @@ export default function SignUp() {
                                 handleInputChange('region', e.target.value);
                                 handleInputChange('city', "");
                             }}
+                            aria-label="Select Region"
                         >
                             <option value="" disabled>
                                 Select Region
@@ -128,6 +135,7 @@ export default function SignUp() {
                             value={state.city}
                             onChange={(e) => handleInputChange('city', e.target.value)}
                             disabled={!state.region}
+                            aria-label="Select City"
                         >
                             <option value="" disabled>
                                 Select City
@@ -146,16 +154,21 @@ export default function SignUp() {
                         type="submit"
                         disabled={!state.formValid}
                         className={`px-4 py-2 ${state.formValid ? " bg-dark-green text-white rounded-md hover:bg-light-green hover:text-accent-bg" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+                        aria-label="Create an account"
                     >Create an account</button>
+
+                <button
+                    className="text-lg text-black bg-gray-400 hover:bg-gray-600 rounded-md p-2 mt-2"
+                    onClick={handleClose}
+                    aria-label="Close"
+                    type="button"
+                >
+                    Cancel
+                </button>
 
                 </form>
 
-                <button
-                    className="absolute top-2 right-2 text-2xl text-gray-500 hover:text-black"
-                    onClick={handleClose}
-                >
-                    &times;
-                </button>
+                
             </div>
         </div>
     );
