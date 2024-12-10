@@ -17,10 +17,10 @@ export default function SignUp() {
     };
 
     return (
-        <div className="fixed bg-accent-bg md:bg-white inset-0 flex items-center justify-center overflow-y-auto">
+        <div className="bg-accent-bg dark:bg-dark-green md:bg-white dark:md:bg-dark-green inset-0 flex items-center justify-center overflow-y-auto min-h-screen">
 
 
-            <div className="bg-accent-bg rounded-md md:shadow-lg p-6 w-full max-w-md max-h-lg">
+            <div className="bg-hint-of-green dark:bg-light-green md:bg-accent-bg flex flex-col justify-around rounded-md md:shadow-lg p-6 w-full max-w-md max-h-lg overflow-y-auto min-h-screen">
                 <h2 className="text-2xl font-bold mb-2 text-center">
                     {state.isSubmitted ? "Thank you for signing up!" : "Sign up"}
                 </h2>
@@ -96,28 +96,6 @@ export default function SignUp() {
                             value={state.email}
                             onChange={(e) => handleInputChange('email', e.target.value,)}
                             id="email"
-                            className="rounded-md px-1"
-                        />
-                    </div>
-
-                    <div className="flex flex-col md:flex-row p-1 justify-between">
-                        <label htmlFor="street" className="text-lg">Address</label>
-                        <input type="text"
-                            placeholder=" Street name and number"
-                            value={state.street}
-                            onChange={(e) => handleInputChange('street', e.target.value,)}
-                            id="street"
-                            className="rounded-md px-1"
-                        />
-                    </div>
-
-                    <div className="flex flex-col md:flex-row p-1 justify-between">
-                        <label htmlFor="postnro" className="text-lg">Post Number:</label>
-                        <input type="text"
-                            placeholder=" Post number"
-                            value={state.postNumber}
-                            onChange={(e) => handleInputChange('postNumber', e.target.value,)}
-                            id="postNumber"
                             className="rounded-md px-1"
                         />
                     </div>
