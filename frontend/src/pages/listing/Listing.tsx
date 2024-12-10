@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Item } from "../../types.ts";
 import { useAuthContext } from "../../hooks/useAuthContext.tsx";
 import { useNotification } from "../../hooks/useNotification.tsx";
+import { useSwipeable } from "react-swipeable";
 
 const Listing: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -13,7 +14,7 @@ const Listing: React.FC = () => {
     const { socket } = useNotification();
     const navigate = useNavigate();
     const { id } = useParams();
-
+    
     useEffect(() => {
         const fetchListing = async () => {
             try {
@@ -27,18 +28,18 @@ const Listing: React.FC = () => {
                 console.error("Failed to fetch listing:", error);
             }
         };
-
+        
         fetchListing();
     }, [id]);
-
+    
     const nextImage = () => {
         setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex + 1) % listing.images.length : prevIndex));
     };
-
+    
     const prevImage = () => {
         setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex - 1 + listing.images.length) % listing.images.length : prevIndex));
     };
-
+    
     const handleContactSeller = async (username: string | undefined) => {
         if (!username) {
             navigate('/login');
@@ -52,7 +53,7 @@ const Listing: React.FC = () => {
             console.error('Listing not found');
             return;
         }
-
+        
         try {
             const chatMessage = {
                 sender: username,
@@ -67,7 +68,7 @@ const Listing: React.FC = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ chatMessage }),
             });
-
+            
             const data = await res.json();
             if (res.ok) {
                 socket?.emit('chatroomTitleChange', {
@@ -86,7 +87,7 @@ const Listing: React.FC = () => {
                     time_created: new Date(),
                     roomId: data.roomId
                 });
-
+                
                 setMessage(undefined);
                 navigate(`/profile`);
             } else {
@@ -96,15 +97,20 @@ const Listing: React.FC = () => {
             console.error('Error creating chatroom:', error);
         }
     };
-
+    const swipeHandlers = useSwipeable({
+        onSwipedLeft: nextImage,
+        onSwipedRight: prevImage,
+        trackMouse: true,
+    });
+    
     return (
         <div className="mx-auto container p-5 mt-10 mb-10 justify-center bg-main-bg dark:bg-accent-bg rounded-2xl">
             {/* Listing */}
             {listing && (
-            <div className="relative">
+                <div className="relative">
                 {/* Breadcrumbs */}
                 {listing && (
-                <div>
+                    <div>
                     <span
                     className="cursor-pointer text-blue-500 dark:text-blue-700"
                     onClick={() => navigate(`/search?query=&category=${encodeURIComponent(listing.mainCategory)}`)}
@@ -150,6 +156,7 @@ const Listing: React.FC = () => {
                 </button>
 
                 <img
+                    {...swipeHandlers}
                     src={`/${listing.images[currentIndex]}`}
                     alt={listing.title}
                     className="object-contain object-center cursor-pointer mx-auto"
