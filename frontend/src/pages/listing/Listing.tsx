@@ -192,7 +192,6 @@ const Listing: React.FC = () => {
                             <p><strong>Location:</strong> {listing.city}, {listing.region}</p>
                             {data.user && (
                                 <>
-                                    <button className="mt-10 p-2 bg-accent-bg rounded-2xl w-32 text-nowrap">Make an offer</button>
                                     <button
                                         className="mt-1 p-2 bg-light-green rounded-2xl w-32 text-nowrap"
                                         onClick={() => setShowContactSeller(true)}
