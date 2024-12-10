@@ -23,7 +23,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
   navigate,
   isLoading
 }) => {
-  const theme = useTheme();
   return (
     <div>
       <form className="px-8" onSubmit={handleSubmit}>

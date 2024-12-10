@@ -11,7 +11,7 @@ const Header = () => {
 
     return (
         <nav className="sticky z-50 top-0">
-            <div className='relative flex items-center justify-between p-4 bg-avg-green dark:bg-dark-green text-white w-full max-h-[60px]'>
+            <div className='relative flex items-center justify-between p-4 bg-dark-green text-white w-full max-h-[60px]'>
                 <Logo />
                 
                 <ThemeToggler />
