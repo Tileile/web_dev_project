@@ -198,10 +198,10 @@ function Messages() {
     }, [state.messages, state.selectedRoom]);
 
     return (
-        <div className="flex flex-col md:flex-row h-screen max-h-[800px] relative z-10 bg-white dark:bg-accent-bg mb-24">
+        <div className="flex flex-col md:flex-row h-screen max-h-[800px] relative z-10 bg-white dark:bg-avg-green mb-24">
             {/* Chatrooms List (Sidebar) */}
             <div
-                className={`absolute md:static md:w-1/4 w-1/2 max-w-[300px] h-full border-r border-gray-300 p-4 bg-gray-100 dark:bg-gray-500 transform ${showChatRooms ? 'left-0' : '-left-full md:left-0'
+                className={`absolute md:static md:w-1/4 w-1/2 max-w-[300px] h-full border-gray-300 p-4 bg-gray-100 dark:bg-gray-500 transform ${showChatRooms ? 'left-0' : '-left-full md:left-0'
                     } transition-all duration-300 z-20`}
                 aria-label="Chatrooms List"
             >
@@ -213,7 +213,7 @@ function Messages() {
                     Close
                 </button>
                 <h3 className="text-lg dark:text-white font-bold mb-4">Chat Rooms</h3>
-                <ul className="space-y-2">
+                <ul className="space-y-2 dark:text-white">
                     {chatRoomList}
                 </ul>
             </div>
@@ -222,7 +222,7 @@ function Messages() {
             <div className="flex-1 flex flex-col p-4 md:p-6" aria-label="Messages Section">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold">
+                    <h3 className="text-lg font-semibold dark:text-white">
                         {state.selectedRoom?.title || 'Chat Messages'}
                     </h3>
                     <div className="flex flex-col md:flex-row space-y-2 md:space-x-2 md:space-y-0">
@@ -248,12 +248,12 @@ function Messages() {
                 </div>
 
                 {/* Messages List (Scrollable) */}
-                <div className="flex-1 overflow-y-auto bg-gray-50 p-4 rounded max-h-[calc(100vh-180px)] flex-col place-content-end"
+                <div className="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-500 dark:text-gray-100 p-4 rounded max-h-[calc(100vh-180px)] flex-col place-content-end"
                     ref={messagesEndRef} aria-label="Messages List">
                     {/* Loading Spinner */}
                     {loading && (
                         <div className="flex justify-center" aria-label="Loading">
-                            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+                            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500 dark:border-white"></div>
                         </div>
                     )}
 
@@ -261,9 +261,9 @@ function Messages() {
                     {!loading && (
                         <ul className="space-y-2">
                             {state.messages.map((msg, i) => (
-                                <li key={i} className="p-2 border-b" aria-label={`Message from ${msg.sender}`}>
+                                <li key={i} className="py-1 px-2" aria-label={`Message from ${msg.sender}`}>
                                     <span><strong>{msg.sender}</strong>: {msg.message}</span>
-                                    <span className="block text-xs text-gray-500">{new Date(msg.time_created).toLocaleString()}</span>
+                                    <span className="block text-xs text-gray-500 dark:text-gray-300">{new Date(msg.time_created).toLocaleString()}</span>
                                 </li>
                             ))}
                         </ul>
@@ -279,7 +279,7 @@ function Messages() {
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
                                 placeholder="Type a message"
-                                className="border p-2 w-full rounded"
+                                className="p-2 w-full rounded border dark:border-none dark:text-white dark:bg-gray-500"
                                 aria-label="Type a message"
                             />
                             <button
