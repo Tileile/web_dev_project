@@ -72,21 +72,21 @@ function Messages() {
     // Initialize user and chat rooms
     useEffect(() => {
         const fetchInitialData = async () => {
-                try {
-                    dispatch({ type: 'SET_USER', payload: localUser?.username || '' });
-                    
-                    const res = await fetch('/api/messages/fetchChatrooms', {
-                        method: 'POST',
-                        credentials: 'include',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ username: localUser?.username }),
-                    });
+            try {
+                dispatch({ type: 'SET_USER', payload: localUser?.username || '' });
 
-                    const data = await res.json();
-                    dispatch({ type: 'SET_CHAT_ROOMS', payload: data.chatrooms || [] });
-                } catch (error) {
-                    console.error('Error fetching initial data:', error);
-                }
+                const res = await fetch('/api/messages/fetchChatrooms', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: localUser?.username }),
+                });
+
+                const data = await res.json();
+                dispatch({ type: 'SET_CHAT_ROOMS', payload: data.chatrooms || [] });
+            } catch (error) {
+                console.error('Error fetching initial data:', error);
+            }
         };
 
         fetchInitialData();
@@ -272,27 +272,29 @@ function Messages() {
 
                 {/* Input Section (Fixed at Bottom) */}
                 <div className="mt-4 pt-4 bg-white" aria-label="Message Input Section">
-                    <div className="flex flex-col">
-                        <input
-                            type="text"
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                            placeholder="Type a message"
-                            className="border p-2 w-full rounded"
-                            aria-label="Type a message"
-                        />
-                        <button
-                            onClick={sendMessage}
-                            disabled={!message.trim() || !state.selectedRoom}
-                            aria-label='Send message'
-                            className="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:opacity-50"
-                        >
-                            Send
-                        </button>
-                    </div>
+                    <form action="submit">
+                        <div className="flex flex-col">
+                            <input
+                                type="text"
+                                value={message}
+                                onChange={(e) => setMessage(e.target.value)}
+                                placeholder="Type a message"
+                                className="border p-2 w-full rounded"
+                                aria-label="Type a message"
+                            />
+                            <button
+                                onClick={sendMessage}
+                                disabled={!message.trim() || !state.selectedRoom}
+                                aria-label='Send message'
+                                className="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600 disabled:opacity-50"
+                            >
+                                Send
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 
