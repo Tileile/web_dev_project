@@ -256,7 +256,7 @@ describe("Item Controller", () => {
                     .expect(400);
             });
 
-            it("should return 200 if no items are found for the user", async () => {
+            it("should return 404 if no items are found for the user", async () => {
                 // Create a new user with no items
                 const emptyUserResponse = await api.post("/user/sign-up").send({
                     username: "emptyuser",
@@ -273,7 +273,7 @@ describe("Item Controller", () => {
                 const response = await api
                     .get(`/api/profile/items/${emptyUser._id}`)
                     .set("Cookie", cookies) // Use authentication cookies
-                    .expect(200);
+                    .expect(404);
                 expect(response.body?.message).toBe("Items not found"); // Expect the response to include all items for this user
 
             });

@@ -7,8 +7,6 @@ const {
   createItem,
   updateItem,
   deleteItem,
-  getItemsByUserId,
-  deleteAlltemsByUserId
 } = require("../controllers/itemController")
 const { authenticate, checkRefreshToken } = require('../middleware/verifyToken');
 
