@@ -58,13 +58,13 @@ const updateItem = async (req, res) => {
     if (!req?.body?.metadata || !itemId) {
       res.status(400).json({ message: "Invalid request" });
     }
-
     let metadata;
     try {
       metadata = JSON.parse(req.body.metadata);
     } catch (err) {
       return res.status(400).json({ error: "Malformed metadata JSON." });
     }
+    // Get image paths from the request
     const imagePaths = req.files.map(file => path.normalize(file.path).replace(/\\/g, '/')); // Normalize image paths
 
     // Delegate update logic to the service layer
@@ -86,6 +86,7 @@ const deleteItem = async (req, res) => {
     handleErrorResponse(res, error, "Failed to delete item")
   }
 };
+
 
 // GET /api/profile/items/:userId
 const getItemsByUserId = async (req, res) => {

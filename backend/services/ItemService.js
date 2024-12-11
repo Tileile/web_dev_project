@@ -15,6 +15,7 @@ const ItemService = {
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
+            // Validate the item details with the provided metadata
             const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2)
             if (!isValidated) {
                 throwError("Invalid item details. Please check the provided information.", 400, "INVALID_ITEM_DETAILS");
@@ -56,6 +57,8 @@ const ItemService = {
             if (!user) {
                 throwError("No user payload", 403, "USER_PAYLOAD_MISSING");
             }
+            
+            // Validate the item details with the provided metadata
             const isValidated  = await validateItemDetails(city, region, mainCategory, subCategory1, subCategory2)
             if (!isValidated) {
                 throwError("Invalid item details. Please check the provided information.", 400, "INVALID_ITEM_DETAILS");
@@ -210,9 +213,8 @@ const ItemService = {
             (subCategory2) ? filters.subCategory2 = subCategory2 : {};
             (subCategory1) ? filters.subCategory1 = subCategory1 : {};
             (category) ? filters.mainCategory = category : {};
-            //if (subCategory1) filters.subCategory1 = subCategory1;
-            //if (subCategory2) filters.subCategory2 = subCategory2;
 
+            // Search by title or description
             if (query) {
                 filters.$or = [
                     { title: { $regex: query, $options: 'i' } },
@@ -222,7 +224,7 @@ const ItemService = {
 
             // Perform database queries
             const totalItems = await Item.countDocuments(filters);
-
+            // Find items based on filters, sort, limit and page
             const items = await Item.find(filters)
                 .sort({ [sanitizedSortBy]: sanitizedOrderBy })
                 .skip((sanitizedPage - 1) * sanitizedLimit)
@@ -241,7 +243,7 @@ const ItemService = {
     },
     getAllItems: async () => {
         const items = await Item.find({}).sort({ createdAt: -1 });
-
+        // Check if there are items in the database
         if (items.length === 0) {
             throwError("No items available in the database.", 200, "ITEMS_NOT_FOUND");
         }
@@ -251,6 +253,7 @@ const ItemService = {
 
     getItemById: async (itemId) => {
         try {
+            // Validate item ID format
             if (!mongoose.Types.ObjectId.isValid(itemId)) {
                 throwError("Invalid item ID", 400, "INVALID_OBJECT_ID")
             }
@@ -261,7 +264,7 @@ const ItemService = {
                 { $inc: { views: 1 } },
                 { new: true } // Return the updated document
             );
-
+            // Check if the item exists
             if (!item) {
                 throwError("Failed to get the item. Try again later.", 404, "ITEM_NOT_FOUND");
             }
@@ -280,7 +283,7 @@ const ItemService = {
 
 };
 
-
+// Function to delete images from the server
 const deleteImages = (imagePaths) => {
     imagePaths.forEach(imagePath => {
         fs.unlink(path.resolve(imagePath), err => {
