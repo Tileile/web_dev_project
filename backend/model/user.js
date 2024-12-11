@@ -66,10 +66,19 @@ async function addUser(username, hashedPassword, email, phone, city, region, ful
 
 // get user id by username
 async function getUserID(username) {
-    const user = await User
-        .findOne({ username: username })
-        .exec();
-    return user._id;
+    console.log('username: ' + username);
+    try {
+        const user = await User.findOne({ username: username }).exec();
+        if (!user) {
+            console.error('User not found');
+            return null;
+        }
+        const userId = user._id;
+        return userId;
+    } catch (error) {
+        console.error('Error getting user ID', error);
+        return null;
+    }
 }
 
 // fetch user info by username
@@ -83,16 +92,14 @@ async function fetchUserInfo(username) {
 
 
 // delete user by username
-async function deleteUser(username) {
-    const userId = await getUserID(username);
+async function deleteUser(userId) {
     try {
-        await User.deleteOne
-            ({ username: username })
-            .exec();
-        await ItemService.deleteItemsByUser(userId);
-            return { success: true, message: 'User deleted successfully' };
+        const user = await User.findOne({ _id: userId }).exec();
+        await User.deleteOne({ _id: userId }).exec();
+        return { success: true, message: 'User deleted successfully' };
     } catch (error) {
         console.error('Error deleting user', error);
+        return { success: false, message: err };
     }
 }
 

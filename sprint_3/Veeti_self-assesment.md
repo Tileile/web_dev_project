@@ -1,10 +1,10 @@
-## My part
+# My part
 
 In the project, I worked on the back-end. Specifically the user related functionality and the messaging functionality. I wrote the user model and controller functions and the messaging model and functions used in the chat functionality. I worked with Toni on implementing Socket.io on the server, as he wrote the messaging component in the front-end and understood how the chat should be implemented very well. I also wrote tests for the user functions and documented the user routes with Swagger. 
 
-## Code snippets
+# Code snippets
 
-## 1: User model
+# 1: User model
 
 user.js handles user information saving and fetching from the database.
 
@@ -124,10 +124,10 @@ module.exports = { addUser, hashPassword, comparePassword, getUserID, fetchUserI
 
 In retrospect, the updateUser function should have been implemented with the PUT-request in mind, as it now requires all parameters of the user in order for the changes to be effective.
 
-# LLM assesment:
+## LLM assesment:
 The code snippet is generally well-written with good use of asynchronous operations and error handling. Some functions could be improved by handling cases where the user is not found and returning appropriate messages.
 
-## 2: User contoller
+# 2: User contoller
 
 The user controller handles incoming requests form the front-end, and calls functions from the user model accordingly. Additionally, the loginUser function handles user authentication by providing the browser with cookies with the accessTokens and refreshTokens. Originally, I had written the JWT-logic with sessionStorage in mind, but we decided to use cookies, after which I received help from Toni and Sasu in implementing the cookie sending. The refreshToken is saved to the database, so when the accessToken expires, the app checks the database for non-expired refreshTokens. This removes the need to create new tokens everytime the user logs in.
 
@@ -290,10 +290,10 @@ const logoutUser = async (req, res) => {
 module.exports = { registerUser, loginUser, getUserByName, userDelete, userUpdate, getUserInfo, getCurrentUser, logoutUser };
 ```
 
-# LLM assesment:
+## LLM assesment:
 The code snippet is generally well-written with good use of asynchronous operations and error handling. Some functions could be improved by handling cases where the user is not found more gracefully. The use of JWT tokens and cookies for authentication is well-implemented.
 
-## 3: messageModel
+# 3: messageModel
 
 The messageModel is utilized in the chat functionality. Originally written to be used in an email-style messaging feature, I reutilized this model to be used in the Socket.io chat. Here, every chat message is saved to the database in a separate messages collection, and then that message's ID is saved to the corresponding chatroom document in the chatrooms collection. This way the front-end is able to render previous messages when a user reconnects to a chatroom. The model also includes functionality to flag messages read or unread, from which the front-end renders the count of unread messages to the navbar. Also included is the ability for the server to emit system messages in the event that the title of the chatroom (the subject of the conversation) changes.
 
