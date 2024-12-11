@@ -12,11 +12,8 @@ interface SubCategory {
     subcategories?: SubCategory[];
 }
 
-
-
 interface State {
     title: string;
-    // listingType: string;
     price: number;
     description: string;
     location: string;

@@ -26,33 +26,38 @@ const LoginForm: React.FC<LoginFormProps> = ({
   return (
     <div>
       <form className="px-8" onSubmit={handleSubmit}>
+        {/* Username input field */}
         <LoginFormField label='Username' placeholder='Enter your username' type='text' value={username} setValue={setUsername} />
+
+        {/* Password input field */}
         <LoginFormField label='Password' placeholder='Enter your password' type='password' value={password} setValue={setPassword} />
 
+        {/* Error message display */}
         {error && <div>{error}</div>}
 
+        {/* Submit button */}
         <button
           className={`
-          w-3/4 mx-auto text-white 
-          rounded-lg mt-2 p-2 flex flex-col items-center
-          hover:bg-dark-green bg-light-green dark:hover:bg-hint-of-green dark:bg-accent-bg hover:text-black shadow-md font-bold
-          ${isLoading ? "cursor-not-allowed bg-gray-400" : "hover:bg-dark-green"}
-          `}
+        w-3/4 mx-auto text-white 
+        rounded-lg mt-2 p-2 flex flex-col items-center
+        hover:bg-dark-green bg-light-green dark:hover:bg-hint-of-green dark:bg-accent-bg hover:text-black shadow-md font-bold
+        ${isLoading ? "cursor-not-allowed bg-gray-400" : "hover:bg-dark-green"}
+        `}
           type="submit"
           disabled={isLoading}
-
         >
           {isLoading ? "Loading..." : "Login"}
         </button>
       </form>
 
+      {/* Cancel button */}
       <button
         className="
-          w-full sm:w-1/2 mx-auto mt-4 
-          text-white rounded-lg p-2 flex flex-col 
-          items-center bg-gray-400
-          hover:bg-gray-600 shadow-md shadow-gray-300 font-bold
-        "
+        w-full sm:w-1/2 mx-auto mt-4 
+        text-white rounded-lg p-2 flex flex-col 
+        items-center bg-gray-400
+        hover:bg-gray-600 shadow-md shadow-gray-300 font-bold
+      "
         onClick={() => navigate("/")}
       >
         Cancel
