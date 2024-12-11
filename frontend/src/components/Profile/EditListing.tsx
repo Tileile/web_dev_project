@@ -85,9 +85,9 @@ function EditListing() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const allOptions = ['Mountain Bike', 'Cycling', 'Sports', 'Fitness', 'Adventure'];
   const { data } = useAuthContext();
-  const { categories, error: categoriesError, isLoading } = useFetchCategories();
+  const { categories, error: categoriesError, isLoading } = useFetchCategories(); // fetches categories from backend with a custom hook located in the src/hooks-folder.
   const navigate = useNavigate();
-  const { loading: isListingLoading, error: listingError } = useFetchListing(id, dispatch);
+  const { loading: isListingLoading, error: listingError } = useFetchListing(id, dispatch); // fetches listing from backend with a custom hook located in the src/hooks-folder.
 
   useEffect(() => {
     if (categoriesError) {
@@ -207,11 +207,7 @@ const submitForm = async (e: FormEvent<HTMLFormElement>) => {
     { name: "subCategory2", type: "select", label: "Subcategory 2" },
   ];
 
-  const testImages = [
-    { id: '1', src: 'https://via.placeholder.com/150' },
-    { id: '2', src: 'http://localhost:4000/uploads/1733409110496-editointikuva.png' },
-  ];
-
+  // modularization used to keep this file relatively small. ImageUploader and Tagselector are in src/components. InputField is in EditListingForm.tsx
   return (
     <div className="h-full items-center justify-center flex flex-col mb-16 mt-16">
       <h1 className='text-3xl font-bold underline mb-4'>Edit Listing</h1>

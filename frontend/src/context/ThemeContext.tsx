@@ -5,6 +5,8 @@ interface ThemeContextValue {
     toggleTheme: () => void;
 }
 
+// We chose to prefer the users preferred theme instead of adding a toggle button
+
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 interface ThemeProviderProps {
@@ -27,7 +29,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
         } else {
           root.classList.remove('dark');
         }
-        localStorage.setItem('theme', theme);
+        localStorage.setItem('theme', theme);  // in case of toggle button is implemented, this will save the theme to local storage.
       }, [theme]);
 
     return (

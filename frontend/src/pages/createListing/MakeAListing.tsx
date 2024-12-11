@@ -23,6 +23,7 @@ interface Listing {
     tags: string[];
 }
 
+// images have id and src for adding and removing images, imageFiles is an array of files that get uploaded
 type State = {
     title: string;
     description: string;
@@ -105,12 +106,13 @@ export default function MakeAListing() {
 
     const navigate = useNavigate();
 
-    const [state, dispatch] = useReducer(reducer, initialState);
-    const { data } = useAuthContext();
-    const { categories, error: categoriesErrro, isLoading } = useFetchCategories();
+    const [state, dispatch] = useReducer(reducer, initialState); // useReducer is used to manage state in a more complex component
+    const { data } = useAuthContext(); // custom hook in the src/hooks folder. Fetches user data from the backend
+    const { categories, error: categoriesErrro, isLoading } = useFetchCategories(); // custom hook in the src/hooks folder. Fetches categories from the backend
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [ loading, setLoading ] = useState(false); // used to prevent multiple submissions
     
-    // Allaoleva sitä varten, että submit-nappiin voi tehdä jotain disablea, jos ei ole ok formi
+    // Affects form validation, so that at least some fields are filled in
     useEffect(() => {
 
         const formValid = !!(
@@ -124,7 +126,7 @@ export default function MakeAListing() {
             dispatch({ type: 'SET_VALIDATION', formValid });
         }}, [state.title, state.price, state.mainCategory, state.condition, state.formValid]);
 
-
+    // utilizes formadata to send the listing to the backend
     const addListing = async () => {
         const formData = new FormData();
 
@@ -160,6 +162,7 @@ export default function MakeAListing() {
             } else {
                 state.error = 'Failed to create listing, backend error';
                 console.error("Failed to create listing", response.statusText);
+                setLoading(false);
             }
             } catch (error) {
                 console.error('Error creating listing', error);
@@ -168,15 +171,16 @@ export default function MakeAListing() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        if (!state.title ||  !state.price || !state.mainCategory || !state.condition || !state.images) {
-            alert("Please fill in at least title, price, category and condition and upload an image"); // Tämä nyt vaan tässä vaiheessa, pitää tehdä joku custom viesti
+        // loading is true when the form is being submitted. Prevents multiple submissions
+        if (!state.title ||  !state.price || !state.mainCategory || !state.condition || !state.images || loading) {
+            alert("Please fill in at least title, price, category and condition and upload an image"); 
             return;
         }
+        setLoading(true);
         await addListing();
     
         
-        setIsSubmitted(true);// Tätä voi vähän säätää, mutta tässä vaiheessa halutaan vaan varmistaa, että printtaa jotain
+        setIsSubmitted(true);
         
         if (state.error !== 'Failed to create listing, backend error') {
             setTimeout(() => {
@@ -233,7 +237,7 @@ export default function MakeAListing() {
     { name: "subCategory2", type: "select", label: "Subcategory 2" },
     ];
     
-
+    // Modularization used, so that individual file sizes remain relatively small. ImageUploader and TagSelector are in src/components.
     return (
         <div className='h-full items-center justify-center flex flex-col bg-hint-of-green dark:bg-light-green'>
             <h1 className='text-3xl font-bold underline border-black my-4'>Create a Listing</h1>

@@ -1,6 +1,8 @@
 import React from "react";
 import { useEffect } from "react";
 
+// Imagefiles are sent to the backends uploads-folder, and db only stores the path to the image.
+
 interface ImageUploadProps {
   images: { id: string; src: string; }[]; // Current images to display
   handleImageAdd: (image: string, file: File) => void; // Add image callback

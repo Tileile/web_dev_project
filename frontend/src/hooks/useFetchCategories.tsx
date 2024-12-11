@@ -11,14 +11,14 @@ type Subcategory = {
 };
 
 export const useFetchCategories = () => {
-    const [categories, setCategories] = useState<Category[]>([]);
-    const [error, setError] = useState<string | null>(null);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [categories, setCategories] = useState<Category[]>([]);  // useState hook to store the fetched categories
+    const [error, setError] = useState<string | null>(null); // useState hook to store the error message
+    const [isLoading, setIsLoading] = useState<boolean>(true); // useState hook to store the loading state
   
     useEffect(() => {
       const fetchCategories = async () => {
         try {
-          const response = await fetch("/api/categories");
+          const response = await fetch("/api/categories"); // path to retrieve categories from the backend
           console.log("Response", response);
   
           if (response.ok) {

@@ -2,10 +2,12 @@ import facebook from '../../assets/facebook.png';
 import twitter from '../../assets/twitter.png';
 import linkedin from '../../assets/linkedin.png';
 
+// Nothing special here, just a visual component. Practically no functionality.
+
 export default function Footer() {
     return (
 
-        // Huomio, mikäli footerissa alkaa ärsyttämään, että se näkyy aina alhaalla isoilla näytöillä, niin fixed pois tageista
+        
         <footer className="bg-gradient-to-b from-hint-of-green to-light-green dark:from-light-green dark:to-dark-green text-black dark:text-white flex flex-col items-center justify-center md:flex-row md:justify-between w-full 2xl:bottom-0" aria-label="Footer">
 
             <div className="flex flex-col items-start md:items-start justify-center p-6 mx-20 md:w-1/3 my-5">

@@ -51,7 +51,7 @@ export const useFetchListing = (id: string | undefined, dispatch: React.Dispatch
             const imageResponse = await fetch(imagePath);
             if (imageResponse.ok) {
               const blob = await imageResponse.blob();
-              const file = new File([blob], `image-${i}.jpg`, { type: blob.type });
+              const file = new File([blob], `image-${i}.jpg`, { type: blob.type }); // adds existing pictures of the listing to the imageFiles array, since middleware expects it
               imageFiles.push(file);
             } else {
               console.error(`Failed to fetch image ${imageSrc}`);

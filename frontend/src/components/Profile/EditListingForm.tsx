@@ -6,7 +6,7 @@ interface Category {
     name: string;
     subcategories: SubCategory[];
 }
-
+// Structure is like this, because we could have multiple nested subcategories
 interface SubCategory {
     name: string;
     subcategories?: SubCategory[];
@@ -39,6 +39,7 @@ interface InputFieldProps {
     children?: React.ReactNode;
 }
 
+// component below dynamically makes inputfields based on the fields prop.
 const InputField: React.FC<InputFieldProps> = ({ fields, state, categories, handleInputChange, submitForm, children }) => {
     const navigate = useNavigate();
     return (
