@@ -89,7 +89,7 @@ const Listing: React.FC = () => {
                 });
 
                 setMessage(undefined);
-                navigate(`/profile`);
+                navigate(`/profile/messages`);
             } else {
                 console.error('Failed to create chatroom');
             }
