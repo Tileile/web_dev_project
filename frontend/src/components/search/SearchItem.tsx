@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom';
 import { Item } from '../../types';
 
 const SearchItem = ({ item }: { item: Item | null }) => {
+    // if the item exists, render the item, otherwise render a skeleton loader
     if (item) {
+        // render the item
         return (
             <Link to={`/item/${item._id}`} className='flex flex-wrap py-5 mx-5 my-2.5 bg-main-bg dark:bg-accent-bg rounded-2xl'>
                 <div className="searchitem-info flex-1 px-5">
@@ -20,6 +22,7 @@ const SearchItem = ({ item }: { item: Item | null }) => {
             </Link >
         )
     } else {
+        // render the skeleton loader
         return (
             <div className='flex flex-wrap py-5 mx-5 my-2.5 bg-main-bg rounded-2xl'>
                 <div className='flex flex-wrap w-full animate-pulse'>

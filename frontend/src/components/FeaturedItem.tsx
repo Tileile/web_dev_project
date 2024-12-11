@@ -4,7 +4,9 @@ import './FeaturedItem.css';
 
 
 const FeaturedItem = ({ item }: { item: Item | null }) => {
+    // if the item exists, render the item, otherwise render a skeleton loader
     if (item) {
+        // render the item
         return (
             <Link to={`/item/${item._id}`} className="featured-item block rounded-xl bg-cover bg-center m-3 aspect-square flex-initial relative overflow-hidden" style={{ backgroundImage: "url(/" + encodeURI(item.images[0]) + ")" }}>
                 {item.price ? (<h3 className="featured-item-price absolute top-0 right-0 bg-green-700 text-white p-1 text-sm font-bold rounded-bl-lg">{item.price}€</h3>) : (null)}
@@ -17,6 +19,7 @@ const FeaturedItem = ({ item }: { item: Item | null }) => {
             </Link>
         );
     } else {
+        // render the skeleton loader
         return (
             <div className="featured-item block rounded-xl bg-cover m-3 aspect-square flex-initial relative overflow-hidden bg-main-bg animate-pulse"></div>
         );

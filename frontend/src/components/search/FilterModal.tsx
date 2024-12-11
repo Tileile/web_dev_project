@@ -2,17 +2,19 @@ import React, { useEffect, useRef, useState } from "react";
 import { Category, Location } from "../../types";
 import { useSearchParams } from "react-router-dom";
 
+// Define props interface for the FilterModal component
 interface ModalProps {
     isOpen: boolean;
     setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
-    const [searchParams, setSearchParams] = useSearchParams();
-    const modalRef = useRef<HTMLDialogElement>(null);
-    const [categories, setCategories] = useState<Category[]>([]);
-    const [locations, setLocations] = useState<Location[]>([]);
+    const [searchParams, setSearchParams] = useSearchParams(); // hook to manage URL search params
+    const modalRef = useRef<HTMLDialogElement>(null); // reference to the dialog element
+    const [categories, setCategories] = useState<Category[]>([]); // state to store categories
+    const [locations, setLocations] = useState<Location[]>([]); // state to store locations
 
+    // Fetch the categories from the API when the component mounts
     useEffect(() => {
         (async () => {
             try {
@@ -25,6 +27,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         })();
     }, []);
 
+    // Fetch the locations from the API when the component mounts
     useEffect(() => {
         (async () => {
             try {
@@ -37,6 +40,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         })();
     }, []);
 
+    // Show or hide the modal based on the isOpen state
     useEffect(() => {
         const dialog = modalRef.current;
 
@@ -49,6 +53,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         }
     }, [isOpen]);
 
+    // Handle category change
     const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const value = e.target.value;
         if (value) {
@@ -62,6 +67,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         setSearchParams(searchParams);
     }
 
+    // Handle subcategory change
     const handleSubcategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const value = e.target.value;
         if (value) {
@@ -73,6 +79,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         setSearchParams(searchParams);
     }
 
+    // Handle region change
     const handleRegionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const value = e.target.value;
         if (value) {
@@ -86,6 +93,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         setSearchParams(searchParams);
     }
 
+    // Handle city change
     const handleCityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const value = e.target.value;
         if (value) {
@@ -97,11 +105,13 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
         setSearchParams(searchParams);
     }
 
+    // Render the component
     return (
         <dialog ref={modalRef} className="container max-w-screen-md rounded-xl p-5 backdrop:bg-black/50">
             <h1 className="inline-block text-2xl">Search filters</h1>
             <button onClick={() => setIsOpen(false)} className="float-right bg-gray-300 rounded-full aspect-square w-8 hover:bg-gray-200">X</button>
 
+            {/* category filters */}
             <div>
                 <h2>Category</h2>
                 <select value={searchParams.get("category") || ""} onChange={handleCategoryChange}>
@@ -121,6 +131,7 @@ const FilterModal = ({ isOpen, setIsOpen }: ModalProps) => {
                 </>}
             </div>
 
+            {/* location filters */}
             <div>
                 <h2>Region</h2>
                 <select value={searchParams.get("region") || ""} onChange={handleRegionChange}>

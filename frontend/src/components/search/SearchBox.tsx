@@ -6,9 +6,11 @@ const SearchBox = ({ query }: { query: string | null }) => {
     const [searchQuery, setSearchQuery] = useState(searchParams.get("query") || query || '');
     const navigate = useNavigate();
 
+    // handle the search form submission
     const handleSearch = (e: FormEvent) => {
         e.preventDefault();
 
+        // if the query param is already in the URL, update it
         if (searchParams.has("query")) {
             searchParams.set("query", searchQuery);
             setSearchParams(searchParams);
