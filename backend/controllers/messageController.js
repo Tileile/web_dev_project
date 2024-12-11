@@ -1,5 +1,6 @@
 const { fetchChatroomMessages, fetchChatrooms, sendMessage, findChatroom, createChatroom, fetchUnreadCount } = require('../model/messageModel');
 
+// fetch chatrooms for a user, used in the frontend to display chatrooms
 const fetchChatroomsByUser = async (req, res) => {
     const username = req.body.username;
     const messages = await fetchChatrooms(username);
@@ -10,7 +11,7 @@ const fetchChatroomsByUser = async (req, res) => {
     }
 }
 
-
+// fetch messages for a chatroom, used in the frontend to display chatroom messages
 const fetchChatroomMsgs = async (req, res) => {
     const { chatroomId } = req.body;
 
@@ -26,7 +27,7 @@ const fetchChatroomMsgs = async (req, res) => {
     }
 }
 
-
+// send message to a user, saves message to database
 const sendMessageToUser = async (req, res) => {
     const { username: sender } = req.user;
     const { receiver, related_item, message } = req.body;
@@ -43,6 +44,7 @@ const sendMessageToUser = async (req, res) => {
     }
 }
 
+// start chat with a user, creates a chatroom if chatroom between participants doesn't already exist
 const startChat = async (req, res) => {
     try {
         const { sender, title, related_item, receiver, message } = req.body.chatMessage;
@@ -60,6 +62,7 @@ const startChat = async (req, res) => {
     }
 };
 
+// fetch unread messages count for a user
 const fetchUnreadMessages = async (req, res) => {
     const { username } = req.user;
     try {

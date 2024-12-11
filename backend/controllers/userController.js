@@ -1,4 +1,5 @@
 require('dotenv').config();
+const ItemService = require('../services/ItemService.js');
 const { hashPassword, addUser, User, comparePassword, getUserID, deleteUser, updateUser, fetchUserInfo } = require('../model/user');
 
 const Token = require('../model/tokenModel');
@@ -78,40 +79,50 @@ const loginUser = async (req, res) => {
     }
 }
 
+// get userID by username
 const getUserByName = async (req, res) => {
     const { username } = req.body;
     const id = await getUserID(username);
     if (!id) {
-        red.status(400).send('user not found');
+        red.status(400).json('user not found');
     } else {
-        res.status(200).send(id);
+        res.status(200).json(id);
     }
 }
 
+// get user info by username, used in front-end to display seller information
 const getUserInfo = async (req, res) => {
     const { username } = req.body;
     try {
         const user = await fetchUserInfo(username);
         if (!user) {
-            res.status(400).send({ error: 'user not found' });
+            res.status(400).json({ error: 'user not found' });
         } else {
-            res.status(200).send(user);
+            res.status(200).json(user);
         }
     } catch (error) {
-        res.status(500).send('error: ' + error);
+        res.status(500).json('error: ' + error);
     }
 }
 
+// delete user information, including associated items
 const userDelete = async (req, res) => {
-    const { username } = req.user.username;
-    const result = await deleteUser(username);
+    await ItemService.deleteItemsByUserId(req.user);
+    const { username } = req.user;
+    const userId = await getUserID(username);
+    console.log('userId: ' + userId);
+    if (!userId) {
+        return res.status(400).json('User not found');
+    }
+    const result = await deleteUser(userId);
     if (result.success) {
-        res.status(200).send(result.message);
+        res.status(200).json(result.message);
     } else {
-        res.status(400).send(result.message);
+        res.status(400).json(result.message);
     }
 }
 
+// update user information
 const userUpdate = async (req, res) => {
     const { username } = req.user.username;
     const { email, phone, city, region, fullName } = req.body;
@@ -123,16 +134,18 @@ const userUpdate = async (req, res) => {
     }
 }
 
+// get logged in user information
 const getCurrentUser = async (req, res) => {
     const { username } = req.user;
     const user = await fetchUserInfo(username);
     if (!user) {
-        res.status(400).send({ error: 'user not found' });
+        res.status(400).json({ error: 'user not found' });
     } else {
-        res.status(200).send(user);
+        res.status(200).json(user);
     }
 }
 
+// log user out, clear cookies
 const logoutUser = async (req, res) => {
     res.clearCookie('refreshToken');
     res.clearCookie('accessToken');

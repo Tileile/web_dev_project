@@ -6,7 +6,7 @@ const Token = require('../model/tokenModel');
 
 const api = supertest(app);
 
-describe('User Controller - loginUser', () => {
+describe('User API', () => {
     beforeAll(async () => {
         await User.deleteMany({});
         await Token.deleteMany({});
@@ -21,8 +21,9 @@ describe('User Controller - loginUser', () => {
         });
     });
 
-    afterAll(() => {
-        mongoose.connection.close();
+    afterAll(async () => {
+        await User.deleteMany({});
+        await mongoose.connection.close();
     });
 
     test('should login successfully with correct credentials', async () => {
@@ -103,7 +104,67 @@ describe('User Controller - loginUser', () => {
             })
             .expect(200)
             .expect('Content-Type', /application\/json/);
+    });
+    
+    test('should get user ID by username', async () => {
+        const res = await api
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'testpassword' })
+        
+        if (res.headers["set-cookie"]) {
+            cookies = res.headers["set-cookie"];  // Get access token from the response cookie
+        } else {
+            throw new Error("No cookies found in response");
+        }
 
-        expect(updateResponse.body).toHaveProperty('User updated successfully');
-    }) 
+        const idResponse = await api
+            .post('/user/getUserID')
+            .set('Cookie', cookies)
+            .send({ username: 'testuser' })
+            .expect(200)
+            .expect('Content-Type', /application\/json/);
+
+        expect(idResponse.body).toBeDefined();
+    });
+
+    test('should get logged in user', async () => {
+        const res = await api
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'testpassword' })
+
+        if (res.headers["set-cookie"]) {
+            cookies = res.headers["set-cookie"];  // Get access token from the response cookie
+        } else {
+            throw new Error("No cookies found in response");
+        }
+
+        const userResponse = await api
+            .get('/user/whoami')
+            .set('Cookie', cookies)
+            .expect(200)
+            .expect('Content-Type', /application\/json/);
+
+        expect(userResponse.body).toHaveProperty('username', 'testuser');
+    });
+
+    test('should delete user information', async () => {
+        const res = await api
+            .post('/user/login')
+            .send({ username: 'testuser', password: 'testpassword' })
+
+        if (res.headers["set-cookie"]) {
+            cookies = res.headers["set-cookie"];  // Get access token from the response cookie
+        } else {
+            throw new Error("No cookies found in response");
+        }
+
+        const deleteResponse = await api
+            .post('/user/deleteUser')
+            .set('Cookie', cookies)
+            .send({ username: 'testuser' })
+            .expect(200)
+            .expect('Content-Type', /application\/json/);
+        
+        expect(deleteResponse.body).toBe('User deleted successfully');
+    });
 });

@@ -64,6 +64,7 @@ async function addUser(username, hashedPassword, email, phone, city, region, ful
 
 }
 
+// get user id by username
 async function getUserID(username) {
     const user = await User
         .findOne({ username: username })
@@ -71,6 +72,7 @@ async function getUserID(username) {
     return user._id;
 }
 
+// fetch user info by username
 async function fetchUserInfo(username) {
     const user = await User
         .findOne({ username: username })
@@ -79,6 +81,8 @@ async function fetchUserInfo(username) {
     return user;
 }
 
+
+// delete user by username
 async function deleteUser(username) {
     const userId = await getUserID(username);
     try {
@@ -92,6 +96,7 @@ async function deleteUser(username) {
     }
 }
 
+// update user by username
 async function updateUser(username, email, phone, city, region, fullName) {
     try {
         await User.updateOne

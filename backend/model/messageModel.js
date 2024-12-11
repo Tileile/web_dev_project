@@ -20,6 +20,8 @@ const chatroomSchema = new mongoose.Schema({
 
 const Chatroom = mongoose.model('Chatroom', chatroomSchema);
 
+// find chatroom
+
 async function findChatroom(participants) {
     let chatroom = await Chatroom.findOne({ participants: { $all: participants } }).exec();
 
@@ -30,6 +32,8 @@ async function findChatroom(participants) {
 
     return chatroom;
 }
+
+// create chatroom, used in the frontend to create chatrooms between users if a room between the users does not already exist
 
 async function createChatroom(title, participants, related_item) {
     let chatroomCheck = await findChatroom(participants);
@@ -49,6 +53,8 @@ async function createChatroom(title, participants, related_item) {
     }
 }
 
+// edit the chatroom title and related item, used in the frontend to change chatroom subjects
+
 async function editChatroom(chatroom, title, related_item) {
     let newTitle = title;
     try {
@@ -60,6 +66,8 @@ async function editChatroom(chatroom, title, related_item) {
         return { success: false, message: error };
     }
 }
+
+// flag all chatroom messages read, used in front-end to mark all messages as read when entering a chatroom
 
 async function flagChatroomRead(chatroomId, username) {
     let chatroom = await Chatroom.findOne({ _id: chatroomId });
@@ -81,6 +89,8 @@ async function flagChatroomRead(chatroomId, username) {
     }
 }
 
+// flag message as read, updates the message in the database to be read
+
 async function flagMessageRead(messageId, username) {
     let message = await Message.findById(messageId);
     if (!message) {
@@ -97,6 +107,8 @@ async function flagMessageRead(messageId, username) {
         }
     }
 }
+
+// send system message to a chatroom, used to let users know of changed conversation subjects
 
 async function sendSystemMessage(participants, related_item, message) {
     try {
@@ -138,6 +150,7 @@ async function sendSystemMessage(participants, related_item, message) {
     }
 }
 
+// send message to a chatroom used to save messages to the database
 
 async function sendMessage(sender, receiver, related_item, message) {
     const senderUser = await User.findOne({ username: sender });
@@ -173,6 +186,8 @@ async function sendMessage(sender, receiver, related_item, message) {
     return { success: true, message: 'Message sent' };
 }
 
+// fetch chatrooms for a user, used in the frontend to display chatrooms
+
 async function fetchChatrooms(username) {
     const user = await User.findOne({ username: username });
 
@@ -188,6 +203,8 @@ async function fetchChatrooms(username) {
     };
 }
 
+// fetch messages for a chatroom, used in the frontend to display chatroom messages
+
 async function fetchChatroomMessages(chatroomId) {
     const chatroom = await Chatroom.findOne({ _id: chatroomId });
 
@@ -202,6 +219,8 @@ async function fetchChatroomMessages(chatroomId) {
     }
 
 }
+
+// fetch unread messages count for a user, used in the frontend to display unread message count
 
 async function fetchUnreadCount(username) {
     let unreadCount = 0;
