@@ -13,6 +13,7 @@ export default function Footer() {
             <div className="flex flex-col items-start md:items-start justify-center p-6 mx-20 md:w-1/3 my-5">
                 <h2 className="text-xl text-black dark:text-white">About us</h2>
                 <p className='text-black dark:text-white'>SwapSpace is an online marketplace for buying and selling items between users. We focus on making transactions easy and hassle-free by allowing users to list their products and connect directly with interested buyers or sellers. Our platform provides a unique alternative to traditional marketplaces, emphasizing user-friendly features and streamlined processes for all your buying and selling needs.</p>
+                {/* Contact info */}
                 <p className='text-black p-1 dark:text-white'>Contact information</p>
                 <ul>
                     <li className="text-black p-1/4 dark:text-white"> - Phone number: <span><a href="tel:123456789">123456789</a></span></li>

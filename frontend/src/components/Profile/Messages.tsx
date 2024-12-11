@@ -129,6 +129,7 @@ function Messages() {
         };
     }, [socket, state.selectedRoom]);
 
+    // Fetch messages for selected room
     const fetchRoomMessages = async (roomId: string) => {
         try {
             setLoading(true);
@@ -148,6 +149,7 @@ function Messages() {
         }
     };
 
+    // Join a chat room
     const joinRoom = (roomId: string) => {
         const room = state.chatRooms.find((r) => r._id === roomId);
         if (room && socket) {
@@ -158,7 +160,7 @@ function Messages() {
         }
     };
 
-
+    // Send a message
     const sendMessage = () => {
         if (socket && message.trim() && state.user && state.selectedRoom) {
             const chatMessage = {
@@ -175,6 +177,7 @@ function Messages() {
         }
     };
 
+    // Chat Rooms List (sidebar)
     const chatRoomList = [...state.chatRooms].reverse().map((room) => (
         <li
             key={room._id}
@@ -214,6 +217,8 @@ function Messages() {
                 </button>
                 <h3 className="text-lg dark:text-white font-bold mb-4">Chat Rooms</h3>
                 <ul className="space-y-2 dark:text-white">
+                    
+                    {/* Chat Rooms List */}
                     {chatRoomList}
                 </ul>
             </div>

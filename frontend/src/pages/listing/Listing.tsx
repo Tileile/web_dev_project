@@ -6,15 +6,17 @@ import { useNotification } from "../../hooks/useNotification.tsx";
 import { useSwipeable } from "react-swipeable";
 
 const Listing: React.FC = () => {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [listing, setListing] = useState<Item>();
-    const [showContactSeller, setShowContactSeller] = useState(false);
-    const [message, setMessage] = useState<string | undefined>();
-    const { data } = useAuthContext();
-    const { socket } = useNotification();
-    const navigate = useNavigate();
-    const { id } = useParams();
+    // State variables for the listing page
+    const [currentIndex, setCurrentIndex] = useState(0); // Index of the current image
+    const [listing, setListing] = useState<Item>(); // Listing data
+    const [showContactSeller, setShowContactSeller] = useState(false); // Show contact seller dialog
+    const [message, setMessage] = useState<string | undefined>(); // Message to send to the seller
+    const { data } = useAuthContext(); // User data
+    const { socket } = useNotification(); // Socket.io instance
+    const navigate = useNavigate(); // Navigation function
+    const { id } = useParams(); // Listing ID
 
+    // Fetch the listing data
     useEffect(() => {
         const fetchListing = async () => {
             try {
@@ -32,10 +34,11 @@ const Listing: React.FC = () => {
         fetchListing();
     }, [id]);
 
+    // Function to navigate to the next image
     const nextImage = () => {
         setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex + 1) % listing.images.length : prevIndex));
     };
-
+    // Function to navigate to the previous image
     const prevImage = () => {
         setCurrentIndex((prevIndex) => (listing?.images ? (prevIndex - 1 + listing.images.length) % listing.images.length : prevIndex));
     };
@@ -62,6 +65,7 @@ const Listing: React.FC = () => {
                 receiver: listing.seller_name,
                 message,
             };
+            // Create or find a chatroom with the seller
             const res = await fetch('/api/messages/startChat', {
                 method: 'POST',
                 credentials: 'include',
@@ -71,6 +75,7 @@ const Listing: React.FC = () => {
 
             const data = await res.json();
             if (res.ok) {
+                // Emit socket events to notify the seller
                 socket?.emit('chatroomTitleChange', {
                     sender: username,
                     receiver: listing.seller_name,
@@ -79,6 +84,7 @@ const Listing: React.FC = () => {
                     title: listing.title,
                     roomId: data.roomId
                 });
+                // Emit socket events to send the message
                 socket?.emit('chatMessage', {
                     sender: username,
                     receiver: listing.seller_name,
@@ -97,6 +103,8 @@ const Listing: React.FC = () => {
             console.error('Error creating chatroom:', error);
         }
     };
+
+    // Swipe handlers for mobile devices to swipe between images
     const swipeHandlers = useSwipeable({
         onSwipedLeft: nextImage,
         onSwipedRight: prevImage,
@@ -154,7 +162,7 @@ const Listing: React.FC = () => {
                         >
                             ←
                         </button>
-
+                        {/* Image with swipe handlers for mobile */}
                         <img
                             {...swipeHandlers}
                             src={`/${listing.images[currentIndex]}`}
