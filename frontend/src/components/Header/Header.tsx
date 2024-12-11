@@ -14,6 +14,7 @@ const Header = () => {
             <div className="relative flex items-center justify-between p-4 bg-dark-green text-white w-full max-h-[60px]">
                 <Logo aria-label="Home"/>
                 <div className="flex items-center ml-auto space-x-4">
+                    {/* If user is logged in, show AuthenticatedNav, else show UnauthenticatedNav */}   
                     {loggedIn ? <AuthenticatedNav /> : <UnauthenticatedNav />}
                 </div>
             </div>
