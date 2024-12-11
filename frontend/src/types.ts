@@ -1,5 +1,6 @@
 import { Socket } from "socket.io-client";
 
+// types for the items fetched from the api
 export interface Item {
     _id: number;
     seller_id: string;
@@ -19,6 +20,7 @@ export interface Item {
     updatedAt: string;
 }
 
+// types for the user fetched from the api
 export interface User {
     _id: string;
     username: string;
